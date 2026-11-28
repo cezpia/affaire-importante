@@ -320,11 +320,6 @@ const TEXTES = {
     historique: [
         {
             when: HEURE_SORTIE,
-            query: NOM_PARC + " : emplacement",
-            gate: true
-        },
-        {
-            when: "Aujourd'hui 07:41",
             query: "Comment ouvrir une porte ?",
             url: "conseils-chats.chat/porte",
             siteName: "conseils-chats.chat",
@@ -332,7 +327,12 @@ const TEXTES = {
             text: "Étape 1 : te placer devant la porte. Étape 2 : miauler avec insistance. Étape 3 : attendre qu'un humain s'en occupe. Ça marche neuf fois sur dix. La dixième fois, la porte était déjà ouverte."
         },
         {
-            when: "Aujourd'hui 07:12",
+            when: "Aujourd'hui 07:41",
+            query: NOM_PARC + " : emplacement",
+            gate: true
+        },
+        {
+            when: "Hier 22:12",
             query: "Combien de temps peut-on fixer un mur avant que l'humain s'inquiète ?",
             url: "questions-chats.chat/mur",
             siteName: "questions-chats.chat",
@@ -340,7 +340,7 @@ const TEXTES = {
             text: "Résultat moyen : 14 minutes. Au-delà, l'humain demande si tout va bien, puis il filme. Conseil : cligne lentement des yeux pour le rassurer. Le mur, lui, n'a rien fait de mal."
         },
         {
-            when: "Aujourd'hui 06:50",
+            when: "Avant-hier 11:50",
             query: "J'ai vomi sur le tapis. Comment faire croire que c'était déjà là ?",
             url: "forum-chats.chat/tapis",
             siteName: "forum-chats.chat",
@@ -348,7 +348,7 @@ const TEXTES = {
             text: "Méthode 1 : pousse le tapis pour que la tache ait l'air ancienne. Méthode 2 : rallonge-toi dessus avec un air innocent. Méthode 3 : regarde l'humain droit dans les yeux et ne dis rien. Déconseillé : avouer."
         },
         {
-            when: "Hier 23:14",
+            when: "Avant-hier 23:14",
             query: "Pourquoi mon humain me regarde quand je fais caca ?",
             url: "questions-chats.chat/humains",
             siteName: "questions-chats.chat",
