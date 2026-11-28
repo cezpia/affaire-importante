@@ -830,7 +830,7 @@ button:focus-visible,
     left: 0;
     right: 0;
     bottom: 0;
-    height: 22%;
+    height: 17cqw;
 
     background:
         repeating-linear-gradient(
@@ -935,8 +935,8 @@ button:focus-visible,
 /* Positions */
 
 /* Positions et tailles en cqw (1 % de la largeur du cadre).
-   Le sol est à 75cqw de haut (cadre 4/3) : les objets posés
-   sur le sol finissent à 56cqw. */
+   Le cadre fait 75cqw de haut ; le sol commence à 58cqw
+   (sol de 17cqw). Tout ce qui est posé au sol finit à 58cqw. */
 
 .apt-shelf {
     left: 60cqw;
@@ -947,7 +947,7 @@ button:focus-visible,
 
 .apt-lamp {
     left: 3cqw;
-    top: 13cqw;
+    top: 15cqw;
     width: 9cqw;
     height: 43cqw;
     z-index: 5;
@@ -955,28 +955,28 @@ button:focus-visible,
 
 .apt-pc {
     left: 33cqw;
-    top: 23cqw;
+    top: 25cqw;
     width: 32cqw;
     height: 33cqw;
 }
 
 .apt-fridge {
     left: 81cqw;
-    top: 4cqw;
+    top: 6cqw;
     width: 14cqw;
     height: 52cqw;
 }
 
 .apt-sofa {
     left: 12cqw;
-    top: 36cqw;
+    top: 38cqw;
     width: 20cqw;
     height: 20cqw;
 }
 
 .apt-plant {
     left: 72cqw;
-    top: 22cqw;
+    top: 24cqw;
     width: 9cqw;
     height: 34cqw;
 }
@@ -1050,17 +1050,18 @@ button:focus-visible,
 /* Halo de la lampe allumée (dans le bouton, derrière les formes) */
 
 .apt-lamp::after {
+    /* Lumière qui part du bas de l'abat-jour (24 % de la hauteur) */
     content: "";
     position: absolute;
-    left: -80%;
-    right: -80%;
-    top: -20%;
-    height: 70%;
+    left: -90%;
+    right: -90%;
+    top: 20%;
+    height: 60%;
     z-index: -1;
 
     background: radial-gradient(
         ellipse at 50% 0%,
-        rgba(255, 220, 130, 0.75),
+        rgba(255, 220, 130, 0.7),
         transparent 70%
     );
 
@@ -1076,10 +1077,11 @@ button:focus-visible,
 /* Ordinateur */
 
 .pc-monitor {
-    left: 18%;
-    right: 18%;
-    top: 0;
-    height: 62%;
+    /* Écran 16/10, à peu près 60 % de la largeur du bureau */
+    left: 20%;
+    right: 20%;
+    top: 16%;
+    height: 36%;
 
     background: #241b36;
     border: 4px solid #39233d;
@@ -1095,10 +1097,10 @@ button:focus-visible,
 }
 
 .pc-stand {
-    left: 44%;
-    right: 44%;
-    top: 62%;
-    height: 12%;
+    left: 46%;
+    right: 46%;
+    top: 52%;
+    height: 22%;
 
     background: #39233d;
 }
@@ -1219,6 +1221,7 @@ button:focus-visible,
     right: 20%;
     bottom: 0;
     height: 30%;
+    z-index: 1;
 
     background: #9a4a2a;
     border: 4px solid #39233d;
@@ -1226,15 +1229,16 @@ button:focus-visible,
 }
 
 .plant-leaves {
+    /* Les feuilles descendent jusqu'au bord du pot (le pot passe devant) */
     left: 0;
     right: 0;
     top: 0;
-    height: 72%;
+    height: 100%;
 
     background:
-        radial-gradient(ellipse 28% 24% at 30% 45%, #4f9a55 0 80%, transparent 82%),
-        radial-gradient(ellipse 28% 24% at 70% 45%, #5aa860 0 80%, transparent 82%),
-        radial-gradient(ellipse 26% 34% at 50% 22%, #6bb86c 0 80%, transparent 82%);
+        radial-gradient(ellipse 28% 26% at 28% 60%, #4f9a55 0 80%, transparent 82%),
+        radial-gradient(ellipse 28% 26% at 72% 60%, #5aa860 0 80%, transparent 82%),
+        radial-gradient(ellipse 26% 34% at 50% 30%, #6bb86c 0 80%, transparent 82%);
     filter: drop-shadow(2px 2px 0 #39233d);
 }
 
