@@ -2,6 +2,16 @@
    ÉLÉMENTS HTML
 ========================================= */
 
+// Tous les dialogues, dans l'ordre : avant, puis affichage, puis après (js/textes.js)
+const DIALOGUES = TEXTES.dialogues.avant.concat(
+    TEXTES.dialogues.affichage,
+    TEXTES.dialogues.apres
+);
+
+// Premier dialogue où l'avis apparaît, et premier où il se réduit
+const DEBUT_AFFICHAGE = TEXTES.dialogues.avant.length;
+const DEBUT_APRES = DEBUT_AFFICHAGE + TEXTES.dialogues.affichage.length;
+
 const dialogueText = document.getElementById("dialogueText");
 const speaker = document.getElementById("speaker");
 
@@ -29,7 +39,7 @@ let gameFinished = false;
 
 let typingTimer = null;
 
-const typingSpeed = 30;
+const typingSpeed = 18;
 
 /* =========================================
    ÉCRITURE CARACTÈRE PAR CARACTÈRE
@@ -77,14 +87,14 @@ function finishTyping() {
 
     isTyping = false;
 
-    const currentText = TEXTES.dialogues[currentDialogue].text;
+    const currentText = DIALOGUES[currentDialogue].text;
 
     dialogueText.textContent = currentText;
 
     hint.textContent = t("indice.continuer");
     nextButton.textContent = t("bouton.suivant");
 
-    if (currentDialogue === TEXTES.dialogues.length - 1) {
+    if (currentDialogue === DIALOGUES.length - 1) {
         nextButton.textContent = t("bouton.commencer");
         hint.textContent = t("indice.missionCommence");
     }
@@ -95,33 +105,33 @@ function finishTyping() {
 ========================================= */
 
 function showDialogue(index) {
-    const current = TEXTES.dialogues[index];
+    const current = DIALOGUES[index];
 
     speaker.textContent = current.speaker;
 
     /*
-       Dialogue 3 :
+       Début de la phase "affichage" :
        Le policier glisse à gauche, puis l'avis apparaît.
     */
 
-    if (index === 2) {
+    if (index === DEBUT_AFFICHAGE) {
         characterStage.classList.add("show-poster");
 
         // L'avis apparaît quand le policier a fini de glisser
         setTimeout(() => {
-            if (currentDialogue === 2) {
+            if (currentDialogue === DEBUT_AFFICHAGE) {
                 poster.classList.add("visible");
             }
         }, 700);
     }
 
     /*
-       Dialogue 4 :
+       Début de la phase "après" :
        Le policier revient au centre,
        l'avis rétrécit et se range sur le côté.
     */
 
-    if (index === 3) {
+    if (index === DEBUT_APRES) {
         characterStage.classList.remove("show-poster");
         characterStage.classList.add("poster-small");
     }
@@ -186,7 +196,7 @@ function nextDialogue() {
 
     currentDialogue++;
 
-    if (currentDialogue >= TEXTES.dialogues.length) {
+    if (currentDialogue >= DIALOGUES.length) {
         startChapterOne();
         return;
     }

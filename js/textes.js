@@ -72,32 +72,50 @@ const TEXTES = {
         locuteur: NOM_SERGENT
     },
 
-    dialogues: [
-        {
-            speaker: NOM_SERGENT,
-            text: "Bonjour collègue !"
-        },
-        {
-            speaker: NOM_SERGENT,
-            text: "Je viens de recevoir une affaire de la plus haute importance, tu vas t'en charger."
-        },
-        {
-            speaker: NOM_SERGENT,
-            text: "Un avis de disparition ! Lilith a disparuuuuuuuuuuuuuu !"
-        },
-        {
-            speaker: NOM_SERGENT,
-            text: "Son humain est tout triste ! Il pleure dans ses céréales depuis ce matin. C'est dramatique."
-        },
-        {
-            speaker: NOM_SERGENT,
-            text: "On a résolu aucune affaire depuis 2019, c'est la honte. Mais je crois en toi collègue !"
-        },
-        {
-            speaker: NOM_SERGENT,
-            text: "Je pense que tu devrais commencer par fouiller son appartement."
-        }
-    ],
+    // Dialogues du sergent, séparés selon ce qui se passe à l'écran :
+    //   avant      : l'avis n'est pas encore affiché
+    //   affichage  : le policier se décale et l'avis apparaît (première ligne)
+    //   apres      : l'avis se réduit sur le côté et le policier revient au centre
+    dialogues: {
+        avant: [
+            {
+                speaker: NOM_SERGENT,
+                text: "Bonjour collègue !"
+            },
+            {
+                speaker: NOM_SERGENT,
+                text: "Je viens de recevoir une affaire de la plus haute importance, tu vas t'en charger."
+            },
+            {
+                speaker: NOM_SERGENT,
+                text: "Lilith, le chat de Maiabey, a disparuuuuuuuuuuuuuuuuu !"
+            }
+        ],
+        affichage: [
+            {
+                speaker: NOM_SERGENT,
+                text: "Voici l'avis de disparition !"
+            },
+            {
+                speaker: NOM_SERGENT,
+                text: "Elle a disparu ce matin vers 8h."
+            }
+        ],
+        apres: [
+            {
+                speaker: NOM_SERGENT,
+                text: "Son humain fait que pleurer depuis. C'est grave relou."
+            },
+            {
+                speaker: NOM_SERGENT,
+                text: "On a résolu aucune affaire depuis 2019, c'est trop la loose. Mais je crois en toi super collègue !"
+            },
+            {
+                speaker: NOM_SERGENT,
+                text: "Allez ! Je pense que tu devrais commencer par fouiller son appartement."
+            }
+        ]
+    },
 
     bouton: {
         suivant: "SUIVANT ▶",
