@@ -774,6 +774,32 @@ button:focus-visible,
     display: none;
     overflow: hidden;
 
+    background: #130d1f;
+}
+
+.apartment.visible {
+    display: block;
+}
+
+/*
+   Cadre de la pièce : proportions FIXES (4 / 3) sur tous les appareils.
+   Toute la pièce est dessinée en "cqw" (1 % de la largeur du cadre),
+   donc les formes gardent leurs proportions et restent groupées
+   quelle que soit la taille de l'écran (PC, tablette, téléphone).
+*/
+
+.apt-stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    width: min(100%, calc((100svh - 40px) * 4 / 3), 1000px);
+    aspect-ratio: 4 / 3;
+
+    container-type: inline-size;
+    overflow: hidden;
+
     background:
         repeating-linear-gradient(
             90deg,
@@ -785,13 +811,9 @@ button:focus-visible,
         linear-gradient(
             180deg,
             #ffa35c 0%,
-            #f0803a 45%,
-            #d4622a 78%
+            #f0803a 56%,
+            #d4622a 75%
         );
-}
-
-.apartment.visible {
-    display: block;
 }
 
 /* Une fois la partie 1 commencée, tout le décor de l'intro disparaît
@@ -912,47 +934,51 @@ button:focus-visible,
 
 /* Positions */
 
+/* Positions et tailles en cqw (1 % de la largeur du cadre).
+   Le sol est à 75cqw de haut (cadre 4/3) : les objets posés
+   sur le sol finissent à 56cqw. */
+
 .apt-shelf {
-    left: 60%;
-    top: 14%;
-    width: 24%;
-    height: 22%;
+    left: 60cqw;
+    top: 11cqw;
+    width: 24cqw;
+    height: 17cqw;
 }
 
 .apt-lamp {
-    left: 3%;
-    bottom: 20%;
-    width: 9%;
-    height: 60%;
+    left: 3cqw;
+    top: 13cqw;
+    width: 9cqw;
+    height: 43cqw;
     z-index: 5;
 }
 
 .apt-pc {
-    left: 36%;
-    top: 32%;
-    width: 28%;
-    height: 40%;
+    left: 33cqw;
+    top: 23cqw;
+    width: 32cqw;
+    height: 33cqw;
 }
 
 .apt-fridge {
-    right: 5%;
-    bottom: 22%;
-    width: 14%;
-    height: 52%;
+    left: 81cqw;
+    top: 4cqw;
+    width: 14cqw;
+    height: 52cqw;
 }
 
 .apt-sofa {
-    left: 14%;
-    bottom: 19%;
-    width: 24%;
-    height: 22%;
+    left: 12cqw;
+    top: 36cqw;
+    width: 20cqw;
+    height: 20cqw;
 }
 
 .apt-plant {
-    left: 72%;
-    bottom: 19%;
-    width: 9%;
-    height: 34%;
+    left: 72cqw;
+    top: 22cqw;
+    width: 9cqw;
+    height: 34cqw;
 }
 
 /* Étagère */
