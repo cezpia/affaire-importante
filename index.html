@@ -129,7 +129,104 @@
 
         </section>
 
-        <!-- Partie 1 -->
+        <!-- Partie 1 : appartement de Lilith -->
+
+        <section
+            class="apartment"
+            id="apartment"
+            aria-label="Appartement de Lilith"
+        >
+            <div class="apt-darkness" aria-hidden="true"></div>
+            <div class="apt-floor" aria-hidden="true"></div>
+
+            <p class="apt-title">
+                PARTIE 1<br>
+                L'APPARTEMENT
+            </p>
+
+            <button class="apt-item apt-shelf" type="button" data-item="shelf" aria-label="Étagère">
+                <span class="shelf-books"></span>
+                <span class="shelf-board"></span>
+            </button>
+
+            <button class="apt-item apt-lamp" type="button" data-item="lamp" aria-label="Lampe : allumée, cliquer pour éteindre">
+                <span class="lamp-shade"></span>
+                <span class="lamp-stem"></span>
+                <span class="lamp-base"></span>
+            </button>
+
+            <button class="apt-item apt-pc" type="button" data-item="pc" aria-label="Ordinateur">
+                <span class="pc-monitor">
+                    <span class="pc-screen"></span>
+                </span>
+                <span class="pc-stand"></span>
+                <span class="pc-desk"></span>
+            </button>
+
+            <button class="apt-item apt-fridge" type="button" data-item="fridge" aria-label="Frigo">
+                <span class="fridge-body"></span>
+                <span class="fridge-line"></span>
+                <span class="fridge-handle fridge-handle-top"></span>
+                <span class="fridge-handle fridge-handle-bottom"></span>
+                <span class="fridge-magnet"></span>
+            </button>
+
+            <button class="apt-item apt-sofa" type="button" data-item="sofa" aria-label="Canapé moelleux">
+                <span class="sofa-back"></span>
+                <span class="sofa-arm-left"></span>
+                <span class="sofa-arm-right"></span>
+                <span class="sofa-seat"></span>
+                <span class="sofa-cushion"></span>
+            </button>
+
+            <button class="apt-item apt-plant" type="button" data-item="plant" aria-label="Plante">
+                <span class="plant-leaves"></span>
+                <span class="plant-pot"></span>
+            </button>
+
+            <p class="apt-hint">Clique sur les objets de la pièce.</p>
+
+            <!-- Popup générique : mot de passe, post-it, blagues -->
+
+            <div class="popup" id="popup" hidden>
+                <div
+                    class="popup-box"
+                    id="popupBox"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="popupTitle"
+                >
+                    <button class="popup-close" id="popupClose" type="button" aria-label="Fermer">×</button>
+
+                    <h3 class="popup-title" id="popupTitle"></h3>
+
+                    <p class="popup-text" id="popupText"></p>
+
+                    <div class="postit" id="postit" hidden>
+                        Code du PC : <strong>croquette</strong><br>
+                        Ne le dis à personne. Surtout pas au canapé.
+                    </div>
+
+                    <form class="pc-form" id="pcForm" hidden>
+                        <label for="pcInput">Mot de passe</label>
+                        <input
+                            id="pcInput"
+                            type="text"
+                            autocomplete="off"
+                            spellcheck="false"
+                        >
+                        <p class="pc-error" id="pcError" hidden>
+                            Mot de passe incorrect.
+                        </p>
+                        <button class="popup-btn" type="submit">DÉVERROUILLER ▶</button>
+                    </form>
+
+                    <button class="popup-btn" id="popupOk" type="button">FERMER</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Placeholder : étape 2 (affiché après le bon mot de passe) -->
 
         <section
             class="chapter-screen"
@@ -137,31 +234,22 @@
             aria-labelledby="chapterOneTitle"
         >
             <div class="chapter-icon" aria-hidden="true">
-                🕵️‍♂️
+                💻
             </div>
 
             <h2 id="chapterOneTitle" tabindex="-1">
-                PARTIE 1<br>
-                L'APPARTEMENT
+                ÉTAPE 2<br>
+                LE PC S'ALLUME
             </h2>
 
             <p>
-                Tu arrives devant l'appartement de Lilith.
-            </p>
-
-            <p>
-                La porte est entrouverte.<br>
-                Une odeur suspecte de croquettes flotte dans l'air.
+                Le mot de passe fonctionne. Un dossier s'ouvre à l'écran.
             </p>
 
             <p>
                 <strong>
                     Suite de l'enquête bientôt disponible...
                 </strong>
-            </p>
-
-            <p>
-                Le sergent Moustache a déjà commandé une pizza.
             </p>
         </section>
 
@@ -170,6 +258,7 @@
 </main>
 
 <script src="js/dialogues.js"></script>
+<script src="js/apartment.js"></script>
 <script src="js/main.js"></script>
 
 </body>

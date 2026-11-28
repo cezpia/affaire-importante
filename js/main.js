@@ -141,12 +141,14 @@ function startChapterOne() {
     dialogue.style.display = "none";
     characterStage.style.display = "none";
 
-    chapterOne.classList.add("visible");
+    // Retire tout le décor de l'intro (voir css : .scene.chapter-mode)
+    document.getElementById("scene").classList.add("chapter-mode");
 
     chapterLabel.innerHTML =
         'PARTIE 1<br><span class="chapter-number">N° 002</span>';
 
-    document.getElementById("chapterOneTitle").focus();
+    // La scène de l'appartement (définie dans apartment.js)
+    openApartment();
 }
 
 /* =========================================
