@@ -821,7 +821,7 @@ button:focus-visible,
 /* Une fois la partie 1 commencée, tout le décor de l'intro disparaît
    (dialogue, personnage, avis, fenêtre, titre). */
 
-.scene.chapter-mode > *:not(.apartment):not(.chapter-screen) {
+.scene.chapter-mode > *:not(.apartment):not(.chapter-screen):not(.pc-os) {
     display: none;
 }
 
@@ -1023,21 +1023,22 @@ button:focus-visible,
 
 /* Lampe */
 
-.lamp-shade {
+.apt-lamp-shade {
+    /* Même principe que les autres objets : largeur et hauteur en --u */
     left: 0;
-    right: 0;
     top: 0;
-    height: 24%;
+    width: calc(9 * var(--u));
+    height: calc(10.3 * var(--u));
 
     background: #ffe3a3;
     clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
 }
 
-.apartment.lights-off .lamp-shade {
+.apartment.lights-off .apt-lamp-shade {
     background: #8a6a4a;
 }
 
-.lamp-stem {
+.apt-lamp-stem {
     left: 47%;
     width: 6%;
     top: 22%;
@@ -1046,7 +1047,7 @@ button:focus-visible,
     background: #39233d;
 }
 
-.lamp-base {
+.apt-lamp-base {
     left: 20%;
     right: 20%;
     bottom: 0;
@@ -1089,7 +1090,7 @@ button:focus-visible,
     /* Écran 16/10, à peu près 60 % de la largeur du bureau */
     left: 20%;
     right: 20%;
-    top: 16%;
+    top: 26%;
     height: 36%;
 
     background: #241b36;
@@ -1106,10 +1107,10 @@ button:focus-visible,
 }
 
 .pc-stand {
-    left: 46%;
-    right: 46%;
-    top: 52%;
-    height: 22%;
+    left: 47%;
+    right: 47%;
+    top: 62%;
+    height: 12%;
 
     background: #39233d;
 }
@@ -1301,7 +1302,7 @@ button:focus-visible,
     margin: 0 0 14px;
 
     color: var(--pink);
-    font-size: 16px;
+    font-size: 20px;
     letter-spacing: 2px;
     text-transform: uppercase;
 }
@@ -1309,7 +1310,7 @@ button:focus-visible,
 .popup-text {
     margin: 0 0 18px;
 
-    font-size: 16px;
+    font-size: 18px;
     line-height: 1.7;
 }
 
@@ -1330,7 +1331,8 @@ button:focus-visible,
 
 .popup-btn {
     margin-top: 8px;
-    padding: 10px 16px;
+    padding: 12px 22px;
+    font-size: 18px;
 
     background: #5a3b70;
     border: 2px solid #bca0e5;
@@ -1355,7 +1357,8 @@ button:focus-visible,
 
 .pc-form input {
     width: 100%;
-    padding: 10px 12px;
+    padding: 14px 16px;
+    font-size: 18px;
 
     background: #1b1429;
     border: 2px solid #bca0e5;
@@ -1369,7 +1372,7 @@ button:focus-visible,
     margin: 10px 0 0;
 
     color: #ff8fa3;
-    font-size: 13px;
+    font-size: 17px;
 }
 
 .postit {
@@ -1388,6 +1391,673 @@ button:focus-visible,
 .postit strong {
     color: #a83270;
     font-size: 20px;
+}
+
+/* =========================================
+   PARTIE 2 : FAUX OS DU PC DE LILITH
+========================================= */
+
+.pc-os {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #2a1d3d;
+    color: #39233d;
+    font-family: Tahoma, Verdana, "Segoe UI", sans-serif;
+    font-size: 18px;
+    user-select: none;
+}
+
+/* Bureau : fond dégradé rose / violet / bleu, petite trame */
+
+.os-desktop {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.05) 0px,
+            rgba(255, 255, 255, 0.05) 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+        radial-gradient(ellipse at 25% 15%, #ffd2e9 0%, transparent 55%),
+        linear-gradient(135deg, #ff91c8 0%, #bd9cff 55%, #8fd3ff 100%);
+}
+
+/* Icônes du bureau */
+
+.os-icons {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    bottom: 12px;
+
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 10px;
+}
+
+.os-icon {
+    width: 160px;
+    padding: 8px 4px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    background: none;
+    border: 2px solid transparent;
+    color: #fff;
+    cursor: pointer;
+
+    font-family: inherit;
+    font-size: 20px;
+    text-shadow: 2px 2px 0 #39233d;
+}
+
+.os-icon.is-selected {
+    background: rgba(57, 35, 61, 0.35);
+    border-color: rgba(255, 255, 255, 0.7);
+}
+
+.os-icon-img {
+    font-size: 84px;
+    line-height: 1;
+    filter: drop-shadow(3px 4px 0 #39233d);
+}
+
+.os-icon-label {
+    padding: 1px 4px;
+    text-align: center;
+    word-break: break-word;
+    line-height: 1.2;
+}
+
+/* Fenêtres */
+
+.os-window {
+    position: absolute;
+    left: 40px;
+    top: 30px;
+
+    width: 620px;
+    max-width: calc(100% - 16px);
+    height: 460px;
+    max-height: calc(100% - 16px);
+
+    display: flex;
+    flex-direction: column;
+
+    background: #fff6fb;
+    border: 3px solid #39233d;
+    box-shadow:
+        5px 6px 0 #39233d,
+        0 0 25px rgba(0, 0, 0, 0.25);
+}
+
+.os-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    padding: 4px 4px 4px 10px;
+
+    background: linear-gradient(90deg, #ff91c8, #bd9cff);
+    border-bottom: 3px solid #39233d;
+    color: #fff;
+    font-weight: bold;
+
+    cursor: grab;
+    touch-action: none;
+}
+
+.os-title {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-shadow: 1px 1px 0 #39233d;
+}
+
+.os-winbtns {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.os-winbtn {
+    width: 36px;
+    height: 32px;
+
+    background: #fff6fb;
+    border: 2px solid #39233d;
+    color: #39233d;
+    font: bold 20px Tahoma, sans-serif;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.os-winbtn:hover {
+    background: #ffd2e9;
+}
+
+.os-winbtn[data-close]:hover {
+    background: #ff6b8b;
+    color: #fff;
+}
+
+.os-body {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 12px;
+}
+
+.os-actions {
+    margin-top: 14px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Barre des tâches */
+
+.os-taskbar {
+    flex-shrink: 0;
+    height: 60px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px;
+
+    background: #39233d;
+    border-top: 3px solid #ff91c8;
+    color: #fff;
+}
+
+.os-logo {
+    padding: 4px 10px;
+    background: #5a3b70;
+    border: 2px solid #bca0e5;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.os-tasks {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 6px;
+    overflow: hidden;
+}
+
+.os-task {
+    max-width: 240px;
+    height: 44px;
+    padding: 0 14px;
+
+    background: #5a3b70;
+    border: 2px solid #bca0e5;
+    color: #fff;
+    font: 17px Tahoma, sans-serif;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.os-task.is-active {
+    background: #ff91c8;
+    border-color: #fff;
+    color: #39233d;
+    font-weight: bold;
+}
+
+.os-clock {
+    flex-shrink: 0;
+    padding: 4px 8px;
+    border: 2px solid #bca0e5;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Email */
+
+.email-layout {
+    display: grid;
+    grid-template-columns: 36% 1fr;
+    padding: 0;
+}
+
+.email-list {
+    border-right: 2px solid #39233d;
+    background: #ffe6f2;
+}
+
+.email-item {
+    width: 100%;
+    padding: 10px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    background: #fff6fb;
+    border: 0;
+    border-bottom: 2px solid #39233d;
+    color: #39233d;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+}
+
+.email-item.is-active {
+    background: #ffd2e9;
+}
+
+.email-item span {
+    font-size: 16px;
+    opacity: 0.8;
+}
+
+.email-item small {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.email-read {
+    padding: 14px;
+    line-height: 1.6;
+}
+
+.email-meta {
+    margin: 0 0 12px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed #bca0e5;
+    font-size: 17px;
+}
+
+/* Corbeille */
+
+.trash-status {
+    margin: 0 0 12px;
+    font-size: 17px;
+}
+
+.trash-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.trash-item {
+    width: 100%;
+    padding: 16px;
+
+    background: #ffe6f2;
+    border: 2px solid #39233d;
+    color: #39233d;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.trash-item.is-selected {
+    background: #bd9cff;
+    color: #fff;
+}
+
+/* Navigateur */
+
+.web-body {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.browser-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+
+    background: #ffe6f2;
+    border-bottom: 2px solid #39233d;
+}
+
+.os-navbtn {
+    height: 42px;
+    min-width: 42px;
+    padding: 0 12px;
+
+    background: #fff6fb;
+    border: 2px solid #39233d;
+    color: #39233d;
+    font: 17px Tahoma, sans-serif;
+    cursor: pointer;
+}
+
+.os-navbtn:hover {
+    background: #ffd2e9;
+}
+
+.os-navbtn-wide {
+    white-space: nowrap;
+}
+
+.browser-addr {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    padding: 6px 10px;
+
+    background: #fff;
+    border: 2px solid #39233d;
+    font-family: "Courier New", monospace;
+    font-size: 17px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.history-panel {
+    position: absolute;
+    top: 48px;
+    right: 10px;
+    z-index: 5;
+
+    width: min(400px, calc(100% - 20px));
+    padding: 10px;
+
+    background: #fff;
+    border: 2px solid #39233d;
+    box-shadow: 4px 4px 0 #39233d;
+}
+
+.history-title {
+    margin: 0 0 8px;
+    font-weight: bold;
+    color: #a83270;
+}
+
+.history-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.history-item {
+    width: 100%;
+    padding: 6px;
+
+    display: flex;
+    flex-direction: column;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid #ffd2e9;
+    color: #39233d;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.history-item:hover {
+    background: #ffd2e9;
+}
+
+.history-item small {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.web-page {
+    flex: 1;
+    padding: 18px;
+    line-height: 1.6;
+}
+
+.search-logo {
+    margin: 30px 0 16px;
+    text-align: center;
+    font-size: 48px;
+    font-weight: bold;
+    color: #ff5fa8;
+}
+
+.search-form {
+    display: flex;
+    gap: 6px;
+}
+
+.search-form input,
+.site-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+
+    background: #fff;
+    border: 2px solid #39233d;
+    color: #39233d;
+    font: inherit;
+}
+
+.search-form .popup-btn,
+.site-form .popup-btn {
+    margin-top: 0;
+}
+
+.result-card {
+    padding: 12px;
+    background: #ffe6f2;
+    border: 2px solid #bca0e5;
+}
+
+.result-link {
+    padding: 0;
+    background: none;
+    border: 0;
+    color: #2d5bd1;
+    font: bold 19px Tahoma, sans-serif;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.site-page {
+    padding: 14px;
+    background: #f3f7ff;
+    border: 2px solid #39233d;
+}
+
+.site-title {
+    margin: 0 0 8px;
+    font-family: Georgia, serif;
+    color: #2d5bd1;
+}
+
+.captcha {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0;
+    padding: 10px;
+    background: #fff;
+    border: 2px dashed #39233d;
+    cursor: pointer;
+}
+
+.captcha input {
+    width: 26px;
+    height: 26px;
+}
+
+.site-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 17px;
+}
+
+.site-form .pc-error {
+    margin-top: 8px;
+}
+
+.site-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.site-form .popup-btn {
+    align-self: flex-end;
+}
+
+.site-form input:disabled {
+    opacity: 0.5;
+}
+
+/* Bloc-notes (fichier secret) */
+
+.note-text {
+    margin: 0;
+    min-height: 100%;
+    font-family: "Courier New", monospace;
+    font-size: 20px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    color: #39233d;
+}
+
+/* =========================================
+   EFFET ÉCRAN RÉTRO (scanlines, vignette, scintillement)
+   Calques purement visuels : ils ne bloquent pas les clics.
+========================================= */
+
+.pc-os {
+    filter: saturate(1.1) contrast(1.05);
+}
+
+/* Lignes de balayage */
+
+.pc-os::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.08) 0px,
+        rgba(0, 0, 0, 0.08) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+}
+
+/* Vignette + léger scintillement de l'écran */
+
+.pc-os::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 55%,
+        rgba(10, 4, 18, 0.6) 100%
+    );
+    box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.5);
+
+    animation: crt-flicker 5s infinite;
+}
+
+@keyframes crt-flicker {
+    0%, 100% { opacity: 1; }
+    91% { opacity: 1; }
+    92% { opacity: 0.85; }
+    93% { opacity: 1; }
+    96% { opacity: 0.93; }
+    97% { opacity: 1; }
+}
+
+/* Bande lumineuse qui défile lentement sur le bureau */
+
+.os-desktop::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -160px;
+    height: 160px;
+    z-index: 1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        180deg,
+        transparent,
+        rgba(255, 255, 255, 0.09),
+        transparent
+    );
+
+    animation: crt-roll 7s linear infinite;
+}
+
+@keyframes crt-roll {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(100% + 320px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .os-desktop::after,
+    .pc-os::after {
+        animation: none;
+    }
+}
+
+/* Petits écrans : fenêtres plus simples, icônes plus petites */
+
+@media (max-width: 700px) {
+    .os-icons {
+        gap: 6px;
+    }
+
+    .os-icon {
+        width: 124px;
+    }
+
+    .os-icon-img {
+        font-size: 70px;
+    }
+
+    .os-icon-label {
+        font-size: 16px;
+    }
+
+    .os-window {
+        left: 8px !important;
+        top: 8px !important;
+        width: calc(100% - 16px);
+    }
+
+    .email-layout {
+        grid-template-columns: 40% 1fr;
+    }
+
+    .os-task {
+        max-width: 160px;
+    }
 }
 
 /* =========================================

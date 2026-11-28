@@ -150,9 +150,9 @@
             </button>
 
             <button class="apt-item apt-lamp" type="button" data-item="lamp" aria-label="Lampe : allumée, cliquer pour éteindre">
-                <span class="lamp-shade"></span>
-                <span class="lamp-stem"></span>
-                <span class="lamp-base"></span>
+                <span class="apt-lamp-shade"></span>
+                <span class="apt-lamp-stem"></span>
+                <span class="apt-lamp-base"></span>
             </button>
 
             <button class="apt-item apt-pc" type="button" data-item="pc" aria-label="Ordinateur">
@@ -227,7 +227,145 @@
           </div>
         </section>
 
-        <!-- Placeholder : étape 2 (affiché après le bon mot de passe) -->
+        <!-- Partie 2 : le PC de Lilith (faux OS) -->
+
+        <section
+            class="pc-os"
+            id="pcOs"
+            aria-label="Ordinateur de Lilith"
+            hidden
+        >
+            <div class="os-desktop" id="osDesktop">
+
+                <div class="os-icons" id="osIcons">
+                    <button class="os-icon" type="button" data-app="email">
+                        <span class="os-icon-img" aria-hidden="true">📧</span>
+                        <span class="os-icon-label">Email</span>
+                    </button>
+
+                    <button class="os-icon" type="button" data-app="trash">
+                        <span class="os-icon-img" aria-hidden="true">🗑️</span>
+                        <span class="os-icon-label">Corbeille</span>
+                    </button>
+
+                    <button class="os-icon" type="button" data-app="web">
+                        <span class="os-icon-img" aria-hidden="true">🌐</span>
+                        <span class="os-icon-label">Web</span>
+                    </button>
+                </div>
+
+                <!-- Fenêtre : Email -->
+
+                <div class="os-window" id="win-email" data-app="email" data-title="Email" hidden>
+                    <div class="os-titlebar">
+                        <span class="os-title">📧 Email</span>
+                        <span class="os-winbtns">
+                            <button class="os-winbtn" type="button" data-min aria-label="Réduire">–</button>
+                            <button class="os-winbtn" type="button" data-close aria-label="Fermer">×</button>
+                        </span>
+                    </div>
+                    <div class="os-body email-layout">
+                        <div class="email-list">
+                            <button class="email-item is-active" type="button">
+                                <strong>Lilith</strong>
+                                <span>Je pars faire des trucs de chat…</span>
+                                <small>Aujourd'hui 07:58</small>
+                            </button>
+                        </div>
+                        <div class="email-read">
+                            <p class="email-meta">
+                                <b>De :</b> Lilith<br>
+                                <b>À :</b> Les amis<br>
+                                <b>Objet :</b> (sans objet)
+                            </p>
+                            <p>Je pars faire des trucs de chat. Ne m'attendez pas.</p>
+                            <p>Lilith</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fenêtre : Corbeille -->
+
+                <div class="os-window" id="win-trash" data-app="trash" data-title="Corbeille" hidden>
+                    <div class="os-titlebar">
+                        <span class="os-title">🗑️ Corbeille</span>
+                        <span class="os-winbtns">
+                            <button class="os-winbtn" type="button" data-min aria-label="Réduire">–</button>
+                            <button class="os-winbtn" type="button" data-close aria-label="Fermer">×</button>
+                        </span>
+                    </div>
+                    <div class="os-body">
+                        <p class="trash-status" id="trashStatus">
+                            Sélectionne un élément puis clique sur RESTAURER.
+                        </p>
+                        <ul class="trash-list" id="trashList">
+                            <li>
+                                <button class="trash-item" type="button" id="trashSecret">
+                                    📄 secret_FINAL_V8.txt
+                                </button>
+                            </li>
+                        </ul>
+                        <div class="os-actions">
+                            <button class="popup-btn" type="button" id="restoreBtn">RESTAURER</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fenêtre : Navigateur -->
+
+                <div class="os-window os-window-web" id="win-web" data-app="web" data-title="Navigateur" hidden>
+                    <div class="os-titlebar">
+                        <span class="os-title">🌐 Navigateur</span>
+                        <span class="os-winbtns">
+                            <button class="os-winbtn" type="button" data-min aria-label="Réduire">–</button>
+                            <button class="os-winbtn" type="button" data-close aria-label="Fermer">×</button>
+                        </span>
+                    </div>
+                    <div class="os-body web-body">
+                        <div class="browser-toolbar">
+                            <button class="os-navbtn" id="navBack" type="button" aria-label="Précédent">◀</button>
+                            <button class="os-navbtn" id="navHome" type="button" aria-label="Accueil">⌂</button>
+                            <div class="browser-addr" id="browserAddr">ronronle.chat</div>
+                            <button class="os-navbtn os-navbtn-wide" id="historyBtn" type="button" aria-expanded="false">🕘 Historique</button>
+                        </div>
+                        <div class="history-panel" id="historyPanel" hidden>
+                            <p class="history-title">Historique</p>
+                            <ul class="history-list" id="historyList"></ul>
+                        </div>
+                        <div class="web-page" id="webPage"></div>
+                    </div>
+                </div>
+
+                <!-- Fenêtre : fichier secret (Bloc-notes) -->
+
+                <div class="os-window" id="win-note" data-app="note" data-title="Bloc-notes" hidden>
+                    <div class="os-titlebar">
+                        <span class="os-title">📄 secret_FINAL_V8.txt - Bloc-notes</span>
+                        <span class="os-winbtns">
+                            <button class="os-winbtn" type="button" data-min aria-label="Réduire">–</button>
+                            <button class="os-winbtn" type="button" data-close aria-label="Fermer">×</button>
+                        </span>
+                    </div>
+                    <div class="os-body">
+                        <pre class="note-text">Mot de passe du Parc aux Pigeons :
+
+ronron
+
+NE PAS DONNER AU CANAPÉ.
+(version 8, cette fois c'est la bonne)</pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="os-taskbar">
+                <span class="os-logo">🌸 LilithOS</span>
+                <div class="os-tasks" id="osTasks"></div>
+                <span class="os-clock" id="osClock"></span>
+            </div>
+        </section>
+
+        <!-- Placeholder : étape 3 (affiché après la connexion au site) -->
 
         <section
             class="chapter-screen"
@@ -235,16 +373,16 @@
             aria-labelledby="chapterOneTitle"
         >
             <div class="chapter-icon" aria-hidden="true">
-                💻
+                🏙️
             </div>
 
             <h2 id="chapterOneTitle" tabindex="-1">
-                ÉTAPE 2<br>
-                LE PC S'ALLUME
+                ÉTAPE 3<br>
+                LA VILLE
             </h2>
 
             <p>
-                Le mot de passe fonctionne. Un dossier s'ouvre à l'écran.
+                Lilith est quelque part en ville. Il est temps de la chercher.
             </p>
 
             <p>
@@ -260,6 +398,7 @@
 
 <script src="js/dialogues.js"></script>
 <script src="js/apartment.js"></script>
+<script src="js/pc.js"></script>
 <script src="js/main.js"></script>
 
 </body>

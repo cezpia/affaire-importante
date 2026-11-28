@@ -19,7 +19,6 @@ const pcError = document.getElementById("pcError");
 const popupOk = document.getElementById("popupOk");
 const popupClose = document.getElementById("popupClose");
 
-const stepTwoScreen = document.getElementById("chapterOne");
 
 /* Blagues affichées par le canapé, la plante et l'étagère */
 
@@ -71,15 +70,13 @@ if ("ResizeObserver" in window) {
     window.addEventListener("resize", updateRoomUnit);
 }
 
-/* Étape 2 : placeholder, affiché après le bon mot de passe */
+/* Partie 2 : le PC s'ouvre après le bon mot de passe (js/pc.js) */
 
 function showStepTwo() {
     closePopup();
 
     apartment.classList.remove("visible");
-    stepTwoScreen.classList.add("visible");
-
-    document.getElementById("chapterOneTitle").focus();
+    openPC();
 }
 
 /* =========================================
