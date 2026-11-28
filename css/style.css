@@ -783,7 +783,7 @@ button:focus-visible,
 
 /*
    Cadre de la pièce : proportions FIXES (4 / 3) sur tous les appareils.
-   Toute la pièce est dessinée en "cqw" (1 % de la largeur du cadre),
+   Toute la pièce est dessinée avec --u (1 % de la largeur du cadre),
    donc les formes gardent leurs proportions et restent groupées
    quelle que soit la taille de l'écran (PC, tablette, téléphone).
 */
@@ -797,7 +797,9 @@ button:focus-visible,
     width: min(100%, calc((100svh - 40px) * 4 / 3), 1000px);
     aspect-ratio: 4 / 3;
 
-    container-type: inline-size;
+    /* --u = 1 % de la largeur du cadre, calculé en JavaScript (js/apartment.js) */
+    --u: 10px;
+
     overflow: hidden;
 
     background:
@@ -830,7 +832,7 @@ button:focus-visible,
     left: 0;
     right: 0;
     bottom: 0;
-    height: 17cqw;
+    height: calc(17 * var(--u));
 
     background:
         repeating-linear-gradient(
@@ -916,10 +918,17 @@ button:focus-visible,
     transition: filter 0.2s, transform 0.2s;
 }
 
-.apt-item:hover,
+/* Survol uniquement sur écran avec souris : sur téléphone, le tap
+   laissait l'objet « collé » en position survolée. */
+@media (hover: hover) {
+    .apt-item:hover {
+        filter: drop-shadow(0 0 6px #fff0c9) brightness(1.1);
+        transform: translateY(-3px);
+    }
+}
+
 .apt-item:focus-visible {
     filter: drop-shadow(0 0 6px #fff0c9) brightness(1.1);
-    transform: translateY(-3px);
 }
 
 .apt-item:focus-visible {
@@ -934,51 +943,51 @@ button:focus-visible,
 
 /* Positions */
 
-/* Positions et tailles en cqw (1 % de la largeur du cadre).
-   Le cadre fait 75cqw de haut ; le sol commence à 58cqw
-   (sol de 17cqw). Tout ce qui est posé au sol finit à 58cqw. */
+/* Positions et tailles en unités --u (1 % de la largeur du cadre).
+   Le cadre fait 75 --u de haut ; le sol commence à 58 --u
+   (sol de 17 --u). Tout ce qui est posé au sol finit à 58 --u. */
 
 .apt-shelf {
-    left: 60cqw;
-    top: 11cqw;
-    width: 24cqw;
-    height: 17cqw;
+    left: calc(60 * var(--u));
+    top: calc(11 * var(--u));
+    width: calc(24 * var(--u));
+    height: calc(17 * var(--u));
 }
 
 .apt-lamp {
-    left: 3cqw;
-    top: 15cqw;
-    width: 9cqw;
-    height: 43cqw;
+    left: calc(3 * var(--u));
+    top: calc(15 * var(--u));
+    width: calc(9 * var(--u));
+    height: calc(43 * var(--u));
     z-index: 5;
 }
 
 .apt-pc {
-    left: 33cqw;
-    top: 25cqw;
-    width: 32cqw;
-    height: 33cqw;
+    left: calc(33 * var(--u));
+    top: calc(25 * var(--u));
+    width: calc(32 * var(--u));
+    height: calc(33 * var(--u));
 }
 
 .apt-fridge {
-    left: 81cqw;
-    top: 6cqw;
-    width: 14cqw;
-    height: 52cqw;
+    left: calc(81 * var(--u));
+    top: calc(6 * var(--u));
+    width: calc(14 * var(--u));
+    height: calc(52 * var(--u));
 }
 
 .apt-sofa {
-    left: 12cqw;
-    top: 38cqw;
-    width: 20cqw;
-    height: 20cqw;
+    left: calc(12 * var(--u));
+    top: calc(38 * var(--u));
+    width: calc(20 * var(--u));
+    height: calc(20 * var(--u));
 }
 
 .apt-plant {
-    left: 72cqw;
-    top: 24cqw;
-    width: 9cqw;
-    height: 34cqw;
+    left: calc(72 * var(--u));
+    top: calc(24 * var(--u));
+    width: calc(9 * var(--u));
+    height: calc(34 * var(--u));
 }
 
 /* Étagère */

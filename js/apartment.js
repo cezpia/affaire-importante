@@ -44,6 +44,31 @@ const jokes = {
 
 function openApartment() {
     apartment.classList.add("visible");
+    updateRoomUnit();
+}
+
+/* =========================================
+   TAILLE DE LA PIÈCE
+   --u = 1 % de la largeur du cadre, en pixels.
+   Tous les objets sont dimensionnés avec --u,
+   donc ils gardent leurs proportions sur tous les écrans.
+========================================= */
+
+const aptStage = document.getElementById("aptStage");
+
+function updateRoomUnit() {
+    const width = aptStage.clientWidth;
+
+    // Ne rien faire tant que la pièce est cachée (largeur nulle)
+    if (width > 0) {
+        aptStage.style.setProperty("--u", (width / 100) + "px");
+    }
+}
+
+if ("ResizeObserver" in window) {
+    new ResizeObserver(updateRoomUnit).observe(aptStage);
+} else {
+    window.addEventListener("resize", updateRoomUnit);
 }
 
 /* Étape 2 : placeholder, affiché après le bon mot de passe */
