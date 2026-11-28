@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Affaire Lilith — Enquête féline</title>
+
+<style>
+:root {
+    --pink: #ff91c8;
+    --pink-light: #ffd2e9;
+    --purple: #bd9cff;
+    --cream: #fff3dc;
+    --dark: #100d1c;
+    --text: #f9edff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: var(--dark);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(ellipse at 50% 20%, #382448 0%, transparent 60%),
+        #100d1c;
+
+    color: var(--text);
+    font-family: "Courier New", monospace;
+    overflow-x: hidden;
+}
+
+button {
+    font: inherit;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--cream);
+    outline-offset: 5px;
+}
+
+.game {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 720px;
+
+    position: relative;
+    overflow: hidden;
+
+    background: #1b1429;
+
+    box-shadow:
+        0 0 80px rgba(190, 130, 255, 0.12),
+        0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.scene {
+    position: relative;
+    min-height: 720px;
+    height: 100%;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(19, 13, 31, 0.05) 0%,
+            rgba(19, 13, 31, 0.1) 45%,
+            rgba(19, 13, 31, 0.95) 100%
+        ),
+        radial-gradient(
+            ellipse at 50% 25%,
+            #76518a 0%,
+            #392748 35%,
+            #20172d 75%
+        );
+}
+
+/* Décor */
+
+.window {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 42%;
+    height: 42%;
+
+    background:
+        linear-gradient(
+            180deg,
+            #31274f 0%,
+            #59416e 50%,
+            #f6a8ce 100%
+        );
+
+    border: 10px solid #21192f;
+
+    box-shadow:
+        0 0 0 3px #58436e,
+        0 0 50px rgba(255, 145, 200, 0.15);
+}
+
+.window::before {
+    content: "";
+    position: absolute;
+
+    width: 8px;
+    height: 100%;
+
+    background: #21192f;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.window::after {
+    content: "";
+    position: absolute;
+
+    height: 8px;
+    width: 100%;
+
+    background: #21192f;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.moon {
+    position: absolute;
+    top: 15%;
+    right: 18%;
+
+    width: 65px;
+    height: 65px;
+
+    border-radius: 50%;
+    background: #ffe4ed;
+
+    box-shadow:
+        0 0 20px rgba(255, 228, 237, 0.4),
+        0 0 60px rgba(255, 228, 237, 0.2);
+}
+
+.rain {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+    opacity: 0.18;
+
+    background-image:
+        repeating-linear-gradient(
+            110deg,
+            transparent 0px,
+            transparent 18px,
+            rgba(220, 210, 255, 0.4) 19px,
+            transparent 20px
+        );
+
+    background-size: 80px 120px;
+    animation: rain 1.8s linear infinite;
+}
+
+@keyframes rain {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: -80px 120px;
+    }
+}
+
+.floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    height: 35%;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 95px,
+            rgba(255, 255, 255, 0.025) 96px,
+            transparent 98px
+        ),
+        linear-gradient(
+            180deg,
+            #2a2039,
+            #17111f
+        );
+
+    border-top: 4px solid #4b365f;
+}
+
+.desk {
+    position: absolute;
+    bottom: 24%;
+    left: 0;
+    right: 0;
+
+    height: 16%;
+
+    background:
+        linear-gradient(
+            180deg,
+            #8b5a75 0%,
+            #5c3a59 15%,
+            #38243f 100%
+        );
+
+    border-top: 6px solid #c17a9d;
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.35);
+}
+
+.desk::after {
+    content: "";
+    position: absolute;
+    bottom: -100%;
+    left: 10%;
+    right: 10%;
+
+    height: 100%;
+
+    background: #25182d;
+    border-left: 8px solid #4c3153;
+    border-right: 8px solid #4c3153;
+}
+
+.lamp {
+    position: absolute;
+    bottom: 40%;
+    left: 12%;
+
+    width: 90px;
+    height: 110px;
+}
+
+.lamp-shade {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 90px;
+    height: 45px;
+
+    background: #f3a5cb;
+    clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+
+    filter: drop-shadow(0 0 10px rgba(255, 145, 200, 0.4));
+}
+
+.lamp-stem {
+    position: absolute;
+    top: 40px;
+    left: 42px;
+
+    width: 8px;
+    height: 60px;
+
+    background: #b78dbb;
+}
+
+.lamp-base {
+    position: absolute;
+    bottom: 0;
+    left: 20px;
+
+    width: 50px;
+    height: 10px;
+
+    background: #d3a0c8;
+}
+
+.files {
+    position: absolute;
+    bottom: 40%;
+    right: 15%;
+
+    width: 110px;
+    height: 60px;
+}
+
+.file {
+    position: absolute;
+    width: 100px;
+    height: 35px;
+
+    background: #a17bc1;
+    border: 3px solid #d0a6e9;
+}
+
+.file:nth-child(1) {
+    bottom: 0;
+    transform: rotate(-5deg);
+}
+
+.file:nth-child(2) {
+    bottom: 15px;
+    background: #db91b8;
+    transform: rotate(4deg);
+}
+
+.file:nth-child(3) {
+    bottom: 30px;
+    background: #8372b9;
+    transform: rotate(-2deg);
+}
+
+/* Interface */
+
+.top-ui {
+    position: absolute;
+    top: 25px;
+    left: 30px;
+    right: 30px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    z-index: 5;
+    gap: 20px;
+}
+
+.logo h1 {
+    margin: 0;
+
+    color: var(--pink);
+    font-size: clamp(18px, 3vw, 30px);
+
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    text-shadow: 3px 3px 0 #382448;
+}
+
+.logo p {
+    margin: 8px 0 0;
+
+    color: #d8c6e8;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.chapter {
+    color: var(--cream);
+    font-size: 12px;
+    text-align: right;
+    letter-spacing: 2px;
+
+    text-shadow: 2px 2px 0 #382448;
+}
+
+/* Personnage */
+
+.character {
+    position: absolute;
+
+    bottom: 24%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 35%;
+    max-width: 380px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    z-index: 3;
+
+    animation: characterEnter 0.8s ease-out;
+}
+
+.character img {
+    display: block;
+
+    width: 100%;
+    max-height: 440px;
+
+    object-fit: contain;
+    object-position: bottom;
+
+    image-rendering: pixelated;
+
+    filter:
+        drop-shadow(0 0 25px rgba(190, 140, 255, 0.15))
+        drop-shadow(0 10px 0 rgba(0, 0, 0, 0.2));
+}
+
+@keyframes characterEnter {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/* Dialogue RPG */
+
+.dialogue {
+    position: absolute;
+
+    bottom: 28px;
+    left: 28px;
+    right: 28px;
+
+    z-index: 10;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(40, 27, 57, 0.97),
+            rgba(25, 17, 38, 0.98)
+        );
+
+    border: 3px solid #bca0e5;
+
+    box-shadow:
+        0 0 0 3px #291d3a,
+        0 0 25px rgba(189, 156, 255, 0.15);
+
+    padding: 22px 26px 18px;
+
+    min-height: 170px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.dialogue::before {
+    content: "";
+    position: absolute;
+
+    top: -3px;
+    left: 20px;
+    right: 20px;
+
+    height: 3px;
+
+    background: var(--pink);
+}
+
+.speaker {
+    position: absolute;
+    top: -19px;
+    left: 20px;
+
+    padding: 7px 14px;
+
+    background: #5a3b70;
+    border: 2px solid #bca0e5;
+
+    color: var(--pink-light);
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    text-shadow: 1px 1px 0 #291d3a;
+}
+
+.dialogue-text {
+    margin: 8px 0 0;
+
+    color: var(--cream);
+
+    font-size: clamp(15px, 2.2vw, 20px);
+    line-height: 1.8;
+
+    min-height: 58px;
+
+    white-space: pre-wrap;
+}
+
+.dialogue-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+}
+
+.hint {
+    color: #b9a6d0;
+    font-size: 11px;
+}
+
+.next {
+    background: transparent;
+    border: none;
+
+    color: var(--pink);
+    font-weight: bold;
+
+    padding: 8px 12px;
+
+    cursor: pointer;
+
+    text-shadow: 0 0 12px rgba(255, 145, 200, 0.25);
+
+    transition:
+        color 0.2s,
+        transform 0.2s;
+}
+
+.next:hover {
+    color: white;
+    transform: translateX(4px);
+}
+
+.next:active {
+    transform: translateX(1px);
+}
+
+/* Curseur de texte */
+
+.cursor {
+    display: inline-block;
+
+    width: 10px;
+    height: 18px;
+
+    margin-left: 5px;
+    vertical-align: middle;
+
+    background: var(--pink);
+
+    animation: blink 0.7s steps(2) infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Avis de disparition */
+
+.poster-event {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%) scale(0.7);
+
+    width: min(340px, 80%);
+
+    padding: 20px;
+
+    background: #fff0d6;
+    color: #39233d;
+
+    border: 5px solid #ff91c8;
+
+    text-align: center;
+
+    z-index: 8;
+
+    opacity: 0;
+    pointer-events: none;
+
+    box-shadow:
+        0 0 0 5px rgba(30, 18, 42, 0.8),
+        0 0 50px rgba(255, 145, 200, 0.4);
+
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s ease;
+}
+
+.poster-event.visible {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.poster-event h2 {
+    margin: 0 0 12px;
+
+    font-size: 22px;
+    color: #a83270;
+    letter-spacing: 2px;
+}
+
+.poster-event img {
+    width: 100%;
+    height: 170px;
+
+    object-fit: contain;
+
+    background: #f8d9e8;
+    border: 3px solid #a83270;
+
+    image-rendering: pixelated;
+}
+
+.poster-name {
+    margin: 12px 0 5px;
+
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.poster-event p {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Partie 1 */
+
+.chapter-screen {
+    display: none;
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 20;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 35%,
+            #49305d,
+            #1a1328 75%
+        );
+
+    text-align: center;
+
+    padding: 100px 25px 40px;
+}
+
+.chapter-screen.visible {
+    display: block;
+    animation: chapterFade 0.8s ease-out;
+}
+
+.chapter-screen h2 {
+    color: var(--pink);
+    font-size: clamp(22px, 5vw, 38px);
+}
+
+.chapter-screen p {
+    color: #e2d3f0;
+    line-height: 2;
+    font-size: 15px;
+}
+
+.chapter-icon {
+    font-size: 70px;
+    margin-bottom: 20px;
+}
+
+@keyframes chapterFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+    .game,
+    .scene {
+        min-height: 100svh;
+    }
+
+    .window {
+        width: 65%;
+        height: 35%;
+    }
+
+    .moon {
+        width: 40px;
+        height: 40px;
+        right: 15%;
+    }
+
+    .character {
+        width: 65%;
+        max-width: 280px;
+        bottom: 30%;
+    }
+
+    .character img {
+        max-height: 330px;
+    }
+
+    .desk {
+        bottom: 28%;
+        height: 12%;
+    }
+
+    .lamp {
+        left: 5%;
+        transform: scale(0.7);
+        transform-origin: bottom left;
+    }
+
+    .files {
+        right: 5%;
+        transform: scale(0.7);
+        transform-origin: bottom right;
+    }
+
+    .top-ui {
+        top: 20px;
+        left: 18px;
+        right: 18px;
+    }
+
+    .logo h1 {
+        font-size: 17px;
+        letter-spacing: 1px;
+    }
+
+    .logo p {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .chapter {
+        font-size: 10px;
+    }
+
+    .dialogue {
+        bottom: 15px;
+        left: 12px;
+        right: 12px;
+
+        padding: 22px 17px 14px;
+
+        min-height: 185px;
+    }
+
+    .dialogue-text {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .dialogue-bottom {
+        align-items: flex-end;
+    }
+
+    .hint {
+        font-size: 10px;
+        max-width: 55%;
+    }
+
+    .next {
+        font-size: 12px;
+        padding: 10px 4px;
+    }
+
+    .poster-event {
+        width: min(290px, 85%);
+    }
+
+    .poster-event img {
+        height: 140px;
+    }
+}
+
+@media (max-height: 650px) and (min-width: 701px) {
+    .game,
+    .scene {
+        min-height: 600px;
+    }
+
+    .character {
+        bottom: 22%;
+    }
+
+    .character img {
+        max-height: 330px;
+    }
+
+    .dialogue {
+        bottom: 15px;
+        min-height: 145px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="game" aria-label="Affaire Lilith, jeu d'enquête">
+
+    <div class="scene" id="scene">
+
+        <!-- Décor du commissariat -->
+
+        <div class="window" aria-hidden="true">
+            <div class="moon"></div>
+        </div>
+
+        <div class="rain" aria-hidden="true"></div>
+        <div class="floor" aria-hidden="true"></div>
+        <div class="desk" aria-hidden="true"></div>
+
+        <div class="lamp" aria-hidden="true">
+            <div class="lamp-shade"></div>
+            <div class="lamp-stem"></div>
+            <div class="lamp-base"></div>
+        </div>
+
+        <div class="files" aria-hidden="true">
+            <div class="file"></div>
+            <div class="file"></div>
+            <div class="file"></div>
+        </div>
+
+        <!-- Interface -->
+
+        <header class="top-ui">
+            <div class="logo">
+                <h1>Affaire Lilith</h1>
+                <p>POLICE DE L'ABSURDE</p>
+            </div>
+
+            <div class="chapter" id="chapterLabel">
+                INTRODUCTION<br>
+                <span style="color: var(--pink);">N° 001</span>
+            </div>
+        </header>
+
+        <!-- Policier -->
+
+        <div class="character" id="character">
+            <img
+                src="images/policier1.png"
+                alt="Le sergent Moustache"
+            >
+        </div>
+
+        <!-- Avis de disparition -->
+
+        <article
+            class="poster-event"
+            id="poster"
+            aria-label="Avis de disparition de Lilith"
+        >
+            <h2>AVIS DE DISPARITION</h2>
+
+            <img
+                src="images/chat1.png"
+                alt="Portrait de Lilith, le chat disparu"
+            >
+
+            <div class="poster-name">LILITH</div>
+
+            <p>
+                Disparue mystérieusement.<br>
+                Suspect potentiel : le canapé.
+            </p>
+        </article>
+
+        <!-- Boîte de dialogue -->
+
+        <section class="dialogue" id="dialogue">
+
+            <div class="speaker" id="speaker">
+                SERGENT MOUSTACHE
+            </div>
+
+            <!-- Une seule zone de texte -->
+
+            <p
+                class="dialogue-text"
+                id="dialogueText"
+                aria-live="polite"
+                aria-atomic="true"
+            ></p>
+
+            <div class="dialogue-bottom">
+                <span class="hint" id="hint">
+                    Clique pour continuer...
+                </span>
+
+                <button
+                    class="next"
+                    id="nextButton"
+                    type="button"
+                >
+                    SUIVANT ▶
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Partie 1 -->
+
+        <section
+            class="chapter-screen"
+            id="chapterOne"
+            aria-labelledby="chapterOneTitle"
+        >
+            <div class="chapter-icon" aria-hidden="true">
+                🕵️‍♂️
+            </div>
+
+            <h2 id="chapterOneTitle" tabindex="-1">
+                PARTIE 1<br>
+                L'APPARTEMENT
+            </h2>
+
+            <p>
+                Tu arrives devant l'appartement de Lilith.
+            </p>
+
+            <p>
+                La porte est entrouverte.<br>
+                Une odeur suspecte de croquettes flotte dans l'air.
+            </p>
+
+            <p>
+                <strong>
+                    Suite de l'enquête bientôt disponible...
+                </strong>
+            </p>
+
+            <p>
+                Le sergent Moustache a déjà commandé une pizza.
+            </p>
+        </section>
+
+    </div>
+
+</main>
+
+<script>
+/* =========================================
+   DIALOGUES
+========================================= */
+
+const dialogues = [
+    {
+        speaker: "SERGENT MOUSTACHE",
+        text: "Bonjour collègue !"
+    },
+    {
+        speaker: "SERGENT MOUSTACHE",
+        text: "Je viens de recevoir une affaire de la plus haute importance, tu vas t'en charger."
+    },
+    {
+        speaker: "SERGENT MOUSTACHE",
+        text: "Un avis de disparition ! Lilith a disparu !"
+    },
+    {
+        speaker: "SERGENT MOUSTACHE",
+        text: "Son humain est tout triste ! Il pleure dans ses céréales depuis ce matin. C'est dramatique. Même son grille-pain est inquiet."
+    },
+    {
+        speaker: "SERGENT MOUSTACHE",
+        text: "Je pense que tu devrais commencer par fouiller son appartement. Et fais attention : le suspect pourrait être un meuble."
+    }
+];
+
+/* =========================================
+   ÉLÉMENTS HTML
+========================================= */
+
+const dialogueText = document.getElementById("dialogueText");
+const speaker = document.getElementById("speaker");
+const nextButton = document.getElementById("nextButton");
+const hint = document.getElementById("hint");
+
+const poster = document.getElementById("poster");
+const character = document.getElementById("character");
+
+const dialogueBox = document.getElementById("dialogue");
+const chapterOne = document.getElementById("chapterOne");
+const chapterLabel = document.getElementById("chapterLabel");
+
+/* =========================================
+   ÉTAT DU JEU
+========================================= */
+
+let currentDialogue = 0;
+let characterIndex = 0;
+
+let isTyping = false;
+let gameFinished = false;
+
+let typingTimer = null;
+
+const typingSpeed = 30;
+
+/* =========================================
+   ÉCRITURE CARACTÈRE PAR CARACTÈRE
+========================================= */
+
+function typeText(text) {
+    clearTimeout(typingTimer);
+
+    dialogueText.textContent = "";
+    characterIndex = 0;
+
+    isTyping = true;
+
+    hint.textContent = "Clique pour terminer le texte...";
+    nextButton.textContent = "TERMINER ▼";
+
+    function writeCharacter() {
+        if (!isTyping) {
+            return;
+        }
+
+        if (characterIndex < text.length) {
+            dialogueText.textContent += text.charAt(characterIndex);
+
+            characterIndex++;
+
+            typingTimer = setTimeout(
+                writeCharacter,
+                typingSpeed
+            );
+        } else {
+            finishTyping();
+        }
+    }
+
+    writeCharacter();
+}
+
+/* =========================================
+   TERMINER L'ÉCRITURE
+========================================= */
+
+function finishTyping() {
+    clearTimeout(typingTimer);
+
+    isTyping = false;
+
+    const currentText = dialogues[currentDialogue].text;
+
+    dialogueText.textContent = currentText;
+
+    hint.textContent = "Clique pour continuer...";
+    nextButton.textContent = "SUIVANT ▶";
+
+    if (currentDialogue === dialogues.length - 1) {
+        nextButton.textContent = "COMMENCER L'ENQUÊTE ▶";
+        hint.textContent = "La mission commence !";
+    }
+}
+
+/* =========================================
+   AFFICHER UN DIALOGUE
+========================================= */
+
+function showDialogue(index) {
+    const dialogue = dialogues[index];
+
+    speaker.textContent = dialogue.speaker;
+
+    if (index === 2) {
+        poster.classList.add("visible");
+    }
+
+    typeText(dialogue.text);
+}
+
+/* =========================================
+   PARTIE 1
+========================================= */
+
+function startChapterOne() {
+    gameFinished = true;
+
+    clearTimeout(typingTimer);
+
+    dialogueBox.style.display = "none";
+    poster.style.display = "none";
+    character.style.display = "none";
+
+    chapterOne.classList.add("visible");
+
+    chapterLabel.innerHTML =
+        'PARTIE 1<br><span style="color: var(--pink);">N° 002</span>';
+
+    document.getElementById("chapterOneTitle").focus();
+}
+
+/* =========================================
+   ACTION PRINCIPALE
+========================================= */
+
+function nextDialogue() {
+    if (gameFinished) {
+        return;
+    }
+
+    // Premier clic : terminer l'écriture
+    if (isTyping) {
+        finishTyping();
+        return;
+    }
+
+    // Clic suivant : dialogue suivant
+    currentDialogue++;
+
+    if (currentDialogue >= dialogues.length) {
+        startChapterOne();
+        return;
+    }
+
+    showDialogue(currentDialogue);
+}
+
+/* =========================================
+   BOUTON
+========================================= */
+
+nextButton.addEventListener("click", nextDialogue);
+
+/* =========================================
+   CLAVIER
+========================================= */
+
+document.addEventListener("keydown", function(event) {
+    if (gameFinished) {
+        return;
+    }
+
+    if (
+        event.key === "Enter" ||
+        event.key === " "
+    ) {
+        if (document.activeElement === nextButton) {
+            return;
+        }
+
+        event.preventDefault();
+        nextDialogue();
+    }
+});
+
+/* =========================================
+   INITIALISATION
+========================================= */
+
+showDialogue(0);
+</script>
+
+</body>
+</html>
