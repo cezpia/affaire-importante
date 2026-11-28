@@ -243,18 +243,20 @@
                         <span class="os-icon-label">Email</span>
                     </button>
 
-                    <button class="os-icon" type="button" data-app="trash">
-                        <span class="os-icon-img" aria-hidden="true">🗑️</span>
-                        <span class="os-icon-label">Corbeille</span>
-                    </button>
-
                     <button class="os-icon" type="button" data-app="web">
                         <span class="os-icon-img" aria-hidden="true">🌐</span>
                         <span class="os-icon-label">Web</span>
                     </button>
                 </div>
 
-                <!-- Fenêtre : Email -->
+                <!-- Corbeille : en bas à droite du bureau -->
+
+                <button class="os-icon os-icon-trash" type="button" data-app="trash">
+                    <span class="os-icon-img" aria-hidden="true">🗑️</span>
+                    <span class="os-icon-label">Corbeille</span>
+                </button>
+
+                <!-- Fenêtre : Email (contenu rempli par js/pc.js) -->
 
                 <div class="os-window" id="win-email" data-app="email" data-title="Email" hidden>
                     <div class="os-titlebar">
@@ -265,22 +267,8 @@
                         </span>
                     </div>
                     <div class="os-body email-layout">
-                        <div class="email-list">
-                            <button class="email-item is-active" type="button">
-                                <strong>Lilith</strong>
-                                <span>Je pars faire des trucs de chat…</span>
-                                <small>Aujourd'hui 07:58</small>
-                            </button>
-                        </div>
-                        <div class="email-read">
-                            <p class="email-meta">
-                                <b>De :</b> Lilith<br>
-                                <b>À :</b> Les amis<br>
-                                <b>Objet :</b> (sans objet)
-                            </p>
-                            <p>Je pars faire des trucs de chat. Ne m'attendez pas.</p>
-                            <p>Lilith</p>
-                        </div>
+                        <div class="email-list" id="emailList"></div>
+                        <div class="email-read" id="emailRead"></div>
                     </div>
                 </div>
 
@@ -306,7 +294,7 @@
                             </li>
                         </ul>
                         <div class="os-actions">
-                            <button class="popup-btn" type="button" id="restoreBtn">RESTAURER</button>
+                            <button class="popup-btn" type="button" id="restoreBtn" hidden>RESTAURER</button>
                         </div>
                     </div>
                 </div>

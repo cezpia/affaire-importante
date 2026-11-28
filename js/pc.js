@@ -12,6 +12,9 @@ const osTasks = document.getElementById("osTasks");
 const osClock = document.getElementById("osClock");
 const stepThreeScreen = document.getElementById("chapterOne");
 
+const emailList = document.getElementById("emailList");
+const emailRead = document.getElementById("emailRead");
+
 const trashSecret = document.getElementById("trashSecret");
 const trashStatus = document.getElementById("trashStatus");
 const trashList = document.getElementById("trashList");
@@ -25,29 +28,91 @@ const historyList = document.getElementById("historyList");
 const navBack = document.getElementById("navBack");
 const navHome = document.getElementById("navHome");
 
-/* Historique du navigateur : le plus récent en premier.
-   La dernière recherche concerne le lieu où Lilith est partie. */
+/* =========================================
+   EMAILS (le plus récent en premier)
+========================================= */
+
+const EMAILS = [
+    {
+        from: "Lilith",
+        to: "Les amis",
+        subject: "(sans objet)",
+        when: "Aujourd'hui 07:58",
+        body: [
+            "Je pars faire des trucs de chat.",
+            "Ne m'attendez pas."
+        ],
+        sign: "Lilith"
+    },
+    {
+        from: "Le livreur de croquettes",
+        to: "Lilith",
+        subject: "Votre commande",
+        when: "Hier 18:20",
+        body: [
+            "Bonjour,",
+            "Votre commande de croquettes est arrivée. Le livreur a eu un peu peur du pigeon sur le paillasson. Il a laissé le sac et est reparti en courant.",
+            "Merci de ne pas le rappeler."
+        ],
+        sign: "Le livreur (toujours traumatisé)"
+    },
+    {
+        from: "Ton humain",
+        to: "Lilith",
+        subject: "Tu dors sur mon clavier",
+        when: "Hier 22:05",
+        body: [
+            "Lilith, encore toi.",
+            "Tu as envoyé 14 emails au voisin avec uniquement la lettre « z ».",
+            "Arrête. Je t'aime, mais pas le dimanche."
+        ],
+        sign: "Ton humain"
+    }
+];
+
+/* =========================================
+   HISTORIQUE DU NAVIGATEUR (le plus récent en premier)
+   gate : la dernière recherche mène au site protégé.
+   Les autres mènent à une courte page web.
+========================================= */
 
 const browserHistory = [
     {
         when: "Aujourd'hui 07:58",
-        query: "parc aux pigeons",
-        site: true
+        query: "Parc des Pigeons : emplacement",
+        gate: true
     },
     {
-        when: "Aujourd'hui 06:30",
-        query: "comment ignorer son humain",
-        answer: "Aucun résultat. Ton humain te regarde peut-être déjà."
+        when: "Aujourd'hui 07:41",
+        query: "Comment ouvrir une porte ?",
+        url: "conseils-chats.chat/porte",
+        siteName: "conseils-chats.chat",
+        title: "Comment ouvrir une porte ?",
+        text: "Étape 1 : te placer devant la porte. Étape 2 : miauler avec insistance. Étape 3 : attendre qu'un humain s'en occupe. Ça marche neuf fois sur dix. La dixième fois, la porte était déjà ouverte."
     },
     {
-        when: "Hier 21:40",
-        query: "canapé le plus moelleux",
-        answer: "Résultat : le canapé du salon. Vérifie qu'il est toujours là."
+        when: "Aujourd'hui 07:12",
+        query: "Combien de temps peut-on fixer un mur avant que l'humain s'inquiète ?",
+        url: "questions-chats.chat/mur",
+        siteName: "questions-chats.chat",
+        title: "Fixer un mur : la durée idéale",
+        text: "Résultat moyen : 14 minutes. Au-delà, l'humain demande si tout va bien, puis il filme. Conseil : cligne lentement des yeux pour le rassurer. Le mur, lui, n'a rien fait de mal."
     },
     {
-        when: "Hier 21:03",
-        query: "recette croquettes maison",
-        answer: "0 recette trouvée. Les croquettes ne se fabriquent pas à la maison."
+        when: "Aujourd'hui 06:50",
+        query: "J'ai vomi sur le tapis. Comment faire croire que c'était déjà là ?",
+        url: "forum-chats.chat/tapis",
+        siteName: "forum-chats.chat",
+        title: "Tapis taché : que faire ?",
+        text: "Méthode 1 : pousse le tapis pour que la tache ait l'air ancienne. Méthode 2 : rallonge-toi dessus avec un air innocent. Méthode 3 : regarde l'humain droit dans les yeux et ne dis rien. Déconseillé : avouer."
+    },
+    {
+        when: "Hier 23:14",
+        query: "Pourquoi mon humain me regarde quand je fais caca ?",
+        url: "questions-chats.chat/humains",
+        siteName: "questions-chats.chat",
+        title: "Pourquoi l'humain regarde ?",
+        text: "Il attend peut-être des explications. Il s'inquiète pour ta santé. Ou il a simplement envie de partager un moment. Conseil : tourne-lui le dos et fais semblant d'être très occupé."
     }
 ];
 
@@ -65,8 +130,10 @@ let selectedIcon = null;
 let zTop = 10;
 let openCount = 0;
 let clockTimer = null;
+
+// Navigateur : page courante et pages précédentes
+let currentPage = { name: "home", data: null };
 let pageStack = [];
-let currentPage = "home";
 
 const windows = {};
 const taskButtons = {};
@@ -88,7 +155,11 @@ function openPC() {
         clockTimer = setInterval(updateClock, 30000);
     }
 
-    showPage("home");
+    renderEmails();
+
+    currentPage = { name: "home", data: null };
+    pageStack = [];
+    displayPage("home");
 }
 
 function openStepThree() {
@@ -279,7 +350,7 @@ function bindIcon(icon) {
     });
 }
 
-osIcons.querySelectorAll(".os-icon").forEach(bindIcon);
+osDesktop.querySelectorAll(".os-icon").forEach(bindIcon);
 
 osDesktop.addEventListener("click", function(event) {
     if (event.target === osDesktop) {
@@ -288,12 +359,81 @@ osDesktop.addEventListener("click", function(event) {
 });
 
 /* =========================================
+   EMAIL
+========================================= */
+
+function renderEmails() {
+    emailList.innerHTML = "";
+
+    EMAILS.forEach(function(mail, index) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "email-item";
+
+        // L'objet est l'élément principal (gras), l'expéditeur vient ensuite
+        const subject = document.createElement("strong");
+        subject.textContent = mail.subject;
+
+        const from = document.createElement("span");
+        from.textContent = mail.from;
+
+        const when = document.createElement("small");
+        when.textContent = mail.when;
+
+        button.appendChild(subject);
+        button.appendChild(from);
+        button.appendChild(when);
+
+        button.addEventListener("click", function() {
+            showEmail(index);
+        });
+
+        emailList.appendChild(button);
+    });
+
+    showEmail(0);
+}
+
+function showEmail(index) {
+    const mail = EMAILS[index];
+
+    emailList.querySelectorAll(".email-item").forEach(function(button, i) {
+        button.classList.toggle("is-active", i === index);
+    });
+
+    emailRead.innerHTML = "";
+
+    const meta = document.createElement("p");
+    meta.className = "email-meta";
+    meta.style.whiteSpace = "pre-line";
+    meta.textContent =
+        "De : " + mail.from + "\n" +
+        "À : " + mail.to + "\n" +
+        "Objet : " + mail.subject;
+
+    emailRead.appendChild(meta);
+
+    mail.body.forEach(function(line) {
+        const p = document.createElement("p");
+        p.textContent = line;
+        emailRead.appendChild(p);
+    });
+
+    const sign = document.createElement("p");
+    sign.textContent = mail.sign;
+    emailRead.appendChild(sign);
+}
+
+/* =========================================
    CORBEILLE
 ========================================= */
 
 trashSecret.addEventListener("click", function() {
     trashItemSelected = !trashItemSelected;
     trashSecret.classList.toggle("is-selected", trashItemSelected);
+
+    // RESTAURER n'apparaît que si un fichier est sélectionné
+    restoreBtn.hidden = !trashItemSelected;
 });
 
 restoreBtn.addEventListener("click", function() {
@@ -313,6 +453,7 @@ restoreBtn.addEventListener("click", function() {
 function restoreSecretFile() {
     secretRestored = true;
 
+    restoreBtn.hidden = true;
     trashSecret.parentElement.remove();
     trashStatus.textContent = "Fichier restauré : il est revenu sur le bureau.";
 
@@ -332,13 +473,18 @@ function restoreSecretFile() {
    NAVIGATEUR
 ========================================= */
 
+// Change de page et garde l'ancienne pour le bouton Précédent
 function showPage(name, data) {
-    if (name !== currentPage) {
-        pageStack.push(currentPage);
-    }
+    pageStack.push(currentPage);
+    currentPage = { name: name, data: data };
 
-    currentPage = name;
-    browserAddr.textContent = PAGE_ADDRESS[name] || "";
+    displayPage(name, data);
+}
+
+function displayPage(name, data) {
+    browserAddr.textContent =
+        name === "article" ? data.url : (PAGE_ADDRESS[name] || "");
+
     historyPanel.hidden = true;
     historyBtn.setAttribute("aria-expanded", "false");
 
@@ -346,6 +492,8 @@ function showPage(name, data) {
         renderHome();
     } else if (name === "results") {
         renderResults(data);
+    } else if (name === "article") {
+        renderArticle(data);
     } else if (name === "gate") {
         renderGate();
     } else if (name === "ok") {
@@ -363,8 +511,6 @@ function renderHome() {
 }
 
 function renderResults(query) {
-    const entry = findHistoryEntry(query);
-
     webPage.innerHTML = "";
 
     const title = document.createElement("p");
@@ -373,36 +519,55 @@ function renderResults(query) {
     const card = document.createElement("div");
     card.className = "result-card";
 
-    if (entry && entry.site) {
-        const link = document.createElement("button");
-        link.type = "button";
-        link.className = "result-link";
-        link.dataset.goto = "gate";
-        link.textContent = "parcauxpigeons.chat — Espace membre";
+    const found = findHistoryEntries(query);
 
+    if (found.length === 0) {
         const text = document.createElement("p");
-        text.textContent = "Accès réservé aux chats.";
-
-        card.appendChild(link);
-        card.appendChild(text);
-    } else {
-        const text = document.createElement("p");
-        text.textContent = entry ? entry.answer : "Aucun résultat. Essaie autre chose.";
+        text.textContent = "Aucun résultat. Essaie autre chose.";
         card.appendChild(text);
     }
 
+    found.forEach(function(entry) {
+        const link = document.createElement("button");
+        link.type = "button";
+        link.className = "result-link";
+
+        if (entry.gate) {
+            link.dataset.goto = "gate";
+            link.textContent = "parcauxpigeons.chat — Espace membre";
+        } else {
+            link.dataset.article = browserHistory.indexOf(entry);
+            link.textContent = entry.title;
+        }
+
+        card.appendChild(link);
+    });
+
     webPage.appendChild(title);
     webPage.appendChild(card);
+}
+
+function renderArticle(entry) {
+    webPage.innerHTML =
+        '<article class="fake-article">' +
+        '<p class="article-site"></p>' +
+        '<h2 class="article-title"></h2>' +
+        '<p class="article-text"></p>' +
+        '</article>';
+
+    webPage.querySelector(".article-site").textContent = entry.siteName;
+    webPage.querySelector(".article-title").textContent = entry.title;
+    webPage.querySelector(".article-text").textContent = entry.text;
 }
 
 function renderGate() {
     webPage.innerHTML =
         '<div class="site-page">' +
         '<h2 class="site-title">Parc aux Pigeons</h2>' +
-        '<p>Espace membre réservé aux chats. Confirme que tu n\'es pas un pigeon.</p>' +
+        '<p>Espace membre réservé aux chats. Confirme que tu n\'es pas un humain :</p>' +
         '<label class="captcha">' +
         '<input type="checkbox" id="captchaBox">' +
-        '<span>Je suis bien un chat</span>' +
+        '<span>Je suis un chat</span>' +
         '</label>' +
         '<form class="site-form" id="siteForm">' +
         '<label for="sitePwd">Mot de passe</label>' +
@@ -425,24 +590,29 @@ function renderSiteOk() {
         '</div>';
 }
 
-function findHistoryEntry(query) {
+// Entrées de l'historique qui correspondent à une recherche
+function findHistoryEntries(query) {
     const q = query.trim().toLowerCase();
 
-    return browserHistory.find(function(entry) {
-        return entry.query === q;
+    return browserHistory.filter(function(entry) {
+        if (entry.gate && q.indexOf("pigeon") !== -1) {
+            return true;
+        }
+
+        return entry.query.toLowerCase() === q;
     });
 }
 
 function renderHistory() {
     historyList.innerHTML = "";
 
-    browserHistory.forEach(function(entry) {
+    browserHistory.forEach(function(entry, index) {
         const li = document.createElement("li");
 
         const button = document.createElement("button");
         button.type = "button";
         button.className = "history-item";
-        button.dataset.query = entry.query;
+        button.dataset.index = index;
 
         const label = document.createElement("span");
         label.textContent = entry.query;
@@ -475,14 +645,14 @@ historyList.addEventListener("click", function(event) {
         return;
     }
 
-    const entry = findHistoryEntry(button.dataset.query);
+    const entry = browserHistory[Number(button.dataset.index)];
 
     historyPanel.hidden = true;
 
-    if (entry && entry.site) {
+    if (entry.gate) {
         showPage("gate");
     } else {
-        showPage("results", entry.query);
+        showPage("article", entry);
     }
 });
 
@@ -497,8 +667,8 @@ navBack.addEventListener("click", function() {
         return;
     }
 
-    // showPage ré-empile la page actuelle, donc on ne retire qu'une page
-    showPage(previous);
+    currentPage = previous;
+    displayPage(previous.name, previous.data);
 });
 
 // Clics et formulaires dans la page (délégation)
@@ -508,6 +678,13 @@ webPage.addEventListener("click", function(event) {
 
     if (link) {
         showPage(link.dataset.goto);
+        return;
+    }
+
+    const article = event.target.closest("[data-article]");
+
+    if (article) {
+        showPage("article", browserHistory[Number(article.dataset.article)]);
         return;
     }
 
@@ -552,7 +729,7 @@ function checkSiteLogin() {
     const error = document.getElementById("siteError");
 
     if (!captcha.checked) {
-        error.textContent = "Coche d'abord « Je suis bien un chat ».";
+        error.textContent = "Coche d'abord « Je suis un chat ».";
         error.hidden = false;
         return;
     }
