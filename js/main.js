@@ -1,0 +1,220 @@
+/* =========================================
+   ÉLÉMENTS HTML
+========================================= */
+
+const dialogueText = document.getElementById("dialogueText");
+const speaker = document.getElementById("speaker");
+
+const dialogue = document.getElementById("dialogue");
+const nextButton = document.getElementById("nextButton");
+const hint = document.getElementById("hint");
+
+const characterStage = document.getElementById("characterStage");
+const character = document.getElementById("character");
+
+const poster = document.getElementById("poster");
+
+const chapterOne = document.getElementById("chapterOne");
+const chapterLabel = document.getElementById("chapterLabel");
+
+/* =========================================
+   ÉTAT DU JEU
+========================================= */
+
+let currentDialogue = 0;
+let characterIndex = 0;
+
+let isTyping = false;
+let gameFinished = false;
+
+let typingTimer = null;
+
+const typingSpeed = 30;
+
+/* =========================================
+   ÉCRITURE CARACTÈRE PAR CARACTÈRE
+========================================= */
+
+function typeText(text) {
+    clearTimeout(typingTimer);
+
+    dialogueText.textContent = "";
+    characterIndex = 0;
+
+    isTyping = true;
+
+    hint.textContent = "Clique pour terminer le texte...";
+    nextButton.textContent = "TERMINER ▼";
+
+    function writeCharacter() {
+        if (!isTyping) {
+            return;
+        }
+
+        if (characterIndex < text.length) {
+            dialogueText.textContent += text.charAt(characterIndex);
+
+            characterIndex++;
+
+            typingTimer = setTimeout(
+                writeCharacter,
+                typingSpeed
+            );
+        } else {
+            finishTyping();
+        }
+    }
+
+    writeCharacter();
+}
+
+/* =========================================
+   TERMINER L'ÉCRITURE
+========================================= */
+
+function finishTyping() {
+    clearTimeout(typingTimer);
+
+    isTyping = false;
+
+    const currentText = dialogues[currentDialogue].text;
+
+    dialogueText.textContent = currentText;
+
+    hint.textContent = "Clique pour continuer...";
+    nextButton.textContent = "SUIVANT ▶";
+
+    if (currentDialogue === dialogues.length - 1) {
+        nextButton.textContent = "COMMENCER L'ENQUÊTE ▶";
+        hint.textContent = "La mission commence !";
+    }
+}
+
+/* =========================================
+   AFFICHER UN DIALOGUE
+========================================= */
+
+function showDialogue(index) {
+    const current = dialogues[index];
+
+    speaker.textContent = current.speaker;
+
+    /*
+       Dialogue 3 :
+       Le policier glisse à gauche, puis l'avis apparaît.
+    */
+
+    if (index === 2) {
+        characterStage.classList.add("show-poster");
+
+        // L'avis apparaît quand le policier a fini de glisser
+        setTimeout(() => {
+            if (currentDialogue === 2) {
+                poster.classList.add("visible");
+            }
+        }, 700);
+    }
+
+    /*
+       Dialogue 4 :
+       Le policier revient au centre,
+       l'avis rétrécit et se range sur le côté.
+    */
+
+    if (index === 3) {
+        characterStage.classList.remove("show-poster");
+        characterStage.classList.add("poster-small");
+    }
+
+    typeText(current.text);
+}
+
+/* =========================================
+   PARTIE 1
+========================================= */
+
+function startChapterOne() {
+    gameFinished = true;
+
+    clearTimeout(typingTimer);
+
+    dialogue.style.display = "none";
+    characterStage.style.display = "none";
+
+    chapterOne.classList.add("visible");
+
+    chapterLabel.innerHTML =
+        'PARTIE 1<br><span class="chapter-number">N° 002</span>';
+
+    document.getElementById("chapterOneTitle").focus();
+}
+
+/* =========================================
+   ACTION PRINCIPALE
+========================================= */
+
+function nextDialogue() {
+    if (gameFinished) {
+        return;
+    }
+
+    // Si le texte s'écrit, on le révèle entièrement
+    if (isTyping) {
+        finishTyping();
+        return;
+    }
+
+    currentDialogue++;
+
+    if (currentDialogue >= dialogues.length) {
+        startChapterOne();
+        return;
+    }
+
+    showDialogue(currentDialogue);
+}
+
+/* =========================================
+   ZONE DE DIALOGUE ENTIÈRE CLIQUABLE
+========================================= */
+
+dialogue.addEventListener("click", function() {
+    /*
+       Le bouton est dans la boîte :
+       son clic remonte naturellement ici.
+       On n'ajoute donc pas de deuxième action
+       sur le bouton.
+    */
+
+    nextDialogue();
+});
+
+/* =========================================
+   CLAVIER
+========================================= */
+
+dialogue.addEventListener("keydown", function(event) {
+    if (gameFinished) {
+        return;
+    }
+
+    // La touche est gérée uniquement si la zone
+    // de dialogue elle-même possède le focus.
+    if (event.target !== dialogue) {
+        return;
+    }
+
+    if (
+        event.key === "Enter" ||
+        event.key === " "
+    ) {
+        event.preventDefault();
+        nextDialogue();
+    }
+});
+
+/* =========================================
+   INITIALISATION
+========================================= */
+
+showDialogue(0);
