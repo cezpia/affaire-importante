@@ -2,9 +2,6 @@
    PARTIE 1 : APPARTEMENT
 ========================================= */
 
-// Mot de passe du PC (indiqué sur le post-it du frigo)
-const PC_PASSWORD = "croquette";
-
 const apartment = document.getElementById("apartment");
 const lampButton = apartment.querySelector('[data-item="lamp"]');
 
@@ -13,28 +10,16 @@ const popupBox = document.getElementById("popupBox");
 const popupTitle = document.getElementById("popupTitle");
 const popupText = document.getElementById("popupText");
 const postit = document.getElementById("postit");
+const paperNote = document.getElementById("paperNote");
 const pcForm = document.getElementById("pcForm");
 const pcInput = document.getElementById("pcInput");
 const pcError = document.getElementById("pcError");
 const popupOk = document.getElementById("popupOk");
 const popupClose = document.getElementById("popupClose");
 
-
-/* Blagues affichées par le canapé, la plante et l'étagère */
-
-const jokes = {
-    sofa: {
-        title: "Canapé moelleux",
-        text: "Tu t'y enfonces. Tu y restes une heure. Le suspect est peut-être un meuble, mais il est très bien installé."
-    },
-    plant: {
-        title: "Plante verte",
-        text: "Elle ne dit rien. Elle a pourtant la tête de quelqu'un qui en sait long. Une plante très discrète."
-    },
-    shelf: {
-        title: "Étagère",
-        text: "Des livres sur les chats, et un trou dans la rangée : « Comment disparaître en trois étapes » a été emprunté. Par qui ? Mystère."
-    }
+// Quel objet affiche quelle blague (les textes sont dans js/textes.js)
+const blagueParObjet = {
+    plant: "plante"
 };
 
 /* =========================================
@@ -76,7 +61,7 @@ function showStepTwo() {
     closePopup();
 
     apartment.classList.remove("visible");
-    openPC();
+    openLoading();
 }
 
 /* =========================================
@@ -84,13 +69,20 @@ function showStepTwo() {
    mode : "pc" | "note" | "text"
 ========================================= */
 
-function openPopup(mode, title, text) {
+function openPopup(mode, title, text, note) {
     popupBox.classList.remove("shake");
 
     popupTitle.textContent = title;
     popupText.textContent = text || "";
+    paperNote.textContent = note || "";
 
-    popupText.hidden = mode !== "text";
+    // "paper" : feuille blanche (étagère) ; "crumpled" : papier chiffonné (canapé)
+    const isPaper = mode === "paper" || mode === "crumpled";
+
+    paperNote.classList.toggle("crumpled", mode === "crumpled");
+
+    popupText.hidden = mode !== "text" && !isPaper;
+    paperNote.hidden = !isPaper;
     postit.hidden = mode !== "note";
     pcForm.hidden = mode !== "pc";
     popupOk.hidden = mode === "pc";
@@ -122,9 +114,7 @@ function toggleLights() {
 
     lampButton.setAttribute(
         "aria-label",
-        off
-            ? "Lampe : éteinte, cliquer pour allumer"
-            : "Lampe : allumée, cliquer pour éteindre"
+        off ? t("aria.lampeEteinte") : t("aria.lampeAllumee")
     );
 }
 
@@ -144,21 +134,41 @@ apartment.querySelectorAll(".apt-item").forEach(function(button) {
         if (item === "pc") {
             openPopup(
                 "pc",
-                "Ordinateur verrouillé",
-                "Entre le mot de passe pour accéder au PC."
+                t("popups.ordinateur.titre"),
+                t("popups.ordinateur.consigne")
             );
             return;
         }
 
         if (item === "fridge") {
-            openPopup("note", "Frigo", "");
+            openPopup("note", t("popups.frigo.titre"), "");
             return;
         }
 
-        const joke = jokes[item];
+        if (item === "sofa") {
+            openPopup(
+                "crumpled",
+                t("popups.canape.titre"),
+                t("popups.canape.intro"),
+                t("popups.canape.note")
+            );
+            return;
+        }
+
+        if (item === "shelf") {
+            openPopup(
+                "paper",
+                t("popups.etagere.titre"),
+                t("popups.etagere.intro"),
+                t("popups.etagere.note")
+            );
+            return;
+        }
+
+        const joke = TEXTES.blagues[blagueParObjet[item]];
 
         if (joke) {
-            openPopup("text", joke.title, joke.text);
+            openPopup("text", joke.titre, joke.texte);
         }
     });
 });
@@ -172,7 +182,7 @@ pcForm.addEventListener("submit", function(event) {
 
     const value = pcInput.value.trim().toLowerCase();
 
-    if (value === PC_PASSWORD) {
+    if (value === MOT_DE_PASSE_PC) {
         showStepTwo();
         return;
     }

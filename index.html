@@ -41,14 +41,11 @@
 
         <header class="top-ui">
             <div class="logo">
-                <h1>Affaire Lilith</h1>
-                <p>POLICE DE L'ABSURDE</p>
+                <h1 data-texte="accueil.titre"></h1>
+                <p data-texte="accueil.sousTitre"></p>
             </div>
 
-            <div class="chapter" id="chapterLabel">
-                INTRODUCTION<br>
-                <span class="chapter-number">N° 001</span>
-            </div>
+            <div class="chapter" id="chapterLabel" data-texte-html="chapitres.intro"></div>
         </header>
 
         <!-- Groupe policier + avis -->
@@ -58,7 +55,7 @@
             <div class="character" id="character">
                 <img
                     src="images/policier1.png"
-                    alt="Le sergent Moustache"
+                    data-texte-alt="dialogue.locuteur"
                 >
             </div>
 
@@ -72,19 +69,16 @@
                     id="poster"
                     aria-label="Avis de disparition de Lilith"
                 >
-                    <h2>AVIS DE DISPARITION</h2>
+                    <h2 data-texte="avis.titre"></h2>
 
                     <img
                         src="images/chat1.png"
                         alt=""
                     >
 
-                    <div class="poster-name">LILITH</div>
+                    <div class="poster-name" data-texte="avis.nom"></div>
 
-                    <p>
-                        Disparue mystérieusement.<br>
-                        Suspect potentiel : le canapé.
-                    </p>
+                    <p data-texte-html="avis.texte"></p>
                 </article>
 
             </div>
@@ -100,9 +94,7 @@
             aria-label="Zone de dialogue. Clique pour continuer."
         >
 
-            <div class="speaker" id="speaker">
-                SERGENT MOUSTACHE
-            </div>
+            <div class="speaker" id="speaker" data-texte="dialogue.locuteur"></div>
 
             <p
                 class="dialogue-text"
@@ -113,20 +105,31 @@
 
             <div class="dialogue-bottom">
 
-                <span class="hint" id="hint">
-                    Clique pour continuer...
-                </span>
+                <span class="hint" id="hint" data-texte="indice.continuer"></span>
 
                 <button
                     class="next"
                     id="nextButton"
                     type="button"
-                >
-                    SUIVANT ▶
-                </button>
+                    data-texte="bouton.suivant"
+                ></button>
 
             </div>
 
+        </section>
+
+        <!-- Transition : entre l'intro et l'appartement -->
+
+        <section
+            class="chapter-screen transition-screen"
+            id="transition"
+            aria-label="Transition"
+        >
+            <div class="transition-icon" aria-hidden="true">🚪</div>
+
+            <p class="transition-text" data-texte="transition.texte"></p>
+
+            <button class="popup-btn transition-btn" id="transitionBtn" type="button" data-texte="transition.bouton"></button>
         </section>
 
         <!-- Partie 1 : appartement de Lilith -->
@@ -140,16 +143,14 @@
             <div class="apt-darkness" aria-hidden="true"></div>
             <div class="apt-floor" aria-hidden="true"></div>
 
-            <p class="apt-title">
-                L'APPARTEMENT
-            </p>
+            <p class="apt-title" data-texte="appartement.titre"></p>
 
             <button class="apt-item apt-shelf" type="button" data-item="shelf" aria-label="Étagère">
                 <span class="shelf-books"></span>
                 <span class="shelf-board"></span>
             </button>
 
-            <button class="apt-item apt-lamp" type="button" data-item="lamp" aria-label="Lampe : allumée, cliquer pour éteindre">
+            <button class="apt-item apt-lamp" type="button" data-item="lamp" data-texte-aria="aria.lampeAllumee">
                 <span class="apt-lamp-shade"></span>
                 <span class="apt-lamp-stem"></span>
                 <span class="apt-lamp-base"></span>
@@ -184,7 +185,10 @@
                 <span class="plant-pot"></span>
             </button>
 
-            <p class="apt-hint">Clique sur les objets de la pièce.</p>
+            <p class="apt-hint" data-texte="appartement.indice"></p>
+
+          </div>
+            <!-- Popups : au-dessus de toute la pièce (hors du cadre) -->
 
             <!-- Popup générique : mot de passe, post-it, blagues -->
 
@@ -196,35 +200,50 @@
                     aria-modal="true"
                     aria-labelledby="popupTitle"
                 >
-                    <button class="popup-close" id="popupClose" type="button" aria-label="Fermer">×</button>
+                    <button class="popup-close" id="popupClose" type="button" data-texte-aria="aria.fermer">×</button>
 
                     <h3 class="popup-title" id="popupTitle"></h3>
 
                     <p class="popup-text" id="popupText"></p>
 
-                    <div class="postit" id="postit" hidden>
-                        Code du PC : <strong>croquette</strong><br>
-                        Ne le dis à personne. Surtout pas au canapé.
-                    </div>
+                    <div class="postit" id="postit" hidden data-texte-html="popups.frigo.postit"></div>
+
+                    <div class="paper-note" id="paperNote" hidden></div>
 
                     <form class="pc-form" id="pcForm" hidden>
-                        <label for="pcInput">Mot de passe</label>
+                        <label for="pcInput" data-texte="popups.ordinateur.label"></label>
                         <input
                             id="pcInput"
                             type="text"
                             autocomplete="off"
                             spellcheck="false"
                         >
-                        <p class="pc-error" id="pcError" hidden>
-                            Mot de passe incorrect.
-                        </p>
-                        <button class="popup-btn" type="submit">DÉVERROUILLER ▶</button>
+                        <p class="pc-error" id="pcError" hidden data-texte="popups.ordinateur.erreur"></p>
+                        <button class="popup-btn" type="submit" data-texte="popups.ordinateur.bouton"></button>
                     </form>
 
-                    <button class="popup-btn" id="popupOk" type="button">FERMER</button>
+                    <button class="popup-btn" id="popupOk" type="button" data-texte="appartement.fermer"></button>
                 </div>
             </div>
-          </div>
+        </section>
+
+        <!-- Écran de connexion à la session (entre l'appartement et le PC) -->
+
+        <section
+            class="loading-screen"
+            id="loading"
+            aria-label="Connexion à la session"
+            hidden
+        >
+            <p class="loading-logo" data-texte="os.logo"></p>
+            <p class="loading-title" data-texte="connexion.titre"></p>
+
+            <pre class="loading-lines" id="loadingLines"></pre>
+
+            <div class="loading-bar">
+                <div class="loading-fill" id="loadingFill"></div>
+            </div>
+            <p class="loading-percent" id="loadingPercent">0%</p>
         </section>
 
         <!-- Partie 2 : le PC de Lilith (faux OS) -->
@@ -240,12 +259,12 @@
                 <div class="os-icons" id="osIcons">
                     <button class="os-icon" type="button" data-app="email">
                         <span class="os-icon-img" aria-hidden="true">📧</span>
-                        <span class="os-icon-label">Email</span>
+                        <span class="os-icon-label" data-texte="os.icones.email"></span>
                     </button>
 
                     <button class="os-icon" type="button" data-app="web">
                         <span class="os-icon-img" aria-hidden="true">🌐</span>
-                        <span class="os-icon-label">Web</span>
+                        <span class="os-icon-label" data-texte="os.icones.web"></span>
                     </button>
                 </div>
 
@@ -253,17 +272,17 @@
 
                 <button class="os-icon os-icon-trash" type="button" data-app="trash">
                     <span class="os-icon-img" aria-hidden="true">🗑️</span>
-                    <span class="os-icon-label">Corbeille</span>
+                    <span class="os-icon-label" data-texte="os.icones.trash"></span>
                 </button>
 
                 <!-- Fenêtre : Email (contenu rempli par js/pc.js) -->
 
-                <div class="os-window" id="win-email" data-app="email" data-title="Email" hidden>
+                <div class="os-window" id="win-email" data-app="email" hidden>
                     <div class="os-titlebar">
-                        <span class="os-title">📧 Email</span>
+                        <span class="os-title" data-texte="os.fenetres.email.titre"></span>
                         <span class="os-winbtns">
-                            <button class="os-winbtn" type="button" data-min aria-label="Réduire">–</button>
-                            <button class="os-winbtn" type="button" data-close aria-label="Fermer">×</button>
+                            <button class="os-winbtn" type="button" data-min data-texte-aria="aria.reduire">–</button>
+                            <button class="os-winbtn" type="button" data-close data-texte-aria="aria.fermer">×</button>
                         </span>
                     </div>
                     <div class="os-body email-layout">
@@ -274,50 +293,46 @@
 
                 <!-- Fenêtre : Corbeille -->
 
-                <div class="os-window" id="win-trash" data-app="trash" data-title="Corbeille" hidden>
+                <div class="os-window" id="win-trash" data-app="trash" hidden>
                     <div class="os-titlebar">
-                        <span class="os-title">🗑️ Corbeille</span>
+                        <span class="os-title" data-texte="os.fenetres.trash.titre"></span>
                         <span class="os-winbtns">
-                            <button class="os-winbtn" type="button" data-min aria-label="Réduire">–</button>
-                            <button class="os-winbtn" type="button" data-close aria-label="Fermer">×</button>
+                            <button class="os-winbtn" type="button" data-min data-texte-aria="aria.reduire">–</button>
+                            <button class="os-winbtn" type="button" data-close data-texte-aria="aria.fermer">×</button>
                         </span>
                     </div>
                     <div class="os-body">
-                        <p class="trash-status" id="trashStatus">
-                            Sélectionne un élément puis clique sur RESTAURER.
-                        </p>
+                        <p class="trash-status" id="trashStatus" data-texte="os.corbeille.consigne"></p>
                         <ul class="trash-list" id="trashList">
                             <li>
-                                <button class="trash-item" type="button" id="trashSecret">
-                                    📄 secret_FINAL_V8.txt
-                                </button>
+                                <button class="trash-item" type="button" id="trashSecret" data-texte="os.corbeille.fichier"></button>
                             </li>
                         </ul>
                         <div class="os-actions">
-                            <button class="popup-btn" type="button" id="restoreBtn" hidden>RESTAURER</button>
+                            <button class="popup-btn" type="button" id="restoreBtn" hidden data-texte="os.corbeille.restaurer"></button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Fenêtre : Navigateur -->
 
-                <div class="os-window os-window-web" id="win-web" data-app="web" data-title="Navigateur" hidden>
+                <div class="os-window os-window-web" id="win-web" data-app="web" hidden>
                     <div class="os-titlebar">
-                        <span class="os-title">🌐 Navigateur</span>
+                        <span class="os-title" data-texte="os.fenetres.web.titre"></span>
                         <span class="os-winbtns">
-                            <button class="os-winbtn" type="button" data-min aria-label="Réduire">–</button>
-                            <button class="os-winbtn" type="button" data-close aria-label="Fermer">×</button>
+                            <button class="os-winbtn" type="button" data-min data-texte-aria="aria.reduire">–</button>
+                            <button class="os-winbtn" type="button" data-close data-texte-aria="aria.fermer">×</button>
                         </span>
                     </div>
                     <div class="os-body web-body">
                         <div class="browser-toolbar">
-                            <button class="os-navbtn" id="navBack" type="button" aria-label="Précédent">◀</button>
-                            <button class="os-navbtn" id="navHome" type="button" aria-label="Accueil">⌂</button>
-                            <div class="browser-addr" id="browserAddr">ronronle.chat</div>
-                            <button class="os-navbtn os-navbtn-wide" id="historyBtn" type="button" aria-expanded="false">🕘 Historique</button>
+                            <button class="os-navbtn" id="navBack" type="button" data-texte-aria="aria.precedent">◀</button>
+                            <button class="os-navbtn" id="navHome" type="button" data-texte-aria="aria.accueil">⌂</button>
+                            <div class="browser-addr" id="browserAddr" data-texte="os.adresses.accueil"></div>
+                            <button class="os-navbtn os-navbtn-wide" id="historyBtn" type="button" aria-expanded="false" data-texte="os.navigateur.historique"></button>
                         </div>
                         <div class="history-panel" id="historyPanel" hidden>
-                            <p class="history-title">Historique</p>
+                            <p class="history-title" data-texte="os.navigateur.titreHistorique"></p>
                             <ul class="history-list" id="historyList"></ul>
                         </div>
                         <div class="web-page" id="webPage"></div>
@@ -326,28 +341,23 @@
 
                 <!-- Fenêtre : fichier secret (Bloc-notes) -->
 
-                <div class="os-window" id="win-note" data-app="note" data-title="Bloc-notes" hidden>
+                <div class="os-window" id="win-note" data-app="note" hidden>
                     <div class="os-titlebar">
-                        <span class="os-title">📄 secret_FINAL_V8.txt - Bloc-notes</span>
+                        <span class="os-title" data-texte="os.fenetres.note.titre"></span>
                         <span class="os-winbtns">
-                            <button class="os-winbtn" type="button" data-min aria-label="Réduire">–</button>
-                            <button class="os-winbtn" type="button" data-close aria-label="Fermer">×</button>
+                            <button class="os-winbtn" type="button" data-min data-texte-aria="aria.reduire">–</button>
+                            <button class="os-winbtn" type="button" data-close data-texte-aria="aria.fermer">×</button>
                         </span>
                     </div>
                     <div class="os-body">
-                        <pre class="note-text">Mot de passe du Parc aux Pigeons :
-
-ronron
-
-NE PAS DONNER AU CANAPÉ.
-(version 8, cette fois c'est la bonne)</pre>
+                        <pre class="note-text" data-texte="os.note"></pre>
                     </div>
                 </div>
 
             </div>
 
             <div class="os-taskbar">
-                <span class="os-logo">🌸 LilithOS</span>
+                <span class="os-logo" data-texte="os.logo"></span>
                 <div class="os-tasks" id="osTasks"></div>
                 <span class="os-clock" id="osClock"></span>
             </div>
@@ -364,19 +374,12 @@ NE PAS DONNER AU CANAPÉ.
                 🏙️
             </div>
 
-            <h2 id="chapterOneTitle" tabindex="-1">
-                ÉTAPE 3<br>
-                LA VILLE
-            </h2>
+            <h2 id="chapterOneTitle" tabindex="-1" data-texte-html="etapeTrois.titre"></h2>
+
+            <p data-texte="etapeTrois.texte"></p>
 
             <p>
-                Lilith est quelque part en ville. Il est temps de la chercher.
-            </p>
-
-            <p>
-                <strong>
-                    Suite de l'enquête bientôt disponible...
-                </strong>
+                <strong data-texte="etapeTrois.suite"></strong>
             </p>
         </section>
 
@@ -384,7 +387,7 @@ NE PAS DONNER AU CANAPÉ.
 
 </main>
 
-<script src="js/dialogues.js"></script>
+<script src="js/textes.js"></script>
 <script src="js/apartment.js"></script>
 <script src="js/pc.js"></script>
 <script src="js/main.js"></script>

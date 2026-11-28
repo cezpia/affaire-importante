@@ -43,8 +43,8 @@ function typeText(text) {
 
     isTyping = true;
 
-    hint.textContent = "Clique pour terminer le texte...";
-    nextButton.textContent = "TERMINER ▼";
+    hint.textContent = t("indice.terminerTexte");
+    nextButton.textContent = t("bouton.terminer");
 
     function writeCharacter() {
         if (!isTyping) {
@@ -77,16 +77,16 @@ function finishTyping() {
 
     isTyping = false;
 
-    const currentText = dialogues[currentDialogue].text;
+    const currentText = TEXTES.dialogues[currentDialogue].text;
 
     dialogueText.textContent = currentText;
 
-    hint.textContent = "Clique pour continuer...";
-    nextButton.textContent = "SUIVANT ▶";
+    hint.textContent = t("indice.continuer");
+    nextButton.textContent = t("bouton.suivant");
 
-    if (currentDialogue === dialogues.length - 1) {
-        nextButton.textContent = "COMMENCER L'ENQUÊTE ▶";
-        hint.textContent = "La mission commence !";
+    if (currentDialogue === TEXTES.dialogues.length - 1) {
+        nextButton.textContent = t("bouton.commencer");
+        hint.textContent = t("indice.missionCommence");
     }
 }
 
@@ -95,7 +95,7 @@ function finishTyping() {
 ========================================= */
 
 function showDialogue(index) {
-    const current = dialogues[index];
+    const current = TEXTES.dialogues[index];
 
     speaker.textContent = current.speaker;
 
@@ -144,12 +144,30 @@ function startChapterOne() {
     // Retire tout le décor de l'intro (voir css : .scene.chapter-mode)
     document.getElementById("scene").classList.add("chapter-mode");
 
-    chapterLabel.innerHTML =
-        'PARTIE 1<br><span class="chapter-number">N° 002</span>';
+    chapterLabel.innerHTML = t("chapitres.partie1");
+
+    // Écran de transition avant l'appartement
+    openTransition();
+}
+
+/* =========================================
+   TRANSITION : intro -> appartement
+========================================= */
+
+const transitionScreen = document.getElementById("transition");
+const transitionButton = document.getElementById("transitionBtn");
+
+function openTransition() {
+    transitionScreen.classList.add("visible");
+    transitionButton.focus();
+}
+
+transitionButton.addEventListener("click", function() {
+    transitionScreen.classList.remove("visible");
 
     // La scène de l'appartement (définie dans apartment.js)
     openApartment();
-}
+});
 
 /* =========================================
    ACTION PRINCIPALE
@@ -168,7 +186,7 @@ function nextDialogue() {
 
     currentDialogue++;
 
-    if (currentDialogue >= dialogues.length) {
+    if (currentDialogue >= TEXTES.dialogues.length) {
         startChapterOne();
         return;
     }
@@ -220,3 +238,20 @@ dialogue.addEventListener("keydown", function(event) {
 ========================================= */
 
 showDialogue(0);
+
+/* =========================================
+   ÉCHELLE DES TEXTES
+   Sur grand écran, les textes grandissent (jusqu'à 1,6x) ;
+   sur petit écran, ils gardent leur taille de base.
+   Les tailles de texte du CSS utilisent --echelle.
+========================================= */
+
+function appliquerEchelle() {
+    const k = Math.min(window.innerWidth / 1200, window.innerHeight / 750);
+    const echelle = Math.min(1.6, Math.max(1, k));
+
+    document.documentElement.style.setProperty("--echelle", echelle.toFixed(2));
+}
+
+window.addEventListener("resize", appliquerEchelle);
+appliquerEchelle();

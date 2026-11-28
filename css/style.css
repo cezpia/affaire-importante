@@ -5,6 +5,25 @@
     --cream: #fff3dc;
     --dark: #100d1c;
     --text: #f9edff;
+    --ink: #39233d;
+    --lilac: #bca0e5;
+    --white: #fff;
+    --cream-panel: #ffe6f2;
+    --plum-title: #a83270;
+    --paper: #fff6fb;
+    --violet: #5a3b70;
+    --shadow-dark: #291d3a;
+    --bg-violet: #21192f;
+    --blue: #2d5bd1;
+    --purple-deep: #382448;
+    --lilac-light: #d8c6e8;
+    --brown-line: #4c3153;
+    --cream-glow: #fff0c9;
+    --popup-bg: #1b1429;
+    --police-code: "Courier New", monospace;
+    --police-os: Tahoma, Verdana, "Segoe UI", sans-serif;
+    /* Échelle des textes : 1 sur petit écran, jusqu'à 1,6 sur grand écran (calculée dans js/main.js) */
+    --echelle: 1;
 }
 
 * {
@@ -26,11 +45,11 @@ body {
     align-items: center;
 
     background:
-        radial-gradient(ellipse at 50% 20%, #382448 0%, transparent 60%),
-        #100d1c;
+        radial-gradient(ellipse at 50% 20%, var(--purple-deep) 0%, transparent 60%),
+        var(--dark);
 
     color: var(--text);
-    font-family: "Courier New", monospace;
+    font-family: var(--police-code);
     overflow-x: hidden;
 }
 
@@ -45,14 +64,16 @@ button:focus-visible,
 }
 
 .game {
+    /* Le jeu occupe tout l'écran (100 % en largeur et en hauteur) :
+       il s'adapte à la forme de l'écran, sans limite de taille. */
     width: 100%;
-    max-width: 1200px;
-    min-height: 720px;
+    height: 100svh;
+    min-height: 600px;
 
     position: relative;
     overflow: hidden;
 
-    background: #1b1429;
+    background: var(--popup-bg);
 
     box-shadow:
         0 0 80px rgba(190, 130, 255, 0.12),
@@ -61,7 +82,7 @@ button:focus-visible,
 
 .scene {
     position: relative;
-    min-height: 720px;
+    min-height: 100%;
     height: 100%;
     overflow: hidden;
 
@@ -101,7 +122,7 @@ button:focus-visible,
             #f6a8ce 100%
         );
 
-    border: 10px solid #21192f;
+    border: 10px solid var(--bg-violet);
 
     box-shadow:
         0 0 0 3px #58436e,
@@ -115,7 +136,7 @@ button:focus-visible,
     width: 8px;
     height: 100%;
 
-    background: #21192f;
+    background: var(--bg-violet);
     left: 50%;
     transform: translateX(-50%);
 }
@@ -127,7 +148,7 @@ button:focus-visible,
     height: 8px;
     width: 100%;
 
-    background: #21192f;
+    background: var(--bg-violet);
     top: 50%;
     transform: translateY(-50%);
 }
@@ -233,8 +254,8 @@ button:focus-visible,
     height: 100%;
 
     background: #25182d;
-    border-left: 8px solid #4c3153;
-    border-right: 8px solid #4c3153;
+    border-left: 8px solid var(--brown-line);
+    border-right: 8px solid var(--brown-line);
 }
 
 .lamp {
@@ -344,14 +365,14 @@ button:focus-visible,
     letter-spacing: 3px;
     text-transform: uppercase;
 
-    text-shadow: 3px 3px 0 #382448;
+    text-shadow: 3px 3px 0 var(--purple-deep);
 }
 
 .logo p {
     margin: 8px 0 0;
 
-    color: #d8c6e8;
-    font-size: 11px;
+    color: var(--lilac-light);
+    font-size: calc(11px * var(--echelle));
     letter-spacing: 2px;
 }
 
@@ -363,11 +384,11 @@ button:focus-visible,
 
 .chapter {
     color: var(--cream);
-    font-size: 12px;
+    font-size: calc(12px * var(--echelle));
     text-align: right;
     letter-spacing: 2px;
 
-    text-shadow: 2px 2px 0 #382448;
+    text-shadow: 2px 2px 0 var(--purple-deep);
 }
 
 /* =========================================
@@ -471,8 +492,8 @@ button:focus-visible,
     padding: 14px;
 
     background: #fff0d6;
-    color: #39233d;
-    border: 4px solid #ff91c8;
+    color: var(--ink);
+    border: 4px solid var(--pink);
     text-align: center;
 
     opacity: 0;
@@ -488,8 +509,8 @@ button:focus-visible,
 
 .poster-event h2 {
     margin: 0 0 10px;
-    font-size: 17px;
-    color: #a83270;
+    font-size: calc(17px * var(--echelle));
+    color: var(--plum-title);
     letter-spacing: 1px;
 }
 
@@ -498,19 +519,20 @@ button:focus-visible,
     height: 105px;
     object-fit: contain;
     background: #f8d9e8;
-    border: 2px solid #a83270;
+    border: 2px solid var(--plum-title);
     image-rendering: pixelated;
 }
 
 .poster-name {
+    text-transform: uppercase;
     margin: 8px 0 4px;
-    font-size: 21px;
+    font-size: calc(21px * var(--echelle));
     font-weight: bold;
 }
 
 .poster-event p {
     margin: 5px 0 0;
-    font-size: 10px;
+    font-size: calc(10px * var(--echelle));
     line-height: 1.5;
 }
 
@@ -554,6 +576,10 @@ button:focus-visible,
 .dialogue {
     position: absolute;
 
+    /* Pas de surlignage du texte quand on clique vite */
+    -webkit-user-select: none;
+    user-select: none;
+
     bottom: 28px;
     left: 28px;
     right: 28px;
@@ -567,10 +593,10 @@ button:focus-visible,
             rgba(25, 17, 38, 0.98)
         );
 
-    border: 3px solid #bca0e5;
+    border: 3px solid var(--lilac);
 
     box-shadow:
-        0 0 0 3px #291d3a,
+        0 0 0 3px var(--shadow-dark),
         0 0 25px rgba(189, 156, 255, 0.15);
 
     padding: 22px 26px 18px;
@@ -593,7 +619,7 @@ button:focus-visible,
     border-color: #e3c9ff;
 
     box-shadow:
-        0 0 0 3px #291d3a,
+        0 0 0 3px var(--shadow-dark),
         0 0 35px rgba(189, 156, 255, 0.22);
 }
 
@@ -611,21 +637,22 @@ button:focus-visible,
 }
 
 .speaker {
+    text-transform: uppercase;
     position: absolute;
     top: -19px;
     left: 20px;
 
     padding: 7px 14px;
 
-    background: #5a3b70;
-    border: 2px solid #bca0e5;
+    background: var(--violet);
+    border: 2px solid var(--lilac);
 
     color: var(--pink-light);
     font-weight: bold;
-    font-size: 12px;
+    font-size: calc(12px * var(--echelle));
     letter-spacing: 1px;
 
-    text-shadow: 1px 1px 0 #291d3a;
+    text-shadow: 1px 1px 0 var(--shadow-dark);
 }
 
 .dialogue-text {
@@ -673,7 +700,7 @@ button:focus-visible,
 
 .hint {
     color: #b9a6d0;
-    font-size: 11px;
+    font-size: calc(11px * var(--echelle));
 }
 
 .next {
@@ -740,11 +767,11 @@ button:focus-visible,
 .chapter-screen p {
     color: #e2d3f0;
     line-height: 2;
-    font-size: 15px;
+    font-size: calc(15px * var(--echelle));
 }
 
 .chapter-icon {
-    font-size: 70px;
+    font-size: calc(70px * var(--echelle));
     margin-bottom: 20px;
 }
 
@@ -756,6 +783,40 @@ button:focus-visible,
     to {
         opacity: 1;
     }
+}
+
+/* =========================================
+   TRANSITION : écran entre l'intro et l'appartement
+========================================= */
+
+.transition-screen.visible {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+
+    padding: 40px 30px;
+}
+
+.transition-icon {
+    font-size: calc(110px * var(--echelle));
+    line-height: 1;
+    filter: drop-shadow(4px 5px 0 var(--ink));
+}
+
+.transition-screen .transition-text {
+    max-width: 640px;
+    margin: 0;
+
+    color: var(--cream);
+    font-size: clamp(18px, 2.6vw, 24px);
+    line-height: 1.7;
+}
+
+.transition-btn {
+    padding: 16px 30px;
+    font-size: calc(20px * var(--echelle));
 }
 
 /* =========================================
@@ -794,7 +855,7 @@ button:focus-visible,
     top: 50%;
     transform: translate(-50%, -50%);
 
-    width: min(100%, calc((100svh - 40px) * 4 / 3), 1000px);
+    width: min(100%, calc((100svh - 40px) * 4 / 3));
     aspect-ratio: 4 / 3;
 
     /* --u = 1 % de la largeur du cadre, calculé en JavaScript (js/apartment.js) */
@@ -821,7 +882,7 @@ button:focus-visible,
 /* Une fois la partie 1 commencée, tout le décor de l'intro disparaît
    (dialogue, personnage, avis, fenêtre, titre). */
 
-.scene.chapter-mode > *:not(.apartment):not(.chapter-screen):not(.pc-os) {
+.scene.chapter-mode > *:not(.apartment):not(.chapter-screen):not(.pc-os):not(.loading-screen) {
     display: none;
 }
 
@@ -874,11 +935,11 @@ button:focus-visible,
     margin: 0;
     padding: 10px 16px;
 
-    background: #39233d;
+    background: var(--ink);
     border: 3px solid var(--pink);
     color: var(--pink);
 
-    font-size: 12px;
+    font-size: calc(12px * var(--echelle));
     letter-spacing: 2px;
     line-height: 1.6;
 
@@ -896,10 +957,10 @@ button:focus-visible,
     padding: 8px 14px;
 
     background: rgba(25, 17, 38, 0.9);
-    border: 2px solid #bca0e5;
+    border: 2px solid var(--lilac);
     color: var(--cream);
 
-    font-size: 13px;
+    font-size: calc(13px * var(--echelle));
     white-space: nowrap;
 }
 
@@ -922,13 +983,13 @@ button:focus-visible,
    laissait l'objet « collé » en position survolée. */
 @media (hover: hover) {
     .apt-item:hover {
-        filter: drop-shadow(0 0 6px #fff0c9) brightness(1.1);
+        filter: drop-shadow(0 0 6px var(--cream-glow)) brightness(1.1);
         transform: translateY(-3px);
     }
 }
 
 .apt-item:focus-visible {
-    filter: drop-shadow(0 0 6px #fff0c9) brightness(1.1);
+    filter: drop-shadow(0 0 6px var(--cream-glow)) brightness(1.1);
 }
 
 .apt-item:focus-visible {
@@ -1018,7 +1079,7 @@ button:focus-visible,
         #2f6a4a 68% 82%,
         #e0708c 82% 100%
     );
-    border-top: 4px solid #39233d;
+    border-top: 4px solid var(--ink);
 }
 
 /* Lampe */
@@ -1044,7 +1105,7 @@ button:focus-visible,
     top: 22%;
     bottom: 6%;
 
-    background: #39233d;
+    background: var(--ink);
 }
 
 .apt-lamp-base {
@@ -1053,7 +1114,7 @@ button:focus-visible,
     bottom: 0;
     height: 6%;
 
-    background: #39233d;
+    background: var(--ink);
     border-radius: 6px;
 }
 
@@ -1094,8 +1155,8 @@ button:focus-visible,
     height: 36%;
 
     background: #241b36;
-    border: 4px solid #39233d;
-    box-shadow: 0 0 0 2px #bca0e5;
+    border: 4px solid var(--ink);
+    box-shadow: 0 0 0 2px var(--lilac);
 }
 
 .pc-screen {
@@ -1112,7 +1173,7 @@ button:focus-visible,
     top: 62%;
     height: 12%;
 
-    background: #39233d;
+    background: var(--ink);
 }
 
 .pc-desk {
@@ -1131,7 +1192,7 @@ button:focus-visible,
     inset: 0;
 
     background: #f4eadb;
-    border: 4px solid #39233d;
+    border: 4px solid var(--ink);
     border-radius: 6px;
 }
 
@@ -1141,14 +1202,14 @@ button:focus-visible,
     top: 60%;
     height: 4px;
 
-    background: #39233d;
+    background: var(--ink);
 }
 
 .fridge-handle {
     left: 12%;
     width: 6px;
 
-    background: #39233d;
+    background: var(--ink);
 }
 
 .fridge-handle-top {
@@ -1168,7 +1229,7 @@ button:focus-visible,
     height: 14%;
 
     background: #f08a9d;
-    border: 2px solid #39233d;
+    border: 2px solid var(--ink);
     transform: rotate(-4deg);
 }
 
@@ -1181,7 +1242,7 @@ button:focus-visible,
     height: 58%;
 
     background: #c27ab8;
-    border: 4px solid #39233d;
+    border: 4px solid var(--ink);
     border-radius: 30px 30px 12px 12px;
 }
 
@@ -1192,7 +1253,7 @@ button:focus-visible,
     height: 46%;
 
     background: #d08cc8;
-    border: 4px solid #39233d;
+    border: 4px solid var(--ink);
     border-radius: 14px 14px 18px 18px;
 }
 
@@ -1203,7 +1264,7 @@ button:focus-visible,
     width: 14%;
 
     background: #b565a6;
-    border: 4px solid #39233d;
+    border: 4px solid var(--ink);
     border-radius: 22px;
 }
 
@@ -1221,7 +1282,7 @@ button:focus-visible,
     bottom: 10%;
     width: 3px;
 
-    background: #39233d;
+    background: var(--ink);
 }
 
 /* Plante */
@@ -1234,7 +1295,7 @@ button:focus-visible,
     z-index: 1;
 
     background: #9a4a2a;
-    border: 4px solid #39233d;
+    border: 4px solid var(--ink);
     border-radius: 0 0 12px 12px;
 }
 
@@ -1249,7 +1310,7 @@ button:focus-visible,
         radial-gradient(ellipse 28% 26% at 28% 60%, #4f9a55 0 80%, transparent 82%),
         radial-gradient(ellipse 28% 26% at 72% 60%, #5aa860 0 80%, transparent 82%),
         radial-gradient(ellipse 26% 34% at 50% 30%, #6bb86c 0 80%, transparent 82%);
-    filter: drop-shadow(2px 2px 0 #39233d);
+    filter: drop-shadow(2px 2px 0 var(--ink));
 }
 
 /* Popups */
@@ -1278,9 +1339,9 @@ button:focus-visible,
         rgba(40, 27, 57, 0.98),
         rgba(25, 17, 38, 0.99)
     );
-    border: 3px solid #bca0e5;
+    border: 3px solid var(--lilac);
     box-shadow:
-        0 0 0 3px #291d3a,
+        0 0 0 3px var(--shadow-dark),
         0 0 25px rgba(189, 156, 255, 0.15);
 
     color: var(--cream);
@@ -1302,7 +1363,7 @@ button:focus-visible,
     margin: 0 0 14px;
 
     color: var(--pink);
-    font-size: 20px;
+    font-size: calc(20px * var(--echelle));
     letter-spacing: 2px;
     text-transform: uppercase;
 }
@@ -1310,7 +1371,7 @@ button:focus-visible,
 .popup-text {
     margin: 0 0 18px;
 
-    font-size: 18px;
+    font-size: calc(15px * var(--echelle));
     line-height: 1.7;
 }
 
@@ -1322,20 +1383,20 @@ button:focus-visible,
     width: 32px;
     height: 32px;
 
-    background: #39233d;
-    border: 2px solid #bca0e5;
+    background: var(--ink);
+    border: 2px solid var(--lilac);
     color: var(--cream);
-    font-size: 20px;
+    font-size: calc(20px * var(--echelle));
     cursor: pointer;
 }
 
 .popup-btn {
     margin-top: 8px;
     padding: 12px 22px;
-    font-size: 18px;
+    font-size: calc(18px * var(--echelle));
 
-    background: #5a3b70;
-    border: 2px solid #bca0e5;
+    background: var(--violet);
+    border: 2px solid var(--lilac);
     color: var(--pink-light);
     font-weight: bold;
     letter-spacing: 1px;
@@ -1344,27 +1405,27 @@ button:focus-visible,
 
 .popup-btn:hover {
     background: #6e4b88;
-    color: #fff;
+    color: var(--white);
 }
 
 .pc-form label {
     display: block;
     margin-bottom: 8px;
 
-    color: #d8c6e8;
-    font-size: 13px;
+    color: var(--lilac-light);
+    font-size: calc(13px * var(--echelle));
 }
 
 .pc-form input {
     width: 100%;
     padding: 14px 16px;
-    font-size: 18px;
+    font-size: calc(18px * var(--echelle));
 
-    background: #1b1429;
-    border: 2px solid #bca0e5;
+    background: var(--popup-bg);
+    border: 2px solid var(--lilac);
     color: var(--text);
     font: inherit;
-    font-size: 16px;
+    font-size: calc(16px * var(--echelle));
     letter-spacing: 1px;
 }
 
@@ -1372,25 +1433,161 @@ button:focus-visible,
     margin: 10px 0 0;
 
     color: #ff8fa3;
-    font-size: 17px;
+    font-size: calc(17px * var(--echelle));
 }
 
-.postit {
-    margin: 6px 0 18px;
-    padding: 20px;
+/* Notes écrites à la main (police d'écriture d'enfant, selon l'appareil) */
 
-    background: #fff3a0;
-    color: #3a3320;
-    font-size: 17px;
-    line-height: 1.6;
+.postit,
+.paper-note {
+    margin: 6px 0 18px;
+    padding: 20px 22px;
+
+    font-family: "Segoe Print", "Comic Sans MS", "Bradley Hand", cursive;
+    font-size: calc(16px * var(--echelle));
+    line-height: 1.5;
 
     transform: rotate(-2deg);
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
 }
 
-.postit strong {
-    color: #a83270;
-    font-size: 20px;
+.postit {
+    background: #fff3a0;
+    color: #3a3320;
+}
+
+.paper-note {
+    background: #ffffff;
+    color: var(--ink);
+    transform: rotate(1.5deg);
+}
+
+/* Papier chiffonné (indice trouvé dans le canapé) :
+   bords irréguliers, plis visibles, teinte un peu jaunie */
+
+.paper-note.crumpled {
+    background-color: #f4efe2;
+    background-image:
+        repeating-linear-gradient(
+            35deg,
+            transparent 0px,
+            transparent 38px,
+            rgba(120, 100, 60, 0.12) 38px,
+            rgba(120, 100, 60, 0.12) 40px
+        ),
+        repeating-linear-gradient(
+            -20deg,
+            transparent 0px,
+            transparent 52px,
+            rgba(120, 100, 60, 0.1) 52px,
+            rgba(120, 100, 60, 0.1) 54px
+        ),
+        linear-gradient(120deg, #fbf8f0 0%, #e9e2cf 35%, #fdfbf4 55%, #e2d9c3 80%, #f5f0e2 100%);
+
+    clip-path: polygon(
+        3% 4%, 28% 0%, 55% 3%, 78% 0%, 98% 5%,
+        100% 30%, 96% 58%, 100% 82%, 90% 100%,
+        60% 96%, 35% 100%, 8% 97%,
+        0% 78%, 4% 52%, 0% 25%
+    );
+
+    box-shadow: none;
+    transform: rotate(-3deg);
+    padding: 34px 32px;
+}
+
+.postit-sign {
+    display: block;
+    margin-top: 16px;
+    text-align: right;
+    font-size: calc(19px * var(--echelle));
+    color: var(--plum-title);
+}
+
+/* =========================================
+   ÉCRAN DE CONNEXION : style rétro violet / rose
+========================================= */
+
+.loading-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 26;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 30px;
+
+    background:
+        radial-gradient(ellipse at 50% 30%, var(--purple-deep), var(--bg-violet) 75%);
+    color: var(--pink-light);
+    font-family: var(--police-code);
+}
+
+.loading-logo {
+    margin: 0;
+    font-family: var(--police-os);
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: bold;
+    color: var(--pink);
+    text-shadow: 3px 3px 0 var(--ink);
+}
+
+.loading-title {
+    margin: 0;
+    font-size: calc(16px * var(--echelle));
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--lilac);
+}
+
+.loading-lines {
+    width: min(620px, 100%);
+    min-height: 160px;
+    margin: 0;
+
+    font-family: inherit;
+    font-size: calc(18px * var(--echelle));
+    line-height: 1.7;
+    white-space: pre-wrap;
+    color: var(--pink-light);
+}
+
+.loading-lines::after {
+    content: "█";
+    color: var(--pink);
+    animation: blink 0.7s steps(2) infinite;
+}
+
+.loading-bar {
+    width: min(620px, 100%);
+    height: 34px;
+    padding: 4px;
+
+    background: var(--ink);
+    border: 3px solid var(--lilac);
+    box-shadow: 4px 5px 0 var(--ink);
+}
+
+.loading-fill {
+    height: 100%;
+    width: 0%;
+
+    background: repeating-linear-gradient(
+        90deg,
+        var(--pink) 0px,
+        var(--pink) 18px,
+        var(--purple) 18px,
+        var(--purple) 22px
+    );
+}
+
+.loading-percent {
+    margin: 0;
+    font-size: calc(16px * var(--echelle));
+    color: var(--lilac);
 }
 
 /* =========================================
@@ -1406,9 +1603,9 @@ button:focus-visible,
     flex-direction: column;
 
     background: #2a1d3d;
-    color: #39233d;
-    font-family: Tahoma, Verdana, "Segoe UI", sans-serif;
-    font-size: 18px;
+    color: var(--ink);
+    font-family: var(--police-os);
+    font-size: calc(18px * var(--echelle));
     user-select: none;
 }
 
@@ -1428,8 +1625,8 @@ button:focus-visible,
             transparent 1px,
             transparent 4px
         ),
-        radial-gradient(ellipse at 25% 15%, #ffd2e9 0%, transparent 55%),
-        linear-gradient(135deg, #ff91c8 0%, #bd9cff 55%, #8fd3ff 100%);
+        radial-gradient(ellipse at 25% 15%, var(--pink-light) 0%, transparent 55%),
+        linear-gradient(135deg, var(--pink) 0%, var(--purple) 55%, #8fd3ff 100%);
 }
 
 /* Icônes du bureau */
@@ -1458,12 +1655,12 @@ button:focus-visible,
 
     background: none;
     border: 2px solid transparent;
-    color: #fff;
+    color: var(--white);
     cursor: pointer;
 
     font-family: inherit;
-    font-size: 20px;
-    text-shadow: 2px 2px 0 #39233d;
+    font-size: calc(20px * var(--echelle));
+    text-shadow: 2px 2px 0 var(--ink);
 }
 
 .os-icon.is-selected {
@@ -1472,9 +1669,9 @@ button:focus-visible,
 }
 
 .os-icon-img {
-    font-size: 84px;
+    font-size: calc(84px * var(--echelle));
     line-height: 1;
-    filter: drop-shadow(3px 4px 0 #39233d);
+    filter: drop-shadow(3px 4px 0 var(--ink));
 }
 
 .os-icon-label {
@@ -1499,10 +1696,10 @@ button:focus-visible,
     display: flex;
     flex-direction: column;
 
-    background: #fff6fb;
-    border: 3px solid #39233d;
+    background: var(--paper);
+    border: 3px solid var(--ink);
     box-shadow:
-        5px 6px 0 #39233d,
+        5px 6px 0 var(--ink),
         0 0 25px rgba(0, 0, 0, 0.25);
 }
 
@@ -1514,9 +1711,9 @@ button:focus-visible,
 
     padding: 4px 4px 4px 10px;
 
-    background: linear-gradient(90deg, #ff91c8, #bd9cff);
-    border-bottom: 3px solid #39233d;
-    color: #fff;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    border-bottom: 3px solid var(--ink);
+    color: var(--white);
     font-weight: bold;
 
     cursor: grab;
@@ -1527,7 +1724,7 @@ button:focus-visible,
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-    text-shadow: 1px 1px 0 #39233d;
+    text-shadow: 1px 1px 0 var(--ink);
 }
 
 .os-winbtns {
@@ -1540,21 +1737,21 @@ button:focus-visible,
     width: 36px;
     height: 32px;
 
-    background: #fff6fb;
-    border: 2px solid #39233d;
-    color: #39233d;
-    font: bold 20px Tahoma, sans-serif;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    font: bold calc(20px * var(--echelle)) var(--police-os);
     line-height: 1;
     cursor: pointer;
 }
 
 .os-winbtn:hover {
-    background: #ffd2e9;
+    background: var(--pink-light);
 }
 
 .os-winbtn[data-close]:hover {
     background: #ff6b8b;
-    color: #fff;
+    color: var(--white);
 }
 
 .os-body {
@@ -1582,15 +1779,15 @@ button:focus-visible,
     gap: 8px;
     padding: 0 8px;
 
-    background: #39233d;
-    border-top: 3px solid #ff91c8;
-    color: #fff;
+    background: var(--ink);
+    border-top: 3px solid var(--pink);
+    color: var(--white);
 }
 
 .os-logo {
     padding: 4px 10px;
-    background: #5a3b70;
-    border: 2px solid #bca0e5;
+    background: var(--violet);
+    border: 2px solid var(--lilac);
     font-weight: bold;
     white-space: nowrap;
 }
@@ -1608,10 +1805,10 @@ button:focus-visible,
     height: 44px;
     padding: 0 14px;
 
-    background: #5a3b70;
-    border: 2px solid #bca0e5;
-    color: #fff;
-    font: 17px Tahoma, sans-serif;
+    background: var(--violet);
+    border: 2px solid var(--lilac);
+    color: var(--white);
+    font: calc(17px * var(--echelle)) var(--police-os);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1619,16 +1816,16 @@ button:focus-visible,
 }
 
 .os-task.is-active {
-    background: #ff91c8;
-    border-color: #fff;
-    color: #39233d;
+    background: var(--pink);
+    border-color: var(--white);
+    color: var(--ink);
     font-weight: bold;
 }
 
 .os-clock {
     flex-shrink: 0;
     padding: 4px 8px;
-    border: 2px solid #bca0e5;
+    border: 2px solid var(--lilac);
     font-variant-numeric: tabular-nums;
 }
 
@@ -1641,8 +1838,8 @@ button:focus-visible,
 }
 
 .email-list {
-    border-right: 2px solid #39233d;
-    background: #ffe6f2;
+    border-right: 2px solid var(--ink);
+    background: var(--cream-panel);
 }
 
 .email-item {
@@ -1653,26 +1850,26 @@ button:focus-visible,
     flex-direction: column;
     gap: 3px;
 
-    background: #fff6fb;
+    background: var(--paper);
     border: 0;
-    border-bottom: 2px solid #39233d;
-    color: #39233d;
+    border-bottom: 2px solid var(--ink);
+    color: var(--ink);
     text-align: left;
     cursor: pointer;
     font: inherit;
 }
 
 .email-item.is-active {
-    background: #ffd2e9;
+    background: var(--pink-light);
 }
 
 .email-item span {
-    font-size: 16px;
+    font-size: calc(16px * var(--echelle));
     opacity: 0.8;
 }
 
 .email-item small {
-    font-size: 14px;
+    font-size: calc(14px * var(--echelle));
     opacity: 0.7;
 }
 
@@ -1684,15 +1881,15 @@ button:focus-visible,
 .email-meta {
     margin: 0 0 12px;
     padding-bottom: 10px;
-    border-bottom: 2px dashed #bca0e5;
-    font-size: 17px;
+    border-bottom: 2px dashed var(--lilac);
+    font-size: calc(17px * var(--echelle));
 }
 
 /* Corbeille */
 
 .trash-status {
     margin: 0 0 12px;
-    font-size: 17px;
+    font-size: calc(17px * var(--echelle));
 }
 
 .trash-list {
@@ -1705,17 +1902,17 @@ button:focus-visible,
     width: 100%;
     padding: 16px;
 
-    background: #ffe6f2;
-    border: 2px solid #39233d;
-    color: #39233d;
+    background: var(--cream-panel);
+    border: 2px solid var(--ink);
+    color: var(--ink);
     font: inherit;
     text-align: left;
     cursor: pointer;
 }
 
 .trash-item.is-selected {
-    background: #bd9cff;
-    color: #fff;
+    background: var(--purple);
+    color: var(--white);
 }
 
 /* Navigateur */
@@ -1732,8 +1929,8 @@ button:focus-visible,
     gap: 6px;
     padding: 6px;
 
-    background: #ffe6f2;
-    border-bottom: 2px solid #39233d;
+    background: var(--cream-panel);
+    border-bottom: 2px solid var(--ink);
 }
 
 .os-navbtn {
@@ -1741,15 +1938,15 @@ button:focus-visible,
     min-width: 42px;
     padding: 0 12px;
 
-    background: #fff6fb;
-    border: 2px solid #39233d;
-    color: #39233d;
-    font: 17px Tahoma, sans-serif;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    font: calc(17px * var(--echelle)) var(--police-os);
     cursor: pointer;
 }
 
 .os-navbtn:hover {
-    background: #ffd2e9;
+    background: var(--pink-light);
 }
 
 .os-navbtn-wide {
@@ -1762,10 +1959,10 @@ button:focus-visible,
     height: 42px;
     padding: 6px 10px;
 
-    background: #fff;
-    border: 2px solid #39233d;
-    font-family: "Courier New", monospace;
-    font-size: 17px;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    font-family: var(--police-code);
+    font-size: calc(17px * var(--echelle));
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1780,15 +1977,15 @@ button:focus-visible,
     width: min(400px, calc(100% - 20px));
     padding: 10px;
 
-    background: #fff;
-    border: 2px solid #39233d;
-    box-shadow: 4px 4px 0 #39233d;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
 }
 
 .history-title {
     margin: 0 0 8px;
     font-weight: bold;
-    color: #a83270;
+    color: var(--plum-title);
 }
 
 .history-list {
@@ -1805,19 +2002,19 @@ button:focus-visible,
     flex-direction: column;
     background: none;
     border: 0;
-    border-bottom: 1px solid #ffd2e9;
-    color: #39233d;
+    border-bottom: 1px solid var(--pink-light);
+    color: var(--ink);
     font: inherit;
     text-align: left;
     cursor: pointer;
 }
 
 .history-item:hover {
-    background: #ffd2e9;
+    background: var(--pink-light);
 }
 
 .history-item small {
-    font-size: 14px;
+    font-size: calc(14px * var(--echelle));
     opacity: 0.7;
 }
 
@@ -1830,9 +2027,16 @@ button:focus-visible,
 .search-logo {
     margin: 30px 0 16px;
     text-align: center;
-    font-size: 48px;
+    font-size: calc(48px * var(--echelle));
     font-weight: bold;
     color: #ff5fa8;
+}
+
+/* L'émoji planète prend la couleur du logo (un émoji ne peut pas
+   recevoir la couleur du texte : on le teinte avec un filtre) */
+.search-icon {
+    display: inline-block;
+    filter: sepia(1) saturate(4) hue-rotate(290deg);
 }
 
 .search-form {
@@ -1846,9 +2050,9 @@ button:focus-visible,
     min-width: 0;
     padding: 12px 14px;
 
-    background: #fff;
-    border: 2px solid #39233d;
-    color: #39233d;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    color: var(--ink);
     font: inherit;
 }
 
@@ -1859,16 +2063,16 @@ button:focus-visible,
 
 .result-card {
     padding: 12px;
-    background: #ffe6f2;
-    border: 2px solid #bca0e5;
+    background: var(--cream-panel);
+    border: 2px solid var(--lilac);
 }
 
 .result-link {
     padding: 0;
     background: none;
     border: 0;
-    color: #2d5bd1;
-    font: bold 19px Tahoma, sans-serif;
+    color: var(--blue);
+    font: bold calc(19px * var(--echelle)) var(--police-os);
     text-decoration: underline;
     cursor: pointer;
 }
@@ -1876,13 +2080,13 @@ button:focus-visible,
 .site-page {
     padding: 14px;
     background: #f3f7ff;
-    border: 2px solid #39233d;
+    border: 2px solid var(--ink);
 }
 
 .site-title {
     margin: 0 0 8px;
     font-family: Georgia, serif;
-    color: #2d5bd1;
+    color: var(--blue);
 }
 
 .captcha {
@@ -1891,8 +2095,8 @@ button:focus-visible,
     gap: 8px;
     margin: 14px 0;
     padding: 10px;
-    background: #fff;
-    border: 2px dashed #39233d;
+    background: var(--white);
+    border: 2px dashed var(--ink);
     cursor: pointer;
 }
 
@@ -1904,7 +2108,7 @@ button:focus-visible,
 .site-form label {
     display: block;
     margin-bottom: 6px;
-    font-size: 17px;
+    font-size: calc(17px * var(--echelle));
 }
 
 .site-form .pc-error {
@@ -1930,11 +2134,11 @@ button:focus-visible,
 .note-text {
     margin: 0;
     min-height: 100%;
-    font-family: "Courier New", monospace;
-    font-size: 20px;
+    font-family: var(--police-code);
+    font-size: calc(20px * var(--echelle));
     line-height: 1.6;
     white-space: pre-wrap;
-    color: #39233d;
+    color: var(--ink);
 }
 
 /* =========================================
@@ -2038,27 +2242,27 @@ button:focus-visible,
 
 .fake-article {
     padding: 18px;
-    background: #fff;
-    border: 2px solid #39233d;
+    background: var(--white);
+    border: 2px solid var(--ink);
 }
 
 .article-site {
     margin: 0 0 12px;
-    font-size: 17px;
-    color: #2d5bd1;
-    font-family: "Courier New", monospace;
+    font-size: calc(17px * var(--echelle));
+    color: var(--blue);
+    font-family: var(--police-code);
 }
 
 .article-title {
     margin: 0 0 12px;
     font-family: Georgia, serif;
-    font-size: 28px;
-    color: #39233d;
+    font-size: calc(28px * var(--echelle));
+    color: var(--ink);
 }
 
 .article-text {
     margin: 0;
-    font-size: 20px;
+    font-size: calc(20px * var(--echelle));
     line-height: 1.6;
 }
 
@@ -2074,11 +2278,11 @@ button:focus-visible,
     }
 
     .os-icon-img {
-        font-size: 70px;
+        font-size: calc(70px * var(--echelle));
     }
 
     .os-icon-label {
-        font-size: 16px;
+        font-size: calc(16px * var(--echelle));
     }
 
     .os-window {
@@ -2105,17 +2309,17 @@ button:focus-visible,
     .os-winbtn {
         width: 52px;
         height: 46px;
-        font-size: 28px;
+        font-size: calc(28px * var(--echelle));
     }
 
     .os-navbtn {
         min-width: 50px;
         height: 50px;
-        font-size: 20px;
+        font-size: calc(20px * var(--echelle));
     }
 
     .os-navbtn-wide {
-        font-size: 18px;
+        font-size: calc(18px * var(--echelle));
     }
 }
 
@@ -2169,7 +2373,7 @@ button:focus-visible,
     }
 
     .poster-event h2 {
-        font-size: 13px;
+        font-size: calc(13px * var(--echelle));
     }
 
     .poster-event img {
@@ -2177,11 +2381,11 @@ button:focus-visible,
     }
 
     .poster-name {
-        font-size: 17px;
+        font-size: calc(17px * var(--echelle));
     }
 
     .poster-event p {
-        font-size: 9px;
+        font-size: calc(9px * var(--echelle));
     }
 
     .desk {
@@ -2208,17 +2412,17 @@ button:focus-visible,
     }
 
     .logo h1 {
-        font-size: 17px;
+        font-size: calc(17px * var(--echelle));
         letter-spacing: 1px;
     }
 
     .logo p {
-        font-size: 9px;
+        font-size: calc(9px * var(--echelle));
         letter-spacing: 1px;
     }
 
     .chapter {
-        font-size: 10px;
+        font-size: calc(10px * var(--echelle));
     }
 
     .dialogue {
@@ -2232,7 +2436,7 @@ button:focus-visible,
     }
 
     .dialogue-text {
-        font-size: 15px;
+        font-size: calc(15px * var(--echelle));
         line-height: 1.7;
     }
 
@@ -2241,12 +2445,12 @@ button:focus-visible,
     }
 
     .hint {
-        font-size: 10px;
+        font-size: calc(10px * var(--echelle));
         max-width: 55%;
     }
 
     .next {
-        font-size: 12px;
+        font-size: calc(12px * var(--echelle));
         padding: 10px 4px;
     }
 }

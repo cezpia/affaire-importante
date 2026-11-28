@@ -1,0 +1,384 @@
+/* =========================================================
+   TEXTES DU JEU — tout ce qui s'affiche se modifie ici.
+
+   Chaque valeur n'est écrite qu'à un seul endroit :
+   - les valeurs utilisées plusieurs fois sont dans la première
+     partie (NOM_..., MOT_DE_PASSE_..., etc.) ;
+   - le reste est dans TEXTES, qui les réutilise.
+   Pour changer un nom, un mot de passe ou un libellé, modifie
+   la valeur dans la première partie : elle se met à jour partout.
+
+   Ce fichier est chargé en premier (voir index.html).
+========================================================= */
+
+/* ---------- Valeurs communes (définies une seule fois) ---------- */
+
+// Affiché en majuscules par le CSS (.speaker) ; ailleurs, la casse est celle-ci
+const NOM_SERGENT = "Sergent Judy";
+const NOM_LILITH = "Lilith";
+const TON_HUMAIN = "Ton humain";
+const LIVREUR = "Le livreur de croquettes";
+
+const MOT_DE_PASSE_PC = "saumon99";
+const MOT_DE_PASSE_SITE = "ronron";
+
+const NOM_SITE = "Parc des Pigeons";
+const DOMAINE_SITE = "parcdespigeons.chat";
+const ESPACE_MEMBRE = "Espace membre";
+const CAPTCHA = "Je suis un chat";
+
+const LIBELLE_MOT_DE_PASSE = "Mot de passe";
+const MOT_DE_PASSE_INCORRECT = "Mot de passe incorrect.";
+
+const HEURE_SORTIE = "Aujourd'hui 07:58";
+
+/* ---------- Tous les textes ---------- */
+
+const TEXTES = {
+
+    /* ---------- Page ---------- */
+
+    titrePage: "Affaire Lilith — Enquête féline",
+
+    // Libellés pour les lecteurs d'écran (non affichés)
+    aria: {
+        reduire: "Réduire",
+        fermer: "Fermer",
+        precedent: "Précédent",
+        accueil: "Accueil",
+        lampeAllumee: "Lampe : allumée, cliquer pour éteindre",
+        lampeEteinte: "Lampe : éteinte, cliquer pour allumer"
+    },
+
+    /* ---------- Accueil (haut de l'écran) ---------- */
+
+    accueil: {
+        titre: "Une affaire importante",
+        sousTitre: "Bureau de Police"
+    },
+
+    chapitres: {
+        intro: 'INTRODUCTION<br><span class="chapter-number">N° 041</span>',
+        partie1: 'PARTIE 1<br><span class="chapter-number">N° 002</span>'
+    },
+
+    /* ---------- Introduction : dialogues du sergent ---------- */
+
+    dialogue: {
+        // Nom affiché au tout début (et sur l'image du sergent)
+        locuteur: NOM_SERGENT
+    },
+
+    dialogues: [
+        {
+            speaker: NOM_SERGENT,
+            text: "Bonjour collègue !"
+        },
+        {
+            speaker: NOM_SERGENT,
+            text: "Je viens de recevoir une affaire de la plus haute importance, tu vas t'en charger."
+        },
+        {
+            speaker: NOM_SERGENT,
+            text: "Un avis de disparition ! Lilith a disparuuuuuu !"
+        },
+        {
+            speaker: NOM_SERGENT,
+            text: "Son humain est tout triste ! Il pleure dans ses céréales depuis ce matin. C'est dramatique."
+        },
+        {
+            speaker: NOM_SERGENT,
+            text: "On a résolu aucune affaire depuis 2019, c'est la honte. Mais je crois en toi collègue !"
+        },
+        {
+            speaker: NOM_SERGENT,
+            text: "Je pense que tu devrais commencer par fouiller son appartement."
+        }
+    ],
+
+    bouton: {
+        suivant: "SUIVANT ▶",
+        terminer: "TERMINER ▼",
+        commencer: "COMMENCER L'ENQUÊTE ▶"
+    },
+
+    indice: {
+        continuer: "Clique pour continuer...",
+        terminerTexte: "Clique pour terminer le texte...",
+        missionCommence: "La mission commence !"
+    },
+
+    /* ---------- Avis de disparition ---------- */
+
+    avis: {
+        titre: "AVIS DE DISPARITION",
+        // Affiché en majuscules par le CSS
+        nom: NOM_LILITH,
+        texte: "Disparue mystérieusement.<br>Si vous l'apercevez, contactez le " + NOM_SERGENT + "."
+    },
+
+    /* ---------- Transition : écran entre l'intro et l'appartement ---------- */
+
+    transition: {
+        texte: "Le " + NOM_SERGENT + " pense qu'il faudrait commencer par fouiller l'appartement pour trouver des indices.",
+        bouton: "ALLER À L'APPARTEMENT"
+    },
+
+    /* ---------- Partie 1 : l'appartement ---------- */
+
+    appartement: {
+        titre: "L'APPARTEMENT",
+        indice: "Clique sur les objets de la pièce.",
+        fermer: "FERMER"
+    },
+
+    // Fenêtres qui s'ouvrent en cliquant sur les objets de la pièce
+    popups: {
+        ordinateur: {
+            titre: "Ordinateur verrouillé",
+            consigne: "Entre le mot de passe pour accéder au PC.",
+            label: LIBELLE_MOT_DE_PASSE,
+            erreur: MOT_DE_PASSE_INCORRECT,
+            bouton: "DÉVERROUILLER ▶"
+        },
+        frigo: {
+            titre: "Frigo",
+            // Post-it écrit à la main (HTML autorisé : la signature est en bas à droite)
+            postit: "Liste de courses : du saumon pour " + NOM_LILITH + ", du saumon, et encore plus de saumon.<span class=\"postit-sign\">" + NOM_LILITH + "</span>"
+        },
+        canape: {
+            titre: "Canapé moelleux",
+            // Papier chiffonné trouvé entre les coussins
+            intro: "Entre les coussins extra moelleux, tu trouves ce papier chiffonné.",
+            note: "Merci pour ce cadeau ! Comment savais-tu que mon nombre préféré était le 99 ?"
+        },
+        etagere: {
+            titre: "Étagère",
+            // Texte affiché dans la fenêtre, puis la note blanche cachée
+            intro: "Entre les livres était cachée cette note.",
+            note: "Penser à changer mon mot de passe, mettre mon aliment favori avec mon nombre préféré n'est pas très sécurisé !"
+        }
+    },
+
+    // Blagues du canapé, de la plante et de l'étagère
+    blagues: {
+        plante: {
+            titre: "Plante verte",
+            texte: "Elle ne dit rien. Elle a pourtant la tête de quelqu'un qui en sait long. Une plante très discrète."
+        }
+    },
+
+    /* ---------- Partie 2 : le PC (faux OS) ---------- */
+
+    os: {
+        logo: "🌸 LilithOS",
+
+        // Icônes du bureau (libellés)
+        icones: {
+            email: "Email",
+            web: "Web",
+            trash: "Corbeille"
+        },
+
+        // Titres des fenêtres (titre = dans la barre ; tache = dans la barre des tâches)
+        fenetres: {
+            email: { titre: "📧 Email", tache: "Email" },
+            trash: { titre: "🗑️ Corbeille", tache: "Corbeille" },
+            web: { titre: "🌐 Navigateur", tache: "Navigateur" },
+            note: { titre: "📄 secret_FINAL_V8.txt - Bloc-notes", tache: "Bloc-notes" }
+        },
+
+        email: {
+            de: "De :",
+            a: "À :",
+            objet: "Objet :",
+            sansObjet: "(sans objet)"
+        },
+
+        corbeille: {
+            consigne: "Sélectionne un élément puis clique sur RESTAURER.",
+            fichier: "📄 secret_FINAL_V8.txt",
+            restaurer: "RESTAURER",
+            vide: "La corbeille est vide.",
+            selectionne: "Sélectionne d'abord le fichier.",
+            restaure: "Fichier restauré : il est revenu sur le bureau.",
+            iconeSecret: "secret_FINAL_V8.txt"
+        },
+
+        // Contenu du fichier secret (bloc-notes)
+        note: "Mot de passe du " + NOM_SITE + " :\n\n" + MOT_DE_PASSE_SITE + "\n\nSUPPRIMER APRES LECTURE !\n(version 8, cette fois c'est la bonne)",
+
+        navigateur: {
+            historique: "🕘 Historique",
+            titreHistorique: "Historique",
+            // Émoji affiché devant le nom du moteur (teinté en CSS)
+            icone: "🧭",
+            moteur: "Ronronle",
+            rechercher: "Rechercher sur le web…",
+            resultats: "Résultats pour",
+            aucunResultat: "Aucun résultat. Essaie autre chose.",
+            lienSite: DOMAINE_SITE + " — " + ESPACE_MEMBRE
+        },
+
+        // Adresses affichées dans la barre d'adresse
+        adresses: {
+            accueil: "ronronle.chat",
+            recherche: "ronronle.chat/recherche",
+            site: DOMAINE_SITE + "/espace-membre"
+        },
+
+        // Site protégé (Parc aux Pigeons)
+        site: {
+            titre: NOM_SITE,
+            consigne: "Espace membre réservé aux chats. Confirme que tu n'es pas un humain :",
+            captcha: CAPTCHA,
+            motDePasse: LIBELLE_MOT_DE_PASSE,
+            entrer: "ENTRER ▶",
+            erreurCaptcha: "Coche d'abord « " + CAPTCHA + " ».",
+            erreurMotDePasse: MOT_DE_PASSE_INCORRECT,
+            titreOk: NOM_SITE + " — " + ESPACE_MEMBRE,
+            texteOk: "Bienvenue, chat. Les pigeons ont vu quelqu'un sortir par la gouttière hier soir. Un chat très pressé, qui ne s'est pas arrêté pour leur parler.",
+            continuer: "CONTINUER ▶"
+        }
+    },
+
+    /* ---------- Emails (le plus récent en premier) ---------- */
+
+    emails: [
+        {
+            from: NOM_LILITH,
+            to: "Les amis",
+            subject: "(sans objet)",
+            when: HEURE_SORTIE,
+            body: [
+                "Je pars faire des trucs de chat.",
+                "Ne m'attendez pas."
+            ],
+            sign: NOM_LILITH
+        },
+        {
+            from: LIVREUR,
+            to: NOM_LILITH,
+            subject: "Votre commande",
+            when: "Hier 18:20",
+            body: [
+                "Bonjour,",
+                "Votre commande de croquettes est arrivée. Le livreur a eu un peu peur du pigeon sur le paillasson. Il a laissé le sac et est reparti en courant.",
+                "Merci de ne pas le rappeler."
+            ],
+            sign: "Le livreur (toujours traumatisé)"
+        },
+        {
+            from: TON_HUMAIN,
+            to: NOM_LILITH,
+            subject: "Tu dors sur mon clavier",
+            when: "Hier 22:05",
+            body: [
+                "Lilith, encore toi.",
+                "Tu as envoyé 14 emails au voisin avec uniquement la lettre « z ».",
+                "Arrête. Je t'aime, mais pas le dimanche."
+            ],
+            sign: TON_HUMAIN
+        }
+    ],
+
+    /* ---------- Historique du navigateur (le plus récent en premier) ----------
+       gate : la recherche mène au site protégé (captcha + mot de passe).
+       Sinon : une courte fausse page web (url, siteName, title, text). */
+
+    historique: [
+        {
+            when: HEURE_SORTIE,
+            query: "Parc des Pigeons : emplacement",
+            gate: true
+        },
+        {
+            when: "Aujourd'hui 07:41",
+            query: "Comment ouvrir une porte ?",
+            url: "conseils-chats.chat/porte",
+            siteName: "conseils-chats.chat",
+            title: "Comment ouvrir une porte ?",
+            text: "Étape 1 : te placer devant la porte. Étape 2 : miauler avec insistance. Étape 3 : attendre qu'un humain s'en occupe. Ça marche neuf fois sur dix. La dixième fois, la porte était déjà ouverte."
+        },
+        {
+            when: "Aujourd'hui 07:12",
+            query: "Combien de temps peut-on fixer un mur avant que l'humain s'inquiète ?",
+            url: "questions-chats.chat/mur",
+            siteName: "questions-chats.chat",
+            title: "Fixer un mur : la durée idéale",
+            text: "Résultat moyen : 14 minutes. Au-delà, l'humain demande si tout va bien, puis il filme. Conseil : cligne lentement des yeux pour le rassurer. Le mur, lui, n'a rien fait de mal."
+        },
+        {
+            when: "Aujourd'hui 06:50",
+            query: "J'ai vomi sur le tapis. Comment faire croire que c'était déjà là ?",
+            url: "forum-chats.chat/tapis",
+            siteName: "forum-chats.chat",
+            title: "Tapis taché : que faire ?",
+            text: "Méthode 1 : pousse le tapis pour que la tache ait l'air ancienne. Méthode 2 : rallonge-toi dessus avec un air innocent. Méthode 3 : regarde l'humain droit dans les yeux et ne dis rien. Déconseillé : avouer."
+        },
+        {
+            when: "Hier 23:14",
+            query: "Pourquoi mon humain me regarde quand je fais caca ?",
+            url: "questions-chats.chat/humains",
+            siteName: "questions-chats.chat",
+            title: "Pourquoi l'humain regarde ?",
+            text: "Il attend peut-être des explications. Il s'inquiète pour ta santé. Ou il a simplement envie de partager un moment. Conseil : tourne-lui le dos et fais semblant d'être très occupé."
+        }
+    ],
+
+    /* ---------- Écran de connexion (entre l'appartement et le PC) ---------- */
+
+    connexion: {
+        titre: "Connexion à la session",
+        // Lignes affichées une à une pendant le chargement
+        lignes: [
+            "Connexion à la session de " + NOM_LILITH + "…",
+            "Vérification du mot de passe… OK",
+            "Chargement du bureau…",
+            "Synchronisation des emails… 3 nouveaux",
+            "Bienvenue, " + NOM_LILITH + ". Ne touche pas au clavier."
+        ]
+    },
+
+    /* ---------- Partie 3 : placeholder ---------- */
+
+    etapeTrois: {
+        titre: "ÉTAPE 3<br>LA VILLE",
+        texte: "Lilith est quelque part en ville. Il est temps de la chercher.",
+        suite: "Suite de l'enquête bientôt disponible..."
+    }
+};
+
+/* =========================================================
+   Outils : lire un texte et remplir les éléments de la page
+========================================================= */
+
+// t("avis.titre") renvoie TEXTES.avis.titre
+function t(chemin) {
+    return chemin.split(".").reduce(function(objet, cle) {
+        return objet[cle];
+    }, TEXTES);
+}
+
+// Remplit les éléments HTML marqués avec data-texte, data-texte-html ou data-texte-alt
+function appliquerTextes() {
+    document.title = TEXTES.titrePage;
+
+    document.querySelectorAll("[data-texte]").forEach(function(el) {
+        el.textContent = t(el.dataset.texte);
+    });
+
+    document.querySelectorAll("[data-texte-html]").forEach(function(el) {
+        el.innerHTML = t(el.dataset.texteHtml);
+    });
+
+    document.querySelectorAll("[data-texte-alt]").forEach(function(el) {
+        el.alt = t(el.dataset.texteAlt);
+    });
+
+    document.querySelectorAll("[data-texte-aria]").forEach(function(el) {
+        el.setAttribute("aria-label", t(el.dataset.texteAria));
+    });
+}
+
+appliquerTextes();
