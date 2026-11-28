@@ -20,10 +20,12 @@
     --brown-line: #4c3153;
     --cream-glow: #fff0c9;
     --popup-bg: #1b1429;
-    --police-code: "Courier New", monospace;
-    --police-os: Tahoma, Verdana, "Segoe UI", sans-serif;
-    /* Échelle des textes : 1 sur petit écran, jusqu'à 1,6 sur grand écran (calculée dans js/main.js) */
-    --echelle: 1;
+    --rose-post-it: #f7b8cc;
+    --jaune-post-it: #fff3a0;
+    --police-code: "Courier Prime", monospace;
+    --police-os: "Work Sans", sans-serif;
+    --police-titre: "Playfair Display", serif;
+    --police-manuscrite: "Just Me Again Down Here", cursive;
 }
 
 * {
@@ -68,7 +70,6 @@ button:focus-visible,
        il s'adapte à la forme de l'écran, sans limite de taille. */
     width: 100%;
     height: 100svh;
-    min-height: 600px;
 
     position: relative;
     overflow: hidden;
@@ -372,7 +373,7 @@ button:focus-visible,
     margin: 8px 0 0;
 
     color: var(--lilac-light);
-    font-size: calc(11px * var(--echelle));
+    font-size: 11px;
     letter-spacing: 2px;
 }
 
@@ -384,7 +385,7 @@ button:focus-visible,
 
 .chapter {
     color: var(--cream);
-    font-size: calc(12px * var(--echelle));
+    font-size: 12px;
     text-align: right;
     letter-spacing: 2px;
 
@@ -509,7 +510,7 @@ button:focus-visible,
 
 .poster-event h2 {
     margin: 0 0 10px;
-    font-size: calc(17px * var(--echelle));
+    font-size: 17px;
     color: var(--plum-title);
     letter-spacing: 1px;
 }
@@ -526,13 +527,13 @@ button:focus-visible,
 .poster-name {
     text-transform: uppercase;
     margin: 8px 0 4px;
-    font-size: calc(21px * var(--echelle));
+    font-size: 21px;
     font-weight: bold;
 }
 
 .poster-event p {
     margin: 5px 0 0;
-    font-size: calc(10px * var(--echelle));
+    font-size: 10px;
     line-height: 1.5;
 }
 
@@ -649,7 +650,7 @@ button:focus-visible,
 
     color: var(--pink-light);
     font-weight: bold;
-    font-size: calc(12px * var(--echelle));
+    font-size: 12px;
     letter-spacing: 1px;
 
     text-shadow: 1px 1px 0 var(--shadow-dark);
@@ -700,7 +701,7 @@ button:focus-visible,
 
 .hint {
     color: #b9a6d0;
-    font-size: calc(11px * var(--echelle));
+    font-size: 11px;
 }
 
 .next {
@@ -767,11 +768,11 @@ button:focus-visible,
 .chapter-screen p {
     color: #e2d3f0;
     line-height: 2;
-    font-size: calc(15px * var(--echelle));
+    font-size: 15px;
 }
 
 .chapter-icon {
-    font-size: calc(70px * var(--echelle));
+    font-size: 70px;
     margin-bottom: 20px;
 }
 
@@ -800,7 +801,7 @@ button:focus-visible,
 }
 
 .transition-icon {
-    font-size: calc(110px * var(--echelle));
+    font-size: 110px;
     line-height: 1;
     filter: drop-shadow(4px 5px 0 var(--ink));
 }
@@ -816,7 +817,7 @@ button:focus-visible,
 
 .transition-btn {
     padding: 16px 30px;
-    font-size: calc(20px * var(--echelle));
+    font-size: 20px;
 }
 
 /* =========================================
@@ -831,6 +832,9 @@ button:focus-visible,
     position: absolute;
     inset: 0;
     z-index: 25;
+
+    /* Permet au cadre de la pièce de se dimensionner selon la zone (cqw / cqh) */
+    container-type: size;
 
     display: none;
     overflow: hidden;
@@ -855,7 +859,9 @@ button:focus-visible,
     top: 50%;
     transform: translate(-50%, -50%);
 
-    width: min(100%, calc((100svh - 40px) * 4 / 3));
+    /* Taille calculée à partir de la zone de l'appartement (et non de la fenêtre),
+       pour rester visible quand le jeu est agrandi (zoom) */
+    width: min(100cqw, calc((100cqh - 40px) * 4 / 3));
     aspect-ratio: 4 / 3;
 
     /* --u = 1 % de la largeur du cadre, calculé en JavaScript (js/apartment.js) */
@@ -913,7 +919,8 @@ button:focus-visible,
 .apt-darkness {
     position: absolute;
     inset: 0;
-    z-index: 3;
+    /* Au-dessus des meubles (z 4), sous la lampe (z 5, placée après dans le HTML) */
+    z-index: 5;
 
     background: rgba(12, 6, 20, 0.8);
     opacity: 0;
@@ -939,7 +946,7 @@ button:focus-visible,
     border: 3px solid var(--pink);
     color: var(--pink);
 
-    font-size: calc(12px * var(--echelle));
+    font-size: 12px;
     letter-spacing: 2px;
     line-height: 1.6;
 
@@ -960,7 +967,7 @@ button:focus-visible,
     border: 2px solid var(--lilac);
     color: var(--cream);
 
-    font-size: calc(13px * var(--echelle));
+    font-size: 13px;
     white-space: nowrap;
 }
 
@@ -1228,7 +1235,7 @@ button:focus-visible,
     width: 22%;
     height: 14%;
 
-    background: #f08a9d;
+    background: var(--rose-post-it);
     border: 2px solid var(--ink);
     transform: rotate(-4deg);
 }
@@ -1363,7 +1370,7 @@ button:focus-visible,
     margin: 0 0 14px;
 
     color: var(--pink);
-    font-size: calc(20px * var(--echelle));
+    font-size: 20px;
     letter-spacing: 2px;
     text-transform: uppercase;
 }
@@ -1371,7 +1378,7 @@ button:focus-visible,
 .popup-text {
     margin: 0 0 18px;
 
-    font-size: calc(15px * var(--echelle));
+    font-size: 15px;
     line-height: 1.7;
 }
 
@@ -1386,14 +1393,14 @@ button:focus-visible,
     background: var(--ink);
     border: 2px solid var(--lilac);
     color: var(--cream);
-    font-size: calc(20px * var(--echelle));
+    font-size: 20px;
     cursor: pointer;
 }
 
 .popup-btn {
     margin-top: 8px;
     padding: 12px 22px;
-    font-size: calc(18px * var(--echelle));
+    font-size: 18px;
 
     background: var(--violet);
     border: 2px solid var(--lilac);
@@ -1413,19 +1420,19 @@ button:focus-visible,
     margin-bottom: 8px;
 
     color: var(--lilac-light);
-    font-size: calc(13px * var(--echelle));
+    font-size: 13px;
 }
 
 .pc-form input {
     width: 100%;
     padding: 14px 16px;
-    font-size: calc(18px * var(--echelle));
+    font-size: 18px;
 
     background: var(--popup-bg);
     border: 2px solid var(--lilac);
     color: var(--text);
     font: inherit;
-    font-size: calc(16px * var(--echelle));
+    font-size: 16px;
     letter-spacing: 1px;
 }
 
@@ -1433,7 +1440,7 @@ button:focus-visible,
     margin: 10px 0 0;
 
     color: #ff8fa3;
-    font-size: calc(17px * var(--echelle));
+    font-size: 17px;
 }
 
 /* Notes écrites à la main (police d'écriture d'enfant, selon l'appareil) */
@@ -1443,8 +1450,8 @@ button:focus-visible,
     margin: 6px 0 18px;
     padding: 20px 22px;
 
-    font-family: "Segoe Print", "Comic Sans MS", "Bradley Hand", cursive;
-    font-size: calc(16px * var(--echelle));
+    font-family: var(--police-manuscrite);
+    font-size: 24px;
     line-height: 1.5;
 
     transform: rotate(-2deg);
@@ -1452,12 +1459,12 @@ button:focus-visible,
 }
 
 .postit {
-    background: #fff3a0;
+    background: var(--rose-post-it);
     color: #3a3320;
 }
 
 .paper-note {
-    background: #ffffff;
+    background: var(--jaune-post-it);
     color: var(--ink);
     transform: rotate(1.5deg);
 }
@@ -1500,7 +1507,7 @@ button:focus-visible,
     display: block;
     margin-top: 16px;
     text-align: right;
-    font-size: calc(19px * var(--echelle));
+    font-size: 28.5px;
     color: var(--plum-title);
 }
 
@@ -1537,7 +1544,7 @@ button:focus-visible,
 
 .loading-title {
     margin: 0;
-    font-size: calc(16px * var(--echelle));
+    font-size: 16px;
     letter-spacing: 3px;
     text-transform: uppercase;
     color: var(--lilac);
@@ -1549,7 +1556,7 @@ button:focus-visible,
     margin: 0;
 
     font-family: inherit;
-    font-size: calc(18px * var(--echelle));
+    font-size: 18px;
     line-height: 1.7;
     white-space: pre-wrap;
     color: var(--pink-light);
@@ -1586,7 +1593,7 @@ button:focus-visible,
 
 .loading-percent {
     margin: 0;
-    font-size: calc(16px * var(--echelle));
+    font-size: 16px;
     color: var(--lilac);
 }
 
@@ -1605,7 +1612,7 @@ button:focus-visible,
     background: #2a1d3d;
     color: var(--ink);
     font-family: var(--police-os);
-    font-size: calc(18px * var(--echelle));
+    font-size: 18px;
     user-select: none;
 }
 
@@ -1659,7 +1666,7 @@ button:focus-visible,
     cursor: pointer;
 
     font-family: inherit;
-    font-size: calc(20px * var(--echelle));
+    font-size: 20px;
     text-shadow: 2px 2px 0 var(--ink);
 }
 
@@ -1669,7 +1676,7 @@ button:focus-visible,
 }
 
 .os-icon-img {
-    font-size: calc(84px * var(--echelle));
+    font-size: 84px;
     line-height: 1;
     filter: drop-shadow(3px 4px 0 var(--ink));
 }
@@ -1740,7 +1747,7 @@ button:focus-visible,
     background: var(--paper);
     border: 2px solid var(--ink);
     color: var(--ink);
-    font: bold calc(20px * var(--echelle)) var(--police-os);
+    font: bold 20px var(--police-os);
     line-height: 1;
     cursor: pointer;
 }
@@ -1808,7 +1815,7 @@ button:focus-visible,
     background: var(--violet);
     border: 2px solid var(--lilac);
     color: var(--white);
-    font: calc(17px * var(--echelle)) var(--police-os);
+    font: 17px var(--police-os);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1864,12 +1871,12 @@ button:focus-visible,
 }
 
 .email-item span {
-    font-size: calc(16px * var(--echelle));
+    font-size: 16px;
     opacity: 0.8;
 }
 
 .email-item small {
-    font-size: calc(14px * var(--echelle));
+    font-size: 14px;
     opacity: 0.7;
 }
 
@@ -1882,14 +1889,14 @@ button:focus-visible,
     margin: 0 0 12px;
     padding-bottom: 10px;
     border-bottom: 2px dashed var(--lilac);
-    font-size: calc(17px * var(--echelle));
+    font-size: 17px;
 }
 
 /* Corbeille */
 
 .trash-status {
     margin: 0 0 12px;
-    font-size: calc(17px * var(--echelle));
+    font-size: 17px;
 }
 
 .trash-list {
@@ -1941,7 +1948,7 @@ button:focus-visible,
     background: var(--paper);
     border: 2px solid var(--ink);
     color: var(--ink);
-    font: calc(17px * var(--echelle)) var(--police-os);
+    font: 17px var(--police-os);
     cursor: pointer;
 }
 
@@ -1962,7 +1969,7 @@ button:focus-visible,
     background: var(--white);
     border: 2px solid var(--ink);
     font-family: var(--police-code);
-    font-size: calc(17px * var(--echelle));
+    font-size: 17px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -2014,7 +2021,7 @@ button:focus-visible,
 }
 
 .history-item small {
-    font-size: calc(14px * var(--echelle));
+    font-size: 14px;
     opacity: 0.7;
 }
 
@@ -2027,7 +2034,7 @@ button:focus-visible,
 .search-logo {
     margin: 30px 0 16px;
     text-align: center;
-    font-size: calc(48px * var(--echelle));
+    font-size: 48px;
     font-weight: bold;
     color: #ff5fa8;
 }
@@ -2072,7 +2079,7 @@ button:focus-visible,
     background: none;
     border: 0;
     color: var(--blue);
-    font: bold calc(19px * var(--echelle)) var(--police-os);
+    font: bold 19px var(--police-os);
     text-decoration: underline;
     cursor: pointer;
 }
@@ -2083,9 +2090,98 @@ button:focus-visible,
     border: 2px solid var(--ink);
 }
 
+/* Site du parc, une fois connecté */
+
+.site-ok {
+    margin: -18px; /* occupe toute la zone de la page */
+    min-height: 100%;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--police-os);
+}
+
+.site-banner {
+    padding: 16px 18px;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    border-bottom: 3px solid var(--ink);
+    color: #fff;
+    font-size: 26px;
+    font-weight: bold;
+    text-shadow: 2px 2px 0 var(--ink);
+}
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px 10px;
+    background: var(--violet);
+    border-bottom: 3px solid var(--ink);
+}
+
+.site-nav-item {
+    padding: 6px 12px;
+    background: none;
+    border: 2px solid transparent;
+    color: var(--pink-light);
+    font: bold 16px var(--police-os);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.site-nav-item:hover,
+.site-nav-item:focus-visible {
+    border-color: var(--pink-light);
+}
+
+.site-nav-item.is-current {
+    background: var(--pink);
+    border-color: var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.site-page-content {
+    padding: 8px 18px 18px;
+}
+
+.site-image-slot:empty {
+    display: none;
+}
+
+.site-image {
+    display: block;
+    width: 100%;
+    max-height: 260px;
+    margin: 12px 0;
+    object-fit: cover;
+    border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--lilac);
+}
+
+.site-action-slot:empty {
+    display: none;
+}
+
+.site-action {
+    margin-top: 14px;
+}
+
+.site-page-content .site-texte {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.site-bienvenue {
+    margin: 18px 18px 6px;
+    font-size: 30px;
+    color: var(--plum-title);
+}
+
 .site-title {
     margin: 0 0 8px;
-    font-family: Georgia, serif;
+    font-family: var(--police-titre);
     color: var(--blue);
 }
 
@@ -2108,7 +2204,7 @@ button:focus-visible,
 .site-form label {
     display: block;
     margin-bottom: 6px;
-    font-size: calc(17px * var(--echelle));
+    font-size: 17px;
 }
 
 .site-form .pc-error {
@@ -2135,7 +2231,7 @@ button:focus-visible,
     margin: 0;
     min-height: 100%;
     font-family: var(--police-code);
-    font-size: calc(20px * var(--echelle));
+    font-size: 20px;
     line-height: 1.6;
     white-space: pre-wrap;
     color: var(--ink);
@@ -2248,21 +2344,21 @@ button:focus-visible,
 
 .article-site {
     margin: 0 0 12px;
-    font-size: calc(17px * var(--echelle));
+    font-size: 17px;
     color: var(--blue);
     font-family: var(--police-code);
 }
 
 .article-title {
     margin: 0 0 12px;
-    font-family: Georgia, serif;
-    font-size: calc(28px * var(--echelle));
+    font-family: var(--police-titre);
+    font-size: 28px;
     color: var(--ink);
 }
 
 .article-text {
     margin: 0;
-    font-size: calc(20px * var(--echelle));
+    font-size: 20px;
     line-height: 1.6;
 }
 
@@ -2278,11 +2374,11 @@ button:focus-visible,
     }
 
     .os-icon-img {
-        font-size: calc(70px * var(--echelle));
+        font-size: 70px;
     }
 
     .os-icon-label {
-        font-size: calc(16px * var(--echelle));
+        font-size: 16px;
     }
 
     .os-window {
@@ -2309,17 +2405,17 @@ button:focus-visible,
     .os-winbtn {
         width: 52px;
         height: 46px;
-        font-size: calc(28px * var(--echelle));
+        font-size: 28px;
     }
 
     .os-navbtn {
         min-width: 50px;
         height: 50px;
-        font-size: calc(20px * var(--echelle));
+        font-size: 20px;
     }
 
     .os-navbtn-wide {
-        font-size: calc(18px * var(--echelle));
+        font-size: 18px;
     }
 }
 
@@ -2373,7 +2469,7 @@ button:focus-visible,
     }
 
     .poster-event h2 {
-        font-size: calc(13px * var(--echelle));
+        font-size: 13px;
     }
 
     .poster-event img {
@@ -2381,11 +2477,11 @@ button:focus-visible,
     }
 
     .poster-name {
-        font-size: calc(17px * var(--echelle));
+        font-size: 17px;
     }
 
     .poster-event p {
-        font-size: calc(9px * var(--echelle));
+        font-size: 9px;
     }
 
     .desk {
@@ -2412,17 +2508,17 @@ button:focus-visible,
     }
 
     .logo h1 {
-        font-size: calc(17px * var(--echelle));
+        font-size: 17px;
         letter-spacing: 1px;
     }
 
     .logo p {
-        font-size: calc(9px * var(--echelle));
+        font-size: 9px;
         letter-spacing: 1px;
     }
 
     .chapter {
-        font-size: calc(10px * var(--echelle));
+        font-size: 10px;
     }
 
     .dialogue {
@@ -2436,7 +2532,7 @@ button:focus-visible,
     }
 
     .dialogue-text {
-        font-size: calc(15px * var(--echelle));
+        font-size: 15px;
         line-height: 1.7;
     }
 
@@ -2445,22 +2541,17 @@ button:focus-visible,
     }
 
     .hint {
-        font-size: calc(10px * var(--echelle));
+        font-size: 10px;
         max-width: 55%;
     }
 
     .next {
-        font-size: calc(12px * var(--echelle));
+        font-size: 12px;
         padding: 10px 4px;
     }
 }
 
 @media (max-height: 650px) and (min-width: 701px) {
-    .game,
-    .scene {
-        min-height: 600px;
-    }
-
     .character-stage {
         bottom: 22%;
         height: 330px;

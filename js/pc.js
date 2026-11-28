@@ -569,19 +569,65 @@ function renderGate() {
     webPage.querySelector("#siteForm .popup-btn").textContent = site.entrer;
 }
 
-function renderSiteOk() {
+// Site du parc une fois connecté : menu cliquable + une page à la fois
+function renderSiteOk(pageName) {
+    const site = TEXTES.os.site;
+    const name = pageName || "accueil";
+    const page = site.pages[name];
+
     webPage.innerHTML =
-        '<div class="site-page">' +
-        '<h2 class="site-title"></h2>' +
+        '<div class="site-ok">' +
+        '<header class="site-banner"></header>' +
+        '<nav class="site-nav"></nav>' +
+        '<article class="site-page-content">' +
+        '<h2 class="site-bienvenue"></h2>' +
+        '<div class="site-image-slot"></div>' +
         '<p class="site-texte"></p>' +
-        '<div class="os-actions">' +
-        '<button class="popup-btn" type="button" id="siteContinue"></button>' +
-        '</div>' +
+        '<div class="site-action-slot"></div>' +
+        '</article>' +
         '</div>';
 
-    webPage.querySelector(".site-title").textContent = TEXTES.os.site.titreOk;
-    webPage.querySelector(".site-texte").textContent = TEXTES.os.site.texteOk;
-    webPage.querySelector("#siteContinue").textContent = TEXTES.os.site.continuer;
+    webPage.querySelector(".site-banner").textContent = site.bandeau;
+    webPage.querySelector(".site-bienvenue").textContent = page.titre;
+    // Texte des pages : données du jeu (js/textes.js), HTML simple autorisé
+    webPage.querySelector(".site-texte").innerHTML = page.texte;
+
+    // Menu : chaque entrée change de page
+    const nav = webPage.querySelector(".site-nav");
+
+    site.menu.forEach(function(item) {
+        const link = document.createElement("button");
+        link.type = "button";
+        link.className = "site-nav-item";
+        link.dataset.sitePage = item.page;
+        link.textContent = item.label;
+
+        if (item.page === name) {
+            link.classList.add("is-current");
+            link.setAttribute("aria-current", "page");
+        }
+
+        nav.appendChild(link);
+    });
+
+    // Image (seulement sur la page d'accueil)
+    if (page.image) {
+        const img = document.createElement("img");
+        img.className = "site-image";
+        img.src = page.image;
+        img.alt = page.titre;
+        webPage.querySelector(".site-image-slot").appendChild(img);
+    }
+
+    // Bouton "Y ALLER" (seulement sur la page Emplacement)
+    if (page.bouton) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "popup-btn site-action";
+        button.id = "siteContinue";
+        button.textContent = page.bouton;
+        webPage.querySelector(".site-action-slot").appendChild(button);
+    }
 }
 
 // Entrées de l'historique qui correspondent à une recherche
@@ -668,6 +714,14 @@ navBack.addEventListener("click", function() {
 // Clics et formulaires dans la page (délégation)
 
 webPage.addEventListener("click", function(event) {
+    // Menu du site du parc : change de page sans quitter le site
+    const sitePage = event.target.closest("[data-site-page]");
+
+    if (sitePage) {
+        renderSiteOk(sitePage.dataset.sitePage);
+        return;
+    }
+
     const link = event.target.closest("[data-goto]");
 
     if (link) {

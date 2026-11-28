@@ -32,6 +32,9 @@ const MOT_DE_PASSE_INCORRECT = "Mot de passe incorrect.";
 
 const HEURE_SORTIE = "Aujourd'hui 07:58";
 
+const NOM_PARC = "Parc des Pigeons";
+const ADRESSE_PARC = "9 allée des Platanes";
+
 /* ---------- Tous les textes ---------- */
 
 const TEXTES = {
@@ -80,7 +83,7 @@ const TEXTES = {
         },
         {
             speaker: NOM_SERGENT,
-            text: "Un avis de disparition ! Lilith a disparuuuuuu !"
+            text: "Un avis de disparition ! Lilith a disparuuuuuuuuuuuuuu !"
         },
         {
             speaker: NOM_SERGENT,
@@ -227,7 +230,7 @@ const TEXTES = {
             site: DOMAINE_SITE + "/espace-membre"
         },
 
-        // Site protégé (Parc aux Pigeons)
+        // Site protégé (Parc des Pigeons)
         site: {
             titre: NOM_SITE,
             consigne: "Espace membre réservé aux chats. Confirme que tu n'es pas un humain :",
@@ -236,9 +239,37 @@ const TEXTES = {
             entrer: "ENTRER ▶",
             erreurCaptcha: "Coche d'abord « " + CAPTCHA + " ».",
             erreurMotDePasse: MOT_DE_PASSE_INCORRECT,
-            titreOk: NOM_SITE + " — " + ESPACE_MEMBRE,
-            texteOk: "Bienvenue, chat. Les pigeons ont vu quelqu'un sortir par la gouttière hier soir. Un chat très pressé, qui ne s'est pas arrêté pour leur parler.",
-            continuer: "CONTINUER ▶"
+            // Site une fois connecté : bandeau, menu cliquable et pages
+            bandeau: "🕊️ " + NOM_SITE,
+
+            // Menu du haut (dans l'ordre d'affichage)
+            menu: [
+                { page: "accueil", label: "Accueil" },
+                { page: "horaires", label: "Horaires" },
+                { page: "emplacement", label: "Emplacement" },
+                { page: "mentions", label: "Mentions légales" }
+            ],
+
+            pages: {
+                accueil: {
+                    titre: "Bienvenue, chat !",
+                    image: "images/parc_pigeons.jpg",
+                    texte: "Le parc des Pigeons est super ! En pleinne ville, il y a de l'herbe, des gros arbres, des bancs et une fontaine qui marche pas. Les pigeons y tiennent régulièrement leurs réunions, chaque matin, sur le banc du milieu."
+                },
+                horaires: {
+                    titre: "Horaires",
+                    texte: "De 0h à minuit. Les pigeons ne dorment jamais."
+                },
+                emplacement: {
+                    titre: "Emplacement",
+                    texte: NOM_PARC + ", " + ADRESSE_PARC + ". Entrée par le portail vert.",
+                    bouton: "Y ALLER"
+                },
+                mentions: {
+                    titre: "Mentions légales",
+                    texte: "Le fonctionnement du site ainsi que sa sécurité ne sont pas garantis.<br><br><strong>Données personnelles :</strong><br>Toutes vos données ont bien été récupérées, nous vous en remercions.<br><br><strong>Propriété intellectuelle :</strong><br>Toute reproduction est interdite."
+                }
+            }
         }
     },
 
@@ -289,7 +320,7 @@ const TEXTES = {
     historique: [
         {
             when: HEURE_SORTIE,
-            query: "Parc des Pigeons : emplacement",
+            query: NOM_PARC + " : emplacement",
             gate: true
         },
         {

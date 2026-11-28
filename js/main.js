@@ -240,17 +240,28 @@ dialogue.addEventListener("keydown", function(event) {
 showDialogue(0);
 
 /* =========================================
-   ÉCHELLE DES TEXTES
-   Sur grand écran, les textes grandissent (jusqu'à 1,6x) ;
-   sur petit écran, ils gardent leur taille de base.
-   Les tailles de texte du CSS utilisent --echelle.
+   ÉCHELLE DU JEU
+   Sur grand écran, tout le jeu (textes, formes, fenêtres) est
+   agrandi via zoom, jusqu'à 2,2x. Sur petit écran, taille normale.
+   Le cadre garde la taille de la fenêtre une fois agrandi.
 ========================================= */
 
 function appliquerEchelle() {
+    const game = document.querySelector(".game");
     const k = Math.min(window.innerWidth / 1200, window.innerHeight / 750);
-    const echelle = Math.min(1.6, Math.max(1, k));
+    const echelle = Math.min(2.2, Math.max(1, k));
 
-    document.documentElement.style.setProperty("--echelle", echelle.toFixed(2));
+    if (echelle === 1) {
+        // Petit écran : on laisse le CSS gérer la taille
+        game.style.zoom = "";
+        game.style.width = "";
+        game.style.height = "";
+        return;
+    }
+
+    game.style.zoom = echelle;
+    game.style.width = (window.innerWidth / echelle) + "px";
+    game.style.height = (window.innerHeight / echelle) + "px";
 }
 
 window.addEventListener("resize", appliquerEchelle);
