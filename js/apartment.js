@@ -28,6 +28,7 @@ const blagueParObjet = {
 
 function openApartment() {
     apartment.classList.add("visible");
+    setLights(false); // la pièce commence dans le noir
     updateRoomUnit();
 }
 
@@ -107,16 +108,27 @@ function closePopup() {
    LAMPE
 ========================================= */
 
-function toggleLights() {
-    apartment.classList.toggle("lights-off");
-
-    const off = apartment.classList.contains("lights-off");
+// Allume ou éteint la pièce (on = lumière allumée)
+function setLights(on) {
+    apartment.classList.toggle("lights-off", !on);
 
     lampButton.setAttribute(
         "aria-label",
-        off ? t("aria.lampeEteinte") : t("aria.lampeAllumee")
+        on ? t("aria.lampeAllumee") : t("aria.lampeEteinte")
     );
 }
+
+function toggleLights() {
+    setLights(apartment.classList.contains("lights-off"));
+}
+
+// Dans le noir, chaque meuble a son propre message (le PC n'en a pas)
+const messagesSombres = {
+    sofa: { titre: "popups.canape.titre", texte: "obscurite.canape" },
+    plant: { titre: "blagues.plante.titre", texte: "obscurite.plante" },
+    shelf: { titre: "popups.etagere.titre", texte: "obscurite.etagere" },
+    fridge: { titre: "popups.frigo.titre", texte: "obscurite.frigo" }
+};
 
 /* =========================================
    OBJETS CLIQUABLES
@@ -128,6 +140,14 @@ apartment.querySelectorAll(".apt-item").forEach(function(button) {
 
         if (item === "lamp") {
             toggleLights();
+            return;
+        }
+
+        // Lumière éteinte : message du meuble (sauf pour le PC)
+        const sombre = messagesSombres[item];
+
+        if (sombre && apartment.classList.contains("lights-off")) {
+            openPopup("text", t(sombre.titre), t(sombre.texte));
             return;
         }
 

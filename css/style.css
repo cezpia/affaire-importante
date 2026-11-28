@@ -107,6 +107,7 @@ button:focus-visible,
 ========================================= */
 
 .window {
+    overflow: hidden; /* la pluie reste dans la fenêtre */
     position: absolute;
     top: 0;
     left: 50%;
@@ -133,6 +134,7 @@ button:focus-visible,
 .window::before {
     content: "";
     position: absolute;
+    z-index: 2; /* barreaux au-dessus de la pluie */
 
     width: 8px;
     height: 100%;
@@ -145,6 +147,7 @@ button:focus-visible,
 .window::after {
     content: "";
     position: absolute;
+    z-index: 2; /* barreaux au-dessus de la pluie */
 
     height: 8px;
     width: 100%;

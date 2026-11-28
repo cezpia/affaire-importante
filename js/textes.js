@@ -171,7 +171,7 @@ const TEXTES = {
             titre: "Canapé moelleux",
             // Papier chiffonné trouvé entre les coussins
             intro: "Entre les coussins extra moelleux, tu trouves ce papier chiffonné.",
-            note: "Merci pour ce cadeau ! Comment savais-tu que mon nombre préféré était le 99 ?"
+            note: "Merci pour ce cadeau ! Comment as-tu su que mon nombre préféré est le 99 ?"
         },
         etagere: {
             titre: "Étagère",
@@ -185,8 +185,18 @@ const TEXTES = {
     blagues: {
         plante: {
             titre: "Plante verte",
-            texte: "Elle ne dit rien. Elle a pourtant la tête de quelqu'un qui en sait long. Une plante très discrète."
+            texte: "Une fougère suspicieuse, elle a tout vu mais elle ne veut rien dire."
         }
+    },
+
+    /* ---------- Objets dans le noir (lumière éteinte) ---------- */
+    // Le PC n'a pas de message dans le noir : il reste celui de la lumière allumée.
+
+    obscurite: {
+        canape: "Un grand canapé, il a l'air violet ou rose.",
+        plante: "Hein C'est quoi ça ? Ca ressemble à une fougère…",
+        etagere: "Il y a plein de livres, tu risques de tout faire tomber si tu y touches sans rien voir.",
+        frigo: "Il y a l'air d'avoir un post-it, mais tu ne vois pas ce qui est écrit dessus."
     },
 
     /* ---------- Partie 2 : le PC (faux OS) ---------- */
