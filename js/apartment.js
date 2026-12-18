@@ -19,7 +19,7 @@ const popupClose = document.getElementById("popupClose");
 
 // Quel objet affiche quelle blague (les textes sont dans js/textes.js)
 const blagueParObjet = {
-    plant: "plante"
+    tree: "sapin"
 };
 
 /* =========================================
@@ -70,6 +70,28 @@ function showStepTwo() {
    mode : "pc" | "note" | "text"
 ========================================= */
 
+// Meuble cliqué : la popup part de sa position et grossit
+let origineObjet = null;
+
+// Place la popup au-dessus du meuble (décalage mesuré), puis relance l'animation
+function animerApparition() {
+    if (!origineObjet) return;
+
+    popupBox.classList.remove("apparition");
+
+    const meuble = origineObjet.getBoundingClientRect();
+    const boite = popupBox.getBoundingClientRect();
+
+    const dx = (meuble.left + meuble.width / 2) - (boite.left + boite.width / 2);
+    const dy = (meuble.top + meuble.height / 2) - (boite.top + boite.height / 2);
+
+    popupBox.style.setProperty("--dx", dx + "px");
+    popupBox.style.setProperty("--dy", dy + "px");
+
+    void popupBox.offsetWidth; // relance l'animation
+    popupBox.classList.add("apparition");
+}
+
 function openPopup(mode, title, text, note) {
     popupBox.classList.remove("shake");
 
@@ -92,6 +114,7 @@ function openPopup(mode, title, text, note) {
     pcInput.value = "";
 
     popup.hidden = false;
+    animerApparition();
 
     if (mode === "pc") {
         pcInput.focus();
@@ -125,7 +148,9 @@ function toggleLights() {
 // Dans le noir, chaque meuble a son propre message (le PC n'en a pas)
 const messagesSombres = {
     sofa: { titre: "popups.canape.titre", texte: "obscurite.canape" },
-    plant: { titre: "blagues.plante.titre", texte: "obscurite.plante" },
+    tree: { titre: "blagues.sapin.titre", texte: "obscurite.sapin" },
+    window: { titre: "popups.fenetre.titre", texte: "obscurite.fenetre" },
+    frame: { titre: "popups.tableau.titre", texte: "obscurite.tableau" },
     shelf: { titre: "popups.etagere.titre", texte: "obscurite.etagere" },
     fridge: { titre: "popups.frigo.titre", texte: "obscurite.frigo" }
 };
@@ -134,14 +159,34 @@ const messagesSombres = {
    OBJETS CLIQUABLES
 ========================================= */
 
+// Délai avant d'ouvrir la popup, pour laisser voir le surlignage du meuble (ms).
+// Pas de délai à la souris (le survol est déjà visible) : seulement sur écran tactile.
+const DELAI_POPUP = window.matchMedia("(hover: hover)").matches ? 0 : 300;
+
 apartment.querySelectorAll(".apt-item").forEach(function(button) {
     button.addEventListener("click", function() {
         const item = button.dataset.item;
+        origineObjet = button;
 
+        // La lampe répond tout de suite
         if (item === "lamp") {
             toggleLights();
             return;
         }
+
+        if (DELAI_POPUP === 0) {
+            ouvrirObjet(item);
+            return;
+        }
+
+        setTimeout(function() {
+            ouvrirObjet(item);
+        }, DELAI_POPUP);
+    });
+});
+
+// Ouvre la popup du meuble cliqué (appelée après le délai)
+function ouvrirObjet(item) {
 
         // Lumière éteinte : message du meuble (sauf pour le PC)
         const sombre = messagesSombres[item];
@@ -185,13 +230,22 @@ apartment.querySelectorAll(".apt-item").forEach(function(button) {
             return;
         }
 
+        if (item === "window") {
+            openPopup("text", t("popups.fenetre.titre"), t("popups.fenetre.texte"));
+            return;
+        }
+
+        if (item === "frame") {
+            openPopup("text", t("popups.tableau.titre"), t("popups.tableau.texte"));
+            return;
+        }
+
         const joke = TEXTES.blagues[blagueParObjet[item]];
 
         if (joke) {
             openPopup("text", joke.titre, joke.texte);
         }
-    });
-});
+}
 
 /* =========================================
    MOT DE PASSE DU PC

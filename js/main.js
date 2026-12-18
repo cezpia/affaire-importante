@@ -276,3 +276,89 @@ function appliquerEchelle() {
 
 window.addEventListener("resize", appliquerEchelle);
 appliquerEchelle();
+
+// Le jeu est caché par le CSS (.game) jusqu'ici : on l'affiche une fois
+// l'échelle appliquée et les polices prêtes, pour éviter tout sursaut au chargement.
+function afficherLeJeu() {
+    requestAnimationFrame(function() {
+        document.querySelector(".game").classList.add("pret");
+    });
+}
+
+if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(afficherLeJeu);
+} else {
+    afficherLeJeu();
+}
+
+/* =========================================
+   NEIGE DE L'INTRO
+   Des flocons tombent dans la fenêtre.
+   Ils sont créés au chargement, à des moments
+   et des positions différents pour un effet naturel.
+========================================= */
+
+// Crée les flocons dans chaque zone .snow (intro et fenêtre de l'appartement)
+document.querySelectorAll(".snow").forEach(creerFlocons);
+
+function creerFlocons(conteneur) {
+    // Nombre de flocons : data-flocons="..." sur la zone, 70 par défaut
+    const nombre = Number(conteneur.dataset.flocons) || 70;
+
+    for (let i = 0; i < nombre; i++) {
+        const gros = Math.random() < 0.3; // 30 % de gros flocons, le reste plus petits
+        const flocon = document.createElement("div");
+        const dessin = document.createElement("div");
+
+        flocon.className = "flocon flocon-etoile";
+        dessin.className = "flocon-dessin";
+        flocon.appendChild(dessin);
+
+        const taille = gros ? 14 + Math.random() * 10 : 7 + Math.random() * 5;
+
+        flocon.style.setProperty("--x", (Math.random() * 100).toFixed(1) + "%");
+        flocon.style.setProperty("--taille", taille.toFixed(1) + "px");
+        flocon.style.setProperty("--opacite", (0.55 + Math.random() * 0.45).toFixed(2));
+        flocon.style.setProperty("--duree", (7 + Math.random() * 8).toFixed(2) + "s");
+        flocon.style.setProperty("--retard", (-Math.random() * 15).toFixed(2) + "s");
+        flocon.style.setProperty("--balance", (2 + Math.random() * 2.5).toFixed(2) + "s");
+
+        conteneur.appendChild(flocon);
+    }
+}
+
+/* =========================================
+   COMMANDE DE DÉVELOPPEMENT
+   Dans la console (F12) :
+     go_directly_to("city")  -> la carte du trajet (juste après "Y ALLER")
+     go_directly_to("parc")  -> la scène du parc avec Frédéric
+========================================= */
+
+window.go_directly_to = function(lieu) {
+    if (lieu !== "city" && lieu !== "parc") {
+        console.warn('go_directly_to : lieu inconnu "' + lieu + '". Essayez "city" ou "parc".');
+        return;
+    }
+
+    gameFinished = true;
+    clearTimeout(typingTimer);
+
+    // Retire l'intro, l'appartement, l'écran de transition, le chargement, le PC et les scènes suivantes
+    dialogue.style.display = "none";
+    characterStage.style.display = "none";
+    document.getElementById("scene").classList.add("chapter-mode");
+
+    transitionScreen.classList.remove("visible");
+    apartment.classList.remove("visible");
+    document.getElementById("loading").hidden = true;
+    pcOs.hidden = true;
+    document.getElementById("mapScreen").classList.remove("visible");
+    document.getElementById("parcScreen").classList.remove("visible");
+    chapterOne.classList.remove("visible");
+
+    if (lieu === "city") {
+        openMap();
+    } else {
+        openParc();
+    }
+};

@@ -8,7 +8,6 @@ const osDesktop = document.getElementById("osDesktop");
 const osIcons = document.getElementById("osIcons");
 const osTasks = document.getElementById("osTasks");
 const osClock = document.getElementById("osClock");
-const stepThreeScreen = document.getElementById("chapterOne");
 
 const emailList = document.getElementById("emailList");
 const emailRead = document.getElementById("emailRead");
@@ -117,11 +116,11 @@ function openPC() {
     displayPage("home");
 }
 
+// Après le site : trajet sur la carte (js/carte.js), puis l'étape 3
 function openStepThree() {
     pcOs.hidden = true;
 
-    stepThreeScreen.classList.add("visible");
-    document.getElementById("chapterOneTitle").focus();
+    openMap();
 }
 
 function updateClock() {

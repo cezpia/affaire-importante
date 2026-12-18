@@ -6,12 +6,12 @@
 
 <title>Affaire Lilith — Enquête féline</title>
 
-<!-- Polices Google Fonts (voir les variables --police-... dans css/style.css) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Work+Sans:wght@400;600;700&family=Playfair+Display:wght@400;700&family=Just+Me+Again+Down+Here&display=swap" rel="stylesheet">
-
+<!-- Polices intégrées en base64 dans css/fonts.css : pas de préchargement ni de requête (marche en file://) -->
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
+
+<!-- Sans JavaScript, le jeu ne peut pas démarrer : on évite au moins une page invisible -->
+<noscript><style>.game { opacity: 1; }</style></noscript>
 </head>
 
 <body>
@@ -22,12 +22,70 @@
 
         <!-- Décor du commissariat -->
 
+        <div class="wall-lower" aria-hidden="true"></div>
+
         <div class="window" aria-hidden="true">
-            <!-- La pluie est dans la fenêtre seulement -->
-            <div class="rain"></div>
+            <!-- La ville au loin, derrière la neige -->
+            <svg class="skyline" viewBox="0 0 200 60" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                <g fill="#6a4a8c">
+                    <rect x="0" y="30" width="22" height="30"/>
+                    <rect x="18" y="22" width="18" height="38"/>
+                    <rect x="34" y="34" width="26" height="26"/>
+                    <rect x="58" y="18" width="20" height="42"/>
+                    <rect x="76" y="30" width="24" height="30"/>
+                    <rect x="98" y="24" width="18" height="36"/>
+                    <rect x="114" y="32" width="28" height="28"/>
+                    <rect x="140" y="20" width="20" height="40"/>
+                    <rect x="158" y="30" width="22" height="30"/>
+                    <rect x="178" y="26" width="22" height="34"/>
+                </g>
+                <g fill="#ff9ccf" opacity="0.7">
+                    <rect x="22" y="28" width="2" height="2.5"/>
+                    <rect x="62" y="26" width="2" height="2.5"/>
+                    <rect x="84" y="36" width="2" height="2.5"/>
+                    <rect x="145" y="28" width="2" height="2.5"/>
+                </g>
+                <g fill="#2b1f45">
+                    <rect x="0" y="42" width="30" height="18"/>
+                    <rect x="28" y="36" width="22" height="24"/>
+                    <rect x="50" y="44" width="26" height="16"/>
+                    <rect x="74" y="38" width="20" height="22"/>
+                    <rect x="94" y="46" width="30" height="14"/>
+                    <rect x="122" y="40" width="24" height="20"/>
+                    <rect x="146" y="45" width="26" height="15"/>
+                    <rect x="170" y="38" width="30" height="22"/>
+                </g>
+                <g fill="#ffd98a" opacity="0.85">
+                    <rect x="5" y="46" width="2" height="2.5"/>
+                    <rect x="12" y="50" width="2" height="2.5"/>
+                    <rect x="33" y="40" width="2" height="2.5"/>
+                    <rect x="40" y="44" width="2" height="2.5"/>
+                    <rect x="56" y="48" width="2" height="2.5"/>
+                    <rect x="80" y="42" width="2" height="2.5"/>
+                    <rect x="100" y="50" width="2" height="2.5"/>
+                    <rect x="126" y="44" width="2" height="2.5"/>
+                    <rect x="134" y="48" width="2" height="2.5"/>
+                    <rect x="150" y="49" width="2" height="2.5"/>
+                    <rect x="176" y="42" width="2" height="2.5"/>
+                    <rect x="188" y="46" width="2" height="2.5"/>
+                </g>
+            </svg>
+            <!-- La neige est dans la fenêtre seulement -->
+            <div class="snow"></div>
             <div class="moon"></div>
         </div>
+        <div class="window-sill" aria-hidden="true"></div>
+
+        <!-- Horloge (8h : l'heure de la disparition) et tableau d'enquête -->
+        <div class="clock" aria-hidden="true"></div>
+        <div class="board" aria-hidden="true">
+            <span class="note note-1"></span>
+            <span class="note note-2"></span>
+            <span class="note note-3"></span>
+        </div>
+
         <div class="floor" aria-hidden="true"></div>
+        <div class="rug" aria-hidden="true"></div>
         <div class="desk" aria-hidden="true"></div>
 
         <div class="lamp" aria-hidden="true">
@@ -145,13 +203,37 @@
             aria-label="Appartement de Lilith"
         >
           <div class="apt-stage" id="aptStage">
-            <div class="apt-darkness" aria-hidden="true"></div>
+            <!-- Décor de la pièce : mur, plinthe, sol, tapis, rideaux (sans clic) -->
+            <div class="apt-wall" aria-hidden="true"></div>
+            <div class="apt-skirting" aria-hidden="true"></div>
             <div class="apt-floor" aria-hidden="true"></div>
+            <div class="apt-rug" aria-hidden="true"></div>
+
+            <button class="apt-item apt-frame" type="button" data-item="frame" aria-label="Tableau"></button>
+
+            <div class="apt-rod" aria-hidden="true"></div>
+            <div class="apt-curtain apt-curtain-left" aria-hidden="true"></div>
+            <div class="apt-curtain apt-curtain-right" aria-hidden="true"></div>
+
+            <!-- Obscurité : au-dessus des meubles (z 5) -->
+            <div class="apt-darkness" aria-hidden="true"></div>
+
 
             <p class="apt-title" data-texte="appartement.titre"></p>
 
             <button class="apt-item apt-shelf" type="button" data-item="shelf" aria-label="Étagère">
-                <span class="shelf-books"></span>
+                <span class="shelf-books">
+                    <span class="shelf-book shelf-flat" style="--l: 0; --w: calc(2.8 * var(--u)); --h: calc(0.9 * var(--u)); --b: 0; --c: #3f6e8c"></span>
+                    <span class="shelf-book shelf-flat" style="--l: calc(0.25 * var(--u)); --w: calc(2.4 * var(--u)); --h: calc(0.8 * var(--u)); --b: calc(0.9 * var(--u)); --c: #f2c46d"></span>
+                    <span class="shelf-book" style="--l: calc(3.1 * var(--u)); --w: calc(1.4 * var(--u)); --h: calc(9 * var(--u)); --c: #c94a3a; --a: #f2c46d"></span>
+                    <span class="shelf-book" style="--l: calc(4.6 * var(--u)); --w: calc(1.1 * var(--u)); --h: calc(7.2 * var(--u)); --c: #2f6a4a; --a: #efe6d4"></span>
+                    <span class="shelf-book" style="--l: calc(5.8 * var(--u)); --w: calc(1.7 * var(--u)); --h: calc(9.8 * var(--u)); --c: #5a3a7a; --a: #f2c46d"></span>
+                    <span class="shelf-book" style="--l: calc(7.6 * var(--u)); --w: calc(1.2 * var(--u)); --h: calc(8.2 * var(--u)); --c: #e0708c; --a: #fff1d6"></span>
+                    <span class="shelf-book" style="--l: calc(8.9 * var(--u)); --w: calc(1.5 * var(--u)); --h: calc(9.4 * var(--u)); --c: #efe6d4; --a: #c94a3a"></span>
+                    <span class="shelf-book" style="--l: calc(10.5 * var(--u)); --w: calc(1.0 * var(--u)); --h: calc(6.8 * var(--u)); --c: #f08c4c; --a: #2f6a4a"></span>
+                    <span class="shelf-book" style="--l: calc(11.6 * var(--u)); --w: calc(1.6 * var(--u)); --h: calc(9 * var(--u)); --c: #3f6e8c; --a: #ffd54a"></span>
+                </span>
+                <span class="shelf-globe"></span>
                 <span class="shelf-board"></span>
             </button>
 
@@ -162,19 +244,36 @@
             </button>
 
             <button class="apt-item apt-pc" type="button" data-item="pc" aria-label="Ordinateur">
+                <span class="pc-drawers"></span>
+                <span class="pc-panel"></span>
+                <span class="pc-leg"></span>
+                <span class="pc-desk"></span>
+                <span class="pc-stand"></span>
+                <span class="pc-base"></span>
                 <span class="pc-monitor">
                     <span class="pc-screen"></span>
                 </span>
-                <span class="pc-stand"></span>
-                <span class="pc-desk"></span>
+                <span class="pc-keyboard"></span>
+                <span class="pc-mouse"></span>
+                <span class="pc-mug"></span>
+            </button>
+
+            <!-- Fenêtre : cliquable, placée après l'ordinateur pour passer au-dessus de sa zone -->
+            <button class="apt-item apt-window" type="button" data-item="window" aria-label="Fenêtre">
+                <span class="snow" data-flocons="24"></span>
+                <span class="window-moon"></span>
+                <span class="window-bar-v"></span>
+                <span class="window-bar-h"></span>
             </button>
 
             <button class="apt-item apt-fridge" type="button" data-item="fridge" aria-label="Frigo">
                 <span class="fridge-body"></span>
+                <span class="fridge-shine"></span>
                 <span class="fridge-line"></span>
                 <span class="fridge-handle fridge-handle-top"></span>
                 <span class="fridge-handle fridge-handle-bottom"></span>
                 <span class="fridge-magnet"></span>
+                <span class="fridge-magnet fridge-magnet-star"></span>
             </button>
 
             <button class="apt-item apt-sofa" type="button" data-item="sofa" aria-label="Canapé moelleux">
@@ -183,11 +282,39 @@
                 <span class="sofa-arm-right"></span>
                 <span class="sofa-seat"></span>
                 <span class="sofa-cushion"></span>
+                <span class="sofa-pillow sofa-pillow-l"></span>
+                <span class="sofa-pillow sofa-pillow-r"></span>
+                <span class="sofa-leg sofa-leg-l"></span>
+                <span class="sofa-leg sofa-leg-r"></span>
             </button>
 
-            <button class="apt-item apt-plant" type="button" data-item="plant" aria-label="Plante">
-                <span class="plant-leaves"></span>
-                <span class="plant-pot"></span>
+            <button class="apt-item apt-tree" type="button" data-item="tree" aria-label="Sapin de Noël">
+                <svg class="tree-star" viewBox="0 0 100 100" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="etoileDegrade" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#fff6b0"></stop>
+                            <stop offset="1" stop-color="#e0a52a"></stop>
+                        </linearGradient>
+                    </defs>
+                    <polygon points="50,2 62,36 98,36 69,57 80,92 50,71 20,92 31,57 2,36 38,36" fill="url(#etoileDegrade)"></polygon>
+                </svg>
+                <span class="tree-tier tree-tier-1"></span>
+                <span class="tree-tier tree-tier-2"></span>
+                <span class="tree-tier tree-tier-3"></span>
+                <span class="tree-bauble bauble-rouge" style="--x: 40%; --y: 19%"></span>
+                <span class="tree-bauble bauble-or" style="--x: 58%; --y: 27%"></span>
+                <span class="tree-bauble bauble-bleu" style="--x: 48%; --y: 34%"></span>
+                <span class="tree-bauble bauble-or" style="--x: 30%; --y: 44%"></span>
+                <span class="tree-bauble bauble-rouge" style="--x: 66%; --y: 40%"></span>
+                <span class="tree-bauble bauble-blanc" style="--x: 52%; --y: 55%"></span>
+                <span class="tree-bauble bauble-bleu" style="--x: 36%; --y: 62%"></span>
+                <span class="tree-bauble bauble-or" style="--x: 60%; --y: 58%"></span>
+                <span class="tree-bauble bauble-rouge" style="--x: 45%; --y: 72%"></span>
+                <span class="tree-bauble bauble-blanc" style="--x: 72%; --y: 75%"></span>
+                <span class="tree-bauble bauble-or" style="--x: 28%; --y: 78%"></span>
+                <span class="tree-stand"></span>
+                <span class="tree-gift tree-gift-l"></span>
+                <span class="tree-gift tree-gift-r"></span>
             </button>
 
             <p class="apt-hint" data-texte="appartement.indice"></p>
@@ -368,6 +495,99 @@
             </div>
         </section>
 
+        <!-- Carte : trajet de l'appartement jusqu'au parc (js/carte.js) -->
+
+        <section class="map-screen" id="mapScreen">
+            <div class="map-frame">
+                <svg id="mapSvg" class="map-svg" viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid slice" role="img" data-texte-aria="carte.aria"></svg>
+            </div>
+
+            <div class="map-recherche" data-texte="carte.recherche"></div>
+
+            <div class="map-zoom" aria-hidden="true">
+                <span>+</span>
+                <span>−</span>
+            </div>
+
+            <div class="map-arrival" id="mapArrival">
+                <p class="map-arrival-texte" data-texte="carte.message"></p>
+                <button class="map-bouton" id="mapBouton" type="button" data-texte="carte.bouton"></button>
+            </div>
+        </section>
+
+        <!-- Parc : discussion avec Frédéric le pigeon (js/parc.js) -->
+
+        <section class="park-screen" id="parcScreen" aria-label="Parc des Pigeons">
+
+            <div class="chapter park-chapter" data-texte-html="chapitres.parc"></div>
+
+            <!-- Arrière-plan : la ville, derrière les arbres -->
+            <div class="park-city" aria-hidden="true">
+                <span class="park-building b1"><span class="park-rdc"></span></span>
+                <span class="park-building b2"><span class="park-rdc"></span></span>
+                <span class="park-building b3"><span class="park-rdc"></span></span>
+                <span class="park-building b4"><span class="park-rdc"></span></span>
+                <span class="park-building b5"><span class="park-rdc"></span></span>
+            </div>
+
+            <!-- La rue, entre les immeubles et le parc -->
+            <div class="park-road" aria-hidden="true"></div>
+
+            <div class="park-tree park-tree-1" aria-hidden="true"></div>
+            <div class="park-tree park-tree-2" aria-hidden="true"></div>
+            <div class="park-tree park-tree-3" aria-hidden="true"></div>
+            <div class="park-tree park-tree-4" aria-hidden="true"></div>
+
+            <div class="floor" aria-hidden="true"></div>
+            <div class="park-path" aria-hidden="true"></div>
+
+            <div class="park-bench" aria-hidden="true"></div>
+
+            <!-- Vent : traînées claires et feuilles qui filent (même principe que la pluie de l'intro) -->
+            <span class="park-streak park-streak-1" aria-hidden="true"></span>
+            <span class="park-streak park-streak-2" aria-hidden="true"></span>
+            <span class="park-streak park-streak-3" aria-hidden="true"></span>
+            <span class="park-streak park-streak-4" aria-hidden="true"></span>
+            <span class="park-streak park-streak-5" aria-hidden="true"></span>
+            <span class="park-streak park-streak-6" aria-hidden="true"></span>
+            <span class="park-streak park-streak-7" aria-hidden="true"></span>
+            <span class="park-streak park-streak-8" aria-hidden="true"></span>
+            <span class="park-leaf park-leaf-1" aria-hidden="true"></span>
+            <span class="park-leaf park-leaf-2" aria-hidden="true"></span>
+            <span class="park-leaf park-leaf-3" aria-hidden="true"></span>
+            <span class="park-leaf park-leaf-4" aria-hidden="true"></span>
+            <span class="park-leaf park-leaf-5" aria-hidden="true"></span>
+
+            <div class="park-pigeon">
+                <img src="images/pigeon1.png" data-texte-alt="parc.locuteur" alt="">
+            </div>
+
+            <!-- Boîte de dialogue, avec les choix au-dessus -->
+            <div class="parc-boite">
+
+                <!-- Les boutons de choix sont créés par js/parc.js -->
+                <div class="parc-choix" id="parcChoix" hidden></div>
+
+                <section
+                    class="dialogue"
+                    id="parcDialogue"
+                    tabindex="0"
+                    aria-label="Zone de dialogue. Clique pour continuer."
+                >
+                    <div class="speaker" data-texte="parc.locuteur"></div>
+
+                    <p class="dialogue-text" id="parcText" aria-live="polite" aria-atomic="true"></p>
+
+                    <div class="dialogue-bottom">
+                        <span class="hint" id="parcHint" data-texte="indice.continuer"></span>
+
+                        <button class="next" id="parcNext" type="button" data-texte="bouton.suivant"></button>
+                    </div>
+                </section>
+
+            </div>
+        </section>
+
         <!-- Placeholder : étape 3 (affiché après la connexion au site) -->
 
         <section
@@ -395,6 +615,8 @@
 <script src="js/textes.js"></script>
 <script src="js/apartment.js"></script>
 <script src="js/pc.js"></script>
+<script src="js/carte.js"></script>
+<script src="js/parc.js"></script>
 <script src="js/main.js"></script>
 
 </body>

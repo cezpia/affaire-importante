@@ -16,11 +16,11 @@
 // Affiché en majuscules par le CSS (.speaker) ; ailleurs, la casse est celle-ci
 const NOM_SERGENT = "Sergent Judy";
 const NOM_LILITH = "Lilith";
-const TON_HUMAIN = "Ton humain";
+const TON_HUMAIN = "Maiabey";
 const LIVREUR = "Le livreur de croquettes";
 
 const MOT_DE_PASSE_PC = "saumon99";
-const MOT_DE_PASSE_SITE = "ronron";
+const MOT_DE_PASSE_SITE = "mension_le_goat";
 
 const NOM_SITE = "Parc des Pigeons";
 const DOMAINE_SITE = "parcdespigeons.chat";
@@ -62,7 +62,8 @@ const TEXTES = {
 
     chapitres: {
         intro: 'INTRODUCTION<br><span class="chapter-number">N° 041</span>',
-        partie1: 'PARTIE 1<br><span class="chapter-number">N° 002</span>'
+        partie1: 'PARTIE 1<br><span class="chapter-number">N° 002</span>',
+        parc: 'PARC DES PIGEONS'
     },
 
     /* ---------- Introduction : dialogues du sergent ---------- */
@@ -178,14 +179,23 @@ const TEXTES = {
             // Texte affiché dans la fenêtre, puis la note blanche cachée
             intro: "Entre les livres était cachée cette note.",
             note: "Penser à changer mon mot de passe, mettre mon aliment favori avec mon nombre préféré n'est pas très sécurisé !"
+        },
+        // Fenêtre et tableau (texte affiché au clic, lumière allumée)
+        fenetre: {
+            titre: "Fenêtre",
+            texte: "Dehors, il neige sur la ville. Les réverbères éclairent la rue vide."
+        },
+        tableau: {
+            titre: "Tableau",
+            texte: "Un paysage d'hiver : une lune pâle, des collines couvertes de neige et un ciel rose."
         }
     },
 
-    // Blagues du canapé, de la plante et de l'étagère
+    // Blagues du sapin (lumière allumée)
     blagues: {
-        plante: {
-            titre: "Plante verte",
-            texte: "Une fougère suspicieuse, elle a tout vu mais elle ne veut rien dire."
+        sapin: {
+            titre: "Sapin de Noël",
+            texte: "Boules rouges et dorées, étoile au sommet. Il est là depuis quand ? Le cadeau en dessous attend toujours qu'on l'ouvre."
         }
     },
 
@@ -194,7 +204,9 @@ const TEXTES = {
 
     obscurite: {
         canape: "Un grand canapé, il a l'air violet ou rose.",
-        plante: "Hein C'est quoi ça ? Ca ressemble à une fougère…",
+        sapin: "Une grande silhouette pointue, on devine quelques petites choses qui pendent… impossible de voir quoi.",
+        fenetre: "Une grande vitre. On devine une lueur blanche de l'autre côté, sans plus de détails.",
+        tableau: "Un cadre accroché au mur. Impossible de voir ce qu'il représente.",
         etagere: "Il y a plein de livres, tu risques de tout faire tomber si tu y touches sans rien voir.",
         frigo: "Il y a l'air d'avoir un post-it, mais tu ne vois pas ce qui est écrit dessus."
     },
@@ -282,7 +294,7 @@ const TEXTES = {
                 accueil: {
                     titre: "Bienvenue, chat !",
                     image: "images/parc_pigeons.jpg",
-                    texte: "Le parc des Pigeons est super ! En pleinne ville, il y a de l'herbe, des gros arbres, des bancs et une fontaine qui marche pas. Les pigeons y tiennent régulièrement leurs réunions, chaque matin, sur le banc du milieu."
+                    texte: "Le parc des Pigeons est super ! En pleine ville, il y a de l'herbe, des gros arbres, des bancs et une fontaine qui marche pas. Les pigeons y tiennent régulièrement leurs réunions, chaque matin, sur le banc du milieu."
                 },
                 horaires: {
                     titre: "Horaires",
@@ -335,7 +347,7 @@ const TEXTES = {
             body: [
                 "Lilith, encore toi.",
                 "Tu as envoyé 14 emails au voisin avec uniquement la lettre « z ».",
-                "Arrête. Je t'aime, mais pas le dimanche."
+                "Je t'aime, mais ça serait super si tu pouvais arrêter."
             ],
             sign: TON_HUMAIN
         }
@@ -405,6 +417,101 @@ const TEXTES = {
         titre: "ÉTAPE 3<br>LA VILLE",
         texte: "Lilith est quelque part en ville. Il est temps de la chercher.",
         suite: "Suite de l'enquête bientôt disponible..."
+    },
+
+    /* ---------- Trajet vers le parc (carte) ---------- */
+
+    carte: {
+        aria: "Trajet de l'appartement jusqu'au parc",
+        depart: "Appartement",
+        arrivee: NOM_PARC,
+        message: "Vous êtes arrivés à destination",
+        bouton: "ENTRER DANS LE PARC ▶",
+        recherche: NOM_PARC,
+        rues: {
+            lilas: "Rue du Lilas",
+            canal: "Avenue du Canal",
+            platanes: "Allée des Platanes",
+            victorHugo: "Rue Victor-Hugo",
+            sainteAnne: "Boulevard Sainte-Anne",
+            erables: "Rue des Érables",
+            boulevardPasteur: "Boulevard Pasteur",
+            chenes: "Rue des Chênes",
+            moulin: "Rue du Moulin",
+            voltaire: "Rue Voltaire",
+            jaures: "Avenue Jean-Jaurès",
+            peupliers: "Rue des Peupliers",
+            gambetta: "Rue Gambetta",
+            bouleaux: "Rue des Bouleaux",
+            seine: "Quai de la Seine",
+            berlioz: "Rue Berlioz",
+            tilleuls: "Rue des Tilleuls",
+            moliere: "Rue Molière",
+            foch: "Avenue Foch",
+            ruePasteur: "Rue Pasteur",
+            gare: "Rue de la Gare",
+            descartes: "Rue Descartes",
+            marche: "Rue du Marché",
+            carnot: "Rue Carnot",
+            ecoles: "Rue des Écoles",
+            haussmann: "Boulevard Haussmann",
+            zola: "Rue Zola",
+            cerisiers: "Rue des Cerisiers",
+            ampere: "Rue Ampère"
+        },
+
+        // Parcs et lacs de la ville
+        lieux: {
+            cygnes: "Lac des Cygnes",
+            roseaux: "Étang aux Roseaux",
+            pins: "Lac des Pins"
+        }
+    },
+
+    /* ---------- Parc : discussion avec Frédéric le pigeon ---------- */
+
+    parc: {
+        locuteur: "Frédéric",
+        boutonFin: "CONTINUER ▶",
+        indiceChoix: "Choisis ta réponse...",
+
+        // 1re réplique (Frédéric est petit)
+        debut: "Psst ! Par ici, à côté du banc. Oui, en bas. Viens!",
+
+        // 2e réplique : suivie des deux choix
+        presentation: "Moi c'est Frédéric. T'as vu mes big bottes jaunes ? T'aimes bien ?",
+
+        // Textes des boutons de choix : TEXTES.parc.choix.slay / affreux
+        choix: {
+            slay: "SLAY",
+            affreux: "Affreux"
+        },
+
+        // Répliques qui suivent chaque choix
+        suites: {
+            slay: [
+                "Mais merciiii en fait, c'est toi tu SLAY de fou! Nan mais je t'adore en fait!",
+                "Bref, Tu es là pour quelque chose ? Je peux t'aider ma vie ?"
+            ],
+            affreux: [
+                "Bah wsh c pas gentil ça... Azy toi enft jsp.",
+                "Mais pk t'es là déjà toi ? T ki ?"
+            ]
+        },
+
+        // Choix unique, obligatoire, après les répliques des deux branches
+        choixChef: "J'ai besoin de parler au chef des pigeons, je cherche quelqu'un.",
+
+        // Réponse de Frédéric, puis il s'en va chercher le chef
+        reponseChef: "Je vois. Bouge pas, je vais le chercher",
+        attente: "...",
+
+        // Le chef revient à la place de Frédéric
+        boss: {
+            nom: "Boss du parc",
+            image: "images/pigeon2.png",
+            texte: "Ménaaan ? Toi ici ? Wsh ça va bien ou quoi ?"
+        }
     }
 };
 
