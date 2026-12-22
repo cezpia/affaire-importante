@@ -1,0 +1,820 @@
+/* =========================================
+   PARTIE 2 : FAUX OS DU PC DE LILITH
+========================================= */
+
+.pc-os {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #2a1d3d;
+    color: var(--ink);
+    font-family: var(--font-os);
+    font-size: 18px;
+    user-select: none;
+}
+
+/* Bureau : fond dégradé rose / violet / bleu, petite trame */
+
+.os-desktop {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.05) 0px,
+            rgba(255, 255, 255, 0.05) 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+        radial-gradient(ellipse at 25% 15%, var(--pink-light) 0%, transparent 55%),
+        linear-gradient(135deg, var(--pink) 0%, var(--purple) 55%, #8fd3ff 100%);
+}
+
+/* Icônes du bureau */
+
+.os-icons {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    bottom: 12px;
+
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 10px;
+}
+
+.os-icon {
+    width: 160px;
+    padding: 8px 4px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    background: none;
+    border: 2px solid transparent;
+    color: var(--white);
+    cursor: pointer;
+
+    font-family: inherit;
+    font-size: 20px;
+    text-shadow: 2px 2px 0 var(--ink);
+}
+
+.os-icon.is-selected {
+    background: rgba(57, 35, 61, 0.35);
+    border-color: rgba(255, 255, 255, 0.7);
+}
+
+.os-icon-img {
+    font-size: 84px;
+    line-height: 1;
+    filter: drop-shadow(3px 4px 0 var(--ink));
+}
+
+.os-icon-label {
+    padding: 1px 4px;
+    text-align: center;
+    word-break: break-word;
+    line-height: 1.2;
+}
+
+/* Fenêtres */
+
+.os-window {
+    position: absolute;
+    left: 40px;
+    top: 30px;
+
+    width: 620px;
+    max-width: calc(100% - 16px);
+    height: 552px;
+    max-height: calc(100% - 16px);
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    box-shadow:
+        5px 6px 0 var(--ink),
+        0 0 25px rgba(0, 0, 0, 0.25);
+}
+
+.os-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    padding: 4px 4px 4px 10px;
+
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    border-bottom: 3px solid var(--ink);
+    color: var(--white);
+    font-weight: bold;
+
+    cursor: grab;
+    touch-action: none;
+}
+
+.os-title {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-shadow: 1px 1px 0 var(--ink);
+}
+
+.os-winbtns {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.os-winbtn {
+    width: 36px;
+    height: 32px;
+
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    font: bold 20px var(--font-os);
+    line-height: 1;
+    cursor: pointer;
+}
+
+.os-winbtn:hover {
+    background: var(--pink-light);
+}
+
+.os-winbtn[data-close]:hover {
+    background: #ff6b8b;
+    color: var(--white);
+}
+
+.os-body {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 12px;
+}
+
+.os-actions {
+    margin-top: 14px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Barre des tâches */
+
+.os-taskbar {
+    flex-shrink: 0;
+    height: 60px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px;
+
+    background: var(--ink);
+    border-top: 3px solid var(--pink);
+    color: var(--white);
+}
+
+.os-logo {
+    padding: 4px 10px;
+    background: var(--violet);
+    border: 2px solid var(--lilac);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.os-tasks {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 6px;
+    overflow: hidden;
+}
+
+.os-task {
+    max-width: 240px;
+    height: 44px;
+    padding: 0 14px;
+
+    background: var(--violet);
+    border: 2px solid var(--lilac);
+    color: var(--white);
+    font: 17px var(--font-os);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.os-task.is-active {
+    background: var(--pink);
+    border-color: var(--white);
+    color: var(--ink);
+    font-weight: bold;
+}
+
+.os-clock {
+    flex-shrink: 0;
+    padding: 4px 8px;
+    border: 2px solid var(--lilac);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Email */
+
+.email-layout {
+    display: grid;
+    grid-template-columns: 36% 1fr;
+    padding: 0;
+}
+
+.email-list {
+    border-right: 2px solid var(--ink);
+    background: var(--cream-panel);
+}
+
+.email-item {
+    width: 100%;
+    padding: 10px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    background: var(--paper);
+    border: 0;
+    border-bottom: 2px solid var(--ink);
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+}
+
+.email-item.is-active {
+    background: var(--pink-light);
+}
+
+.email-item span {
+    font-size: 16px;
+    opacity: 0.8;
+}
+
+.email-item small {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.email-read {
+    padding: 14px;
+    line-height: 1.6;
+}
+
+.email-meta {
+    margin: 0 0 12px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed var(--lilac);
+    font-size: 17px;
+}
+
+/* Corbeille */
+
+.trash-status {
+    margin: 0 0 12px;
+    font-size: 17px;
+}
+
+.trash-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.trash-item {
+    width: 100%;
+    padding: 16px;
+
+    background: var(--cream-panel);
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.trash-item.is-selected {
+    background: var(--purple);
+    color: var(--white);
+}
+
+/* Navigateur */
+
+.web-body {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.browser-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+
+    background: var(--cream-panel);
+    border-bottom: 2px solid var(--ink);
+}
+
+.os-navbtn {
+    height: 42px;
+    min-width: 42px;
+    padding: 0 12px;
+
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    font: 17px var(--font-os);
+    cursor: pointer;
+}
+
+.os-navbtn:hover {
+    background: var(--pink-light);
+}
+
+.os-navbtn-wide {
+    white-space: nowrap;
+}
+
+.browser-addr {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    padding: 6px 10px;
+
+    background: var(--white);
+    border: 2px solid var(--ink);
+    font-family: var(--font-code);
+    font-size: 17px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.history-panel {
+    position: absolute;
+    top: 48px;
+    right: 10px;
+    z-index: 5;
+
+    width: min(400px, calc(100% - 20px));
+    padding: 10px;
+
+    background: var(--white);
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+.history-title {
+    margin: 0 0 8px;
+    font-weight: bold;
+    color: var(--plum-title);
+}
+
+.history-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.history-item {
+    width: 100%;
+    padding: 6px;
+
+    display: flex;
+    flex-direction: column;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--pink-light);
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.history-item:hover {
+    background: var(--pink-light);
+}
+
+.history-item small {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.web-page {
+    flex: 1;
+    padding: 18px;
+    line-height: 1.6;
+}
+
+.search-logo {
+    margin: 30px 0 16px;
+    text-align: center;
+    font-size: 48px;
+    font-weight: bold;
+    color: #ff5fa8;
+}
+
+/* L'émoji planète prend la couleur du logo (un émoji ne peut pas
+   recevoir la couleur du texte : on le teinte avec un filtre) */
+.search-icon {
+    display: inline-block;
+    filter: sepia(1) saturate(4) hue-rotate(290deg);
+}
+
+.search-form {
+    display: flex;
+    gap: 6px;
+}
+
+.search-form input,
+.site-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+
+    background: var(--white);
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    font: inherit;
+}
+
+.search-form .popup-btn,
+.site-form .popup-btn {
+    margin-top: 0;
+}
+
+.result-card {
+    padding: 12px;
+    background: var(--cream-panel);
+    border: 2px solid var(--lilac);
+}
+
+.result-link {
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--blue);
+    font: bold 19px var(--font-os);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.site-page {
+    padding: 14px;
+    background: #f3f7ff;
+    border: 2px solid var(--ink);
+}
+
+/* Site du parc, une fois connecté */
+
+.site-ok {
+    margin: -18px; /* occupe toute la zone de la page */
+    min-height: 100%;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-os);
+}
+
+.site-banner {
+    padding: 16px 18px;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    border-bottom: 3px solid var(--ink);
+    color: #fff;
+    font-size: 26px;
+    font-weight: bold;
+    text-shadow: 2px 2px 0 var(--ink);
+}
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px 10px;
+    background: var(--violet);
+    border-bottom: 3px solid var(--ink);
+}
+
+.site-nav-item {
+    padding: 6px 12px;
+    background: none;
+    border: 2px solid transparent;
+    color: var(--pink-light);
+    font: bold 16px var(--font-os);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.site-nav-item:hover,
+.site-nav-item:focus-visible {
+    border-color: var(--pink-light);
+}
+
+.site-nav-item.is-current {
+    background: var(--pink);
+    border-color: var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.site-page-content {
+    padding: 8px 18px 18px;
+}
+
+.site-image-slot:empty {
+    display: none;
+}
+
+.site-image {
+    display: block;
+    width: 100%;
+    max-height: 260px;
+    margin: 12px 0;
+    object-fit: cover;
+    border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--lilac);
+}
+
+.site-action-slot:empty {
+    display: none;
+}
+
+.site-action {
+    margin-top: 14px;
+}
+
+.site-page-content .site-text {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.site-heading {
+    margin: 18px 18px 6px;
+    font-size: 30px;
+    color: var(--plum-title);
+}
+
+.site-title {
+    margin: 0 0 8px;
+    font-family: var(--font-title);
+    color: var(--blue);
+}
+
+.site-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 17px;
+}
+
+.site-form .pc-error {
+    margin-top: 8px;
+}
+
+.site-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.site-form .popup-btn {
+    align-self: flex-end;
+}
+
+.site-form input:disabled {
+    opacity: 0.5;
+}
+
+/* Bloc-notes (fichier secret) */
+
+.note-text {
+    margin: 0;
+    min-height: 100%;
+    font-family: var(--font-code);
+    font-size: 20px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    color: var(--ink);
+}
+
+/* =========================================
+   EFFET ÉCRAN RÉTRO (scanlines, vignette, scintillement)
+   Calques purement visuels : ils ne bloquent pas les clics.
+========================================= */
+
+.pc-os {
+    filter: saturate(1.1) contrast(1.05);
+}
+
+/* Lignes de balayage */
+
+.pc-os::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.08) 0px,
+        rgba(0, 0, 0, 0.08) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+}
+
+/* Vignette + léger scintillement de l'écran */
+
+.pc-os::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 55%,
+        rgba(10, 4, 18, 0.6) 100%
+    );
+    box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.5);
+
+    animation: crt-flicker 5s infinite;
+}
+
+@keyframes crt-flicker {
+    0%, 100% { opacity: 1; }
+    91% { opacity: 1; }
+    92% { opacity: 0.85; }
+    93% { opacity: 1; }
+    96% { opacity: 0.93; }
+    97% { opacity: 1; }
+}
+
+/* Bande lumineuse qui défile lentement sur le bureau */
+
+.os-desktop::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -160px;
+    height: 160px;
+    z-index: 1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        180deg,
+        transparent,
+        rgba(255, 255, 255, 0.09),
+        transparent
+    );
+
+    animation: crt-roll 7s linear infinite;
+}
+
+@keyframes crt-roll {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(100% + 320px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .os-desktop::after,
+    .pc-os::after {
+        animation: none;
+    }
+}
+
+/* Corbeille : en bas à droite du bureau */
+
+.os-icon-trash {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+}
+
+/* Fausses pages web (articles courts) */
+
+.fake-article {
+    padding: 18px;
+    background: var(--white);
+    border: 2px solid var(--ink);
+}
+
+.article-site {
+    margin: 0 0 12px;
+    font-size: 17px;
+    color: var(--blue);
+    font-family: var(--font-code);
+}
+
+.article-title {
+    margin: 0 0 12px;
+    font-family: var(--font-title);
+    font-size: 28px;
+    color: var(--ink);
+}
+
+.article-text {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+/* Petits écrans : fenêtres plus simples, icônes plus petites */
+
+@media (max-width: 700px) {
+    .os-icons {
+        gap: 6px;
+    }
+
+    .os-icon {
+        width: 124px;
+    }
+
+    .os-icon-img {
+        font-size: 70px;
+    }
+
+    .os-icon-label {
+        font-size: 16px;
+    }
+
+    /* La fenêtre occupe tout le bureau : tout l'écran sauf la barre des tâches */
+    .os-window {
+        left: 0 !important;
+        top: 0 !important;
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        box-shadow: none;
+    }
+
+    .email-layout {
+        grid-template-columns: 40% 1fr;
+    }
+
+    .os-task {
+        max-width: 160px;
+        height: 50px;
+    }
+
+    /* Boutons de fenêtre plus grands au doigt */
+
+    .os-titlebar {
+        padding: 6px 6px 6px 12px;
+    }
+
+    .os-winbtn {
+        width: 52px;
+        height: 46px;
+        font-size: 28px;
+    }
+
+    .os-navbtn {
+        min-width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    .os-navbtn-wide {
+        font-size: 18px;
+    }
+}
+
+/* Champ "search" (voir le HTML/JS) affiché comme un champ ordinaire */
+.site-form input {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.site-form input::-webkit-search-cancel-button {
+    display: none;
+}

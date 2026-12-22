@@ -1,0 +1,381 @@
+/* =========================================
+   À LA CAISSE DU CINÉMA : les jumeaux Albert
+   Hall du cinéma : mur bordeaux, affiche de western, machine à pop-corn,
+   les jumeaux derrière le comptoir de la caisse.
+========================================= */
+
+.cinema-screen {
+    --counter-bottom: 26cqh;   /* bas du comptoir (caché derrière la boîte de dialogue) */
+    --counter-height: 17cqh;
+    --machine-width: min(14cqw, 20cqh);   /* la machine à pop-corn ; le panneau des prix est posé au-dessus */
+
+    display: none;
+
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+
+    container-type: size;
+    overflow: hidden;
+}
+
+.cinema-screen.visible {
+    display: block;
+    animation: chapterFade 0.8s ease-out;
+}
+
+/* Mur du hall : bordeaux, avec une plinthe dorée */
+.cinema-wall {
+    position: absolute;
+    inset: 0;
+
+    background:
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0 2px, transparent 2px 28px),
+        radial-gradient(ellipse at 50% 30%, rgba(255, 210, 106, 0.18), transparent 60%),
+        linear-gradient(180deg, #5a2f3d, #3a1d2b);
+}
+
+/* Enseigne au néon */
+.cinema-sign {
+    position: absolute;
+    left: 50%;
+    top: 3cqh;
+    transform: translateX(-50%);
+
+    padding: 0.2em 1em;
+
+    background: #1c1020;
+    border: 3px solid #ffd26a;
+    box-shadow: 0 0 22px rgba(255, 210, 106, 0.55);
+
+    color: #ffe9a8;
+    font-family: var(--font-title);
+    font-size: clamp(16px, 3.6cqw, 40px);
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-shadow: 0 0 12px rgba(255, 210, 106, 0.9);
+
+    outline: 5px dotted #fff3c4;
+    outline-offset: 5px;
+    animation: cinemaBulbs 1.6s steps(2, jump-none) infinite;
+}
+
+@keyframes cinemaBulbs {
+    50% {
+        outline-color: #c79a3a;
+    }
+}
+
+/* Affiche de « Blanche Bellegarde » */
+.cinema-poster {
+    position: absolute;
+    left: 6%;
+    top: 12cqh;
+    width: min(17cqw, 25cqh);
+    height: auto;
+
+    border: 5px solid #e8d9b8;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+    transform: rotate(-1.5deg);
+}
+
+/* Machine à pop-corn et panneau des prix */
+.cinema-machine {
+    position: absolute;
+    z-index: 2;
+    right: 6%;
+    bottom: calc(var(--counter-bottom) + var(--counter-height) - 1cqh);
+    width: var(--machine-width);
+    height: auto;
+}
+
+.cinema-menu {
+    position: absolute;
+    right: 6%;
+    /* juste au-dessus du toit de la machine (hauteur = largeur x 200/120) */
+    bottom: calc(var(--counter-bottom) + var(--counter-height) + var(--machine-width) * 1.667 + 1.5cqh);
+    width: var(--machine-width);
+    padding: 0.5em 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1em;
+
+    background: #1c1020;
+    border: 3px solid #ffd26a;
+    box-shadow: 0 0 16px rgba(255, 210, 106, 0.4);
+
+    color: #ffe9a8;
+    font-family: var(--font-code);
+    font-size: clamp(11px, 1.8cqw, 22px);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.cinema-menu strong {
+    color: #7dff9a;
+    font-size: 1.5em;
+}
+
+/* Sol du hall : moquette sombre */
+.cinema-floor {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(var(--counter-bottom) + var(--counter-height) * 0.6);
+
+    background:
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0 3px, transparent 3px 24px),
+        linear-gradient(180deg, #3a1319, #240b10);
+    border-top: 6px solid #e0b25a;
+}
+
+/* Jumeaux : derrière le comptoir, qui cache le bas de leur corps */
+.cinema-albert {
+    --size: min(27cqw, 40cqh);
+
+    position: absolute;
+    z-index: 5;
+    bottom: calc(var(--counter-bottom) + var(--counter-height) * 0.35);
+    width: var(--size);
+    aspect-ratio: 3 / 4;
+
+    transform-origin: 50% 100%;
+}
+
+.cinema-albert-1 { left: 25%; }
+.cinema-albert-2 { left: 48%; }
+
+.cinema-albert img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.3));
+}
+
+.cinema-albert.is-speaking {
+    animation: cinemaBounce 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes cinemaBounce {
+    to {
+        transform: translateY(-2.5cqh) rotate(1.5deg);
+    }
+}
+
+/* Comptoir de la caisse */
+.cinema-counter {
+    position: absolute;
+    z-index: 6;
+    left: 0;
+    right: 0;
+    bottom: var(--counter-bottom);
+    height: var(--counter-height);
+
+    background:
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0 3px, transparent 3px 40px),
+        linear-gradient(180deg, #8a5a30 0 18%, #6b4424 18%, #4a2e18);
+    border-top: 6px solid #c49a63;
+    box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Objets posés sur le comptoir */
+.cinema-bucket,
+.cinema-register,
+.cinema-toaster {
+    position: absolute;
+    z-index: 7;
+    bottom: calc(var(--counter-bottom) + var(--counter-height) - 0.5cqh);
+    height: auto;
+}
+
+.cinema-bucket { width: min(6cqw, 10cqh); }
+.cinema-bucket-1 { left: 17%; }
+.cinema-bucket-2 { left: 21.5%; }
+.cinema-bucket-3 { left: 80%; }
+
+.cinema-register {
+    left: 87%;
+    width: min(9cqw, 14cqh);
+}
+
+.cinema-toaster {
+    display: none;
+    left: 43.5%;
+    bottom: calc(var(--counter-bottom) + var(--counter-height) - 3.5cqh);
+    width: min(11cqw, 16cqh);
+}
+
+/* Fausses moustaches : posées sur le museau quand Judy les donne */
+/* Moustache en guidon : les pointes se recourbent vers le haut */
+.cinema-moustache,
+.cinema-prop-moustache {
+    background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'%3E%3Cg fill='%232a1a14' stroke='%23120a07' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M50 17C58 10 68 12 78 20C84 25 91 22 93 11C94 6 97 3 99 1C101 10 98 27 86 33C72 38 60 31 50 27Z'/%3E%3Cpath d='M50 17C42 10 32 12 22 20C16 25 9 22 7 11C6 6 3 3 1 1C-1 10 2 27 14 33C28 38 40 31 50 27Z'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / 100% 100%;
+    aspect-ratio: 100 / 40;
+    display: none;
+}
+
+/* Sur le museau des Albert, une fois mises */
+.cinema-moustache {
+    position: absolute;
+    left: 37%;
+    top: 56%;
+    width: 36%;
+}
+
+.cinema-screen.has-moustaches .cinema-moustache {
+    display: block;
+    animation: cinemaPop 0.5s ease-out;
+}
+
+/* Sur le comptoir : posées par Judy, un objet après l'autre
+   (moustache, grille-pain, moustache) */
+.cinema-prop-moustache {
+    position: absolute;
+    z-index: 7;
+    bottom: calc(var(--counter-bottom) + var(--counter-height) - 2cqh);
+    width: min(6.5cqw, 10cqh);
+}
+
+.cinema-prop-moustache-1 { left: 34%; }
+.cinema-prop-moustache-2 { left: 57%; }
+
+.cinema-screen.has-gift .cinema-prop-moustache,
+.cinema-screen.has-gift .cinema-toaster {
+    display: block;
+    animation: cinemaDrop 0.45s ease-in backwards;
+}
+
+.cinema-screen.has-gift .cinema-prop-moustache-1 { animation-delay: 0s; }
+.cinema-screen.has-gift .cinema-toaster { animation-delay: 0.7s; }
+.cinema-screen.has-gift .cinema-prop-moustache-2 { animation-delay: 1.4s; }
+
+/* Les moustaches ont quitté le comptoir pour les visages */
+.cinema-screen.has-moustaches .cinema-prop-moustache {
+    display: none;
+}
+
+@keyframes cinemaDrop {
+    from {
+        transform: translateY(-14cqh);
+        opacity: 0;
+    }
+}
+
+@keyframes cinemaPop {
+    from {
+        transform: scale(0) rotate(-20deg);
+    }
+}
+
+/* Judy arrive de la gauche à sa première réplique, devant le comptoir */
+.cinema-judy {
+    position: absolute;
+    z-index: 8;
+    left: 0;
+    bottom: 25cqh;
+    height: 25cqh;
+    max-width: 16cqw;
+    object-fit: contain;
+    object-position: bottom;
+    pointer-events: none;
+
+    transform: translateX(-120%);
+    transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.cinema-screen.judy-here .cinema-judy {
+    transform: none;
+}
+
+.cinema-screen.is-thinking .dialogue-text {
+    font-style: italic;
+    color: #d9c9f2;
+}
+
+.cinema-screen .dialogue {
+    z-index: 25;
+}
+
+/* Une couleur de texte par jumeau */
+.cinema-screen[data-speaker="albert1"] .dialogue-text {
+    color: #8fd0ff;
+}
+
+.cinema-screen[data-speaker="albert2"] .dialogue-text {
+    color: #a6f0a8;
+}
+
+/* ---------- En hauteur (téléphone) ---------- */
+@container (max-aspect-ratio: 1/1) {
+    .cinema-screen {
+        --counter-bottom: 277px;   /* posé sur la boîte de dialogue */
+        --counter-height: 92px;
+        --machine-width: 22cqw;
+    }
+
+    .cinema-sign {
+        top: 2cqh;
+    }
+
+    .cinema-poster {
+        left: 4%;
+        top: 9cqh;
+        width: 34cqw;
+    }
+
+    .cinema-menu {
+        right: 3%;
+        width: 22cqw;
+        font-size: 3.4cqw;
+    }
+
+    .cinema-machine {
+        right: 3%;
+    }
+
+    .cinema-albert {
+        --size: 40cqw;
+        bottom: calc(var(--counter-bottom) + var(--counter-height) - 22px);
+    }
+
+    .cinema-albert-1 { left: 3%; }
+    .cinema-albert-2 { left: 40%; }
+
+    .cinema-bucket { width: 14cqw; }
+    .cinema-bucket-1 { display: none; }
+    .cinema-bucket-2 { display: none; }
+    .cinema-bucket-3 { left: 71%; }
+
+    .cinema-register {
+        left: 85%;
+        width: 14cqw;
+    }
+
+    .cinema-toaster {
+        left: 36%;
+        width: 24cqw;
+    }
+
+    .cinema-prop-moustache {
+        width: 12cqw;
+    }
+
+    .cinema-prop-moustache-1 { left: 21%; }
+    .cinema-prop-moustache-2 { left: 59%; }
+
+    .cinema-judy {
+        bottom: 277px;
+        height: 16cqh;
+        max-width: 28cqw;
+    }
+
+    .cinema-screen .dialogue {
+        left: 12px;
+        right: 12px;
+        bottom: 15px;
+        height: 262px;
+    }
+}

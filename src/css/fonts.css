@@ -1,0 +1,41 @@
+/* Polices auto-hébergées (fichiers dans assets/fonts/). */
+
+@font-face {
+    font-family: "Courier Prime";
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url("../../assets/fonts/courier-prime-400.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Courier Prime";
+    font-style: normal;
+    font-weight: 700;
+    font-display: block;
+    src: url("../../assets/fonts/courier-prime-700.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Work Sans";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: block;
+    src: url("../../assets/fonts/work-sans.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Playfair Display";
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: block;
+    src: url("../../assets/fonts/playfair-display.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Just Me Again Down Here";
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url("../../assets/fonts/just-me-again-down-here.woff2") format("woff2");
+}

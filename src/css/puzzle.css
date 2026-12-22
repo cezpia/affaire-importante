@@ -1,0 +1,178 @@
+/* =========================================
+   PUZZLE : reconstituer le papier déchiré
+   (le bandeau de réussite réutilise les styles de .trash-done, voir trash-search.css)
+========================================= */
+
+.puzzle-screen {
+    display: none;
+
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+
+    flex-direction: column;
+    padding: 22px 24px 16px;
+
+    /* Un bureau en bois sombre */
+    background:
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.07) 0 3px, transparent 3px 11px),
+        linear-gradient(180deg, #5d4732, #3d2d1f);
+    box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.5);
+
+    color: #efe8d4;
+}
+
+.puzzle-screen.visible {
+    display: flex;
+    animation: chapterFade 0.8s ease-out;
+}
+
+.puzzle-title {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+    margin: 0;
+    text-align: center;
+
+    font-family: var(--font-title);
+    font-size: clamp(22px, 4vw, 34px);
+    color: #f4e7c8;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+.puzzle-help {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+    margin: 6px 0 0;
+    text-align: center;
+
+    font-family: var(--font-os);
+    font-size: 15px;
+    color: #d8c9a8;
+}
+
+/* Le plateau occupe tout l'écran ; le titre et la consigne passent par-dessus (les morceaux glissent derrière) */
+.puzzle-board {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Un morceau : un SVG dans une boîte qu'on déplace et qu'on fait tourner autour de son centre */
+
+.puzzle-piece {
+    position: absolute;
+
+    cursor: grab;
+    touch-action: none;
+    transform-origin: 50% 50%;
+    transition: transform 0.18s ease-out;
+    filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.45));
+}
+
+.puzzle-piece svg {
+    display: block;
+}
+
+/* Zone de clic = la forme déchirée du morceau, pas sa boîte rectangulaire :
+   la boîte et le SVG ne reçoivent rien, seul le dessin découpé (le <g> clippé) est cliquable.
+   Les événements remontent ensuite jusqu'à la boîte, qui gère glisser et rotation. */
+.puzzle-piece,
+.puzzle-piece svg {
+    pointer-events: none;
+}
+
+.puzzle-piece svg g {
+    pointer-events: all;
+}
+
+.puzzle-piece.is-dragged {
+    cursor: grabbing;
+    filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.5));
+}
+
+.puzzle-piece:focus-visible {
+    outline: 3px solid #f2d49a;
+    outline-offset: -2px;
+}
+
+/* Réussi : la brochure se déplace d'un seul bloc ; l'ombre est légère (le papier est « recollé ») */
+.puzzle-board.no-anim .puzzle-piece {
+    transition: none;
+}
+
+/* Morceau assemblé : pas d'ombre propre, l'ombre est portée par la couche .puzzle-piece-shadow du groupe */
+.puzzle-board .puzzle-piece.is-joined {
+    filter: none;
+}
+
+/* Couche d'ombre : une copie du morceau placée SOUS tous les morceaux de son groupe */
+.puzzle-piece-shadow {
+    position: absolute;
+    pointer-events: none;
+    transform-origin: 50% 50%;
+    transition: transform 0.18s ease-out;
+    filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.45));
+}
+
+.puzzle-piece-shadow[hidden] {
+    display: none;
+}
+
+.puzzle-piece-shadow svg {
+    display: block;
+}
+
+.puzzle-board.no-anim .puzzle-piece-shadow {
+    transition: none;
+}
+
+/* Le message de réussite reste toujours au-dessus de la brochure, même après beaucoup de déplacements */
+.puzzle-solved {
+    z-index: 100000;
+}
+
+/* Petit morceau de scotch façon « verre liquide » : léger flou du papier derrière, reflet doux
+   et contour clair bien visible. Les deux bouts sont découpés en dents de scie (triangles).
+   Deux calques découpés pareil : ::before = le contour, ::after = le verre, un peu plus petit. */
+.puzzle-tape {
+    position: absolute;
+    pointer-events: none;
+
+    transform: translate(-50%, -50%) rotate(calc(var(--base, 0deg) + var(--tilt, 0deg)));
+}
+
+.puzzle-tape::before,
+.puzzle-tape::after {
+    content: "";
+    position: absolute;
+
+    clip-path: polygon(
+        7% 0, 0 10%, 7% 20%, 0 30%, 7% 40%, 0 50%, 7% 60%, 0 70%, 7% 80%, 0 90%, 7% 100%,
+        93% 100%, 100% 90%, 93% 80%, 100% 70%, 93% 60%, 100% 50%, 93% 40%, 100% 30%, 93% 20%, 100% 10%, 93% 0
+    );
+}
+
+/* le verre : flou léger et voile blanc, sans teinte grise */
+.puzzle-tape::after {
+    inset: 0;
+    background:
+        linear-gradient(120deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.07) 45%, rgba(255, 255, 255, 0.19));
+    -webkit-backdrop-filter: blur(1.6px);
+    backdrop-filter: blur(1.6px);
+}
+
+/* le contour : un trait fin très clair (dessiné en SVG pour suivre les dents), avec une ombre
+   à peine visible qui le détache du papier crème. Pas de clip-path ici, il couperait le trait. */
+.puzzle-tape::before {
+    inset: 0;
+    z-index: 1;
+    clip-path: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='7,0 0,10 7,20 0,30 7,40 0,50 7,60 0,70 7,80 0,90 7,100 93,100 100,90 93,80 100,70 93,60 100,50 93,40 100,30 93,20 100,10 93,0' fill='none' stroke='white' stroke-width='2.1' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    filter: drop-shadow(0 0 1px rgba(90, 40, 70, 0.45));
+}

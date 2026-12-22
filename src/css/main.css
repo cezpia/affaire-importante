@@ -1,0 +1,21 @@
+/* Point d'entrée des styles : l'ordre des imports respecte la cascade d'origine. */
+@import url("fonts.css");
+@import url("base.css");
+@import url("intro.css");
+@import url("dialogue.css");
+@import url("chapter-screens.css");
+@import url("map.css");
+@import url("park.css");
+@import url("trash-search.css");
+@import url("puzzle.css");
+@import url("judy.css");
+@import url("library.css");
+@import url("shelf.css");
+@import url("cinema.css");
+@import url("hall.css");
+@import url("theater.css");
+@import url("metro.css");
+@import url("apartment.css");
+@import url("loading.css");
+@import url("os.css");
+@import url("captcha.css");

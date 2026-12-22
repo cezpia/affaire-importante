@@ -1,0 +1,11 @@
+# Éditeurs et système
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Config locale de l'assistant
+.claude/
+
+# Outils de développement locaux
+src/js/dev/

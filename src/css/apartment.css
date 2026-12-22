@@ -1,0 +1,1560 @@
+/* =========================================
+   PARTIE 1 : APPARTEMENT
+========================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+.apartment {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+
+    /* Permet au cadre de la pièce de se dimensionner selon la zone (cqw / cqh) */
+    container-type: size;
+
+    display: none;
+    overflow: hidden;
+
+    background: #130d1f;
+}
+
+.apartment.visible {
+    display: block;
+}
+
+/*
+   Cadre de la pièce : proportions FIXES (4 / 3) sur tous les appareils.
+   Toute la pièce est dessinée avec --u (1 % de la largeur du cadre),
+   donc les formes gardent leurs proportions et restent groupées
+   quelle que soit la taille de l'écran (PC, tablette, téléphone).
+*/
+
+.apt-stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    /* Taille calculée à partir de la zone de l'appartement (et non de la fenêtre),
+       pour rester visible quand le jeu est agrandi (zoom) */
+    --frame-width: min(100cqw, calc((100cqh - 40px) * 4 / 3));
+    width: var(--frame-width);
+    aspect-ratio: 4 / 3;
+
+    /* Centrage par marges et non par transform : une position fractionnaire
+       avec transform laisse un bord clair d'un pixel autour de la pièce */
+    margin-left: calc(var(--frame-width) / -2);
+    margin-top: calc(var(--frame-width) * 3 / -8);
+
+    /* --u = 1 % de la largeur du cadre, calculé en JavaScript (src/js/scenes/apartment.js) */
+    --u: 10px;
+
+    overflow: hidden;
+    background: #d86f3a;
+}
+
+/* Une fois la partie 1 commencée, tout le décor de l'intro disparaît
+   (dialogue, personnage, avis, fenêtre, titre). */
+
+.scene.chapter-mode::before {
+    display: none;
+}
+
+/* Seuls les éléments marqués .intro-only disparaissent : une nouvelle scène n'a rien à déclarer ici */
+.scene.chapter-mode > .intro-only {
+    display: none;
+}
+
+/* =========================================
+   DÉCOR (sans clic)
+========================================= */
+
+/* Papier peint : petits points clairs sur fond orangé */
+
+.apt-wall {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background:
+        radial-gradient(circle closest-side, rgba(255, 240, 215, 0.2) calc(0.4 * var(--u)), transparent calc(0.5 * var(--u))) 0 0 / calc(4 * var(--u)) calc(4 * var(--u)),
+        linear-gradient(180deg, #ffab6b 0%, #f08c4c 60%, #d86f3a 100%);
+}
+
+/* Vignette : les bords de la pièce s'assombrissent */
+
+.apt-wall::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(40, 12, 24, 0.45) 100%);
+}
+
+/* Plinthe en bois entre le mur et le sol */
+
+.apt-skirting {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(54 * var(--u));
+    height: calc(4 * var(--u));
+    z-index: 1;
+
+    background: linear-gradient(180deg, #f6e2c0 0%, #d9b48a 16%, #a86a3c 60%, #6e3a1c 100%);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Sol en parquet */
+
+.apt-floor {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(17 * var(--u));
+    z-index: 1;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 94px,
+            rgba(0, 0, 0, 0.18) 94px,
+            rgba(0, 0, 0, 0.18) 96px
+        ),
+        repeating-linear-gradient(
+            180deg,
+            transparent 0 calc(3 * var(--u)),
+            rgba(0, 0, 0, 0.14) calc(3 * var(--u)) calc(3 * var(--u) + 1px)
+        ),
+        linear-gradient(180deg, #8a4a24, #5c2b12);
+
+    border-top: 5px solid #3e1a0a;
+}
+
+/* Tapis ovale au sol */
+
+.apt-rug {
+    position: absolute;
+    left: calc(14 * var(--u));
+    top: calc(62 * var(--u));
+    width: calc(66 * var(--u));
+    height: calc(11 * var(--u));
+    z-index: 1;
+
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 50%, #b04e64 0%, #8a2f45 55%, #5e1d30 100%);
+    box-shadow:
+        inset 0 0 0 calc(0.5 * var(--u)) #e8c77a,
+        inset 0 0 0 calc(0.9 * var(--u)) #7a2a3e,
+        0 calc(0.8 * var(--u)) 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Motif du tapis : un anneau en pointillés */
+
+.apt-rug::after {
+    content: "";
+    position: absolute;
+    inset: 14%;
+
+    border: calc(0.25 * var(--u)) dashed rgba(232, 199, 122, 0.55);
+    border-radius: 50%;
+}
+
+/* Tableau : paysage enneigé dans un cadre en bois */
+
+/* Tableau : petit, posé plus bas, cliquable (bouton) */
+
+.apt-item.apt-frame {
+    position: absolute;
+    left: calc(14 * var(--u));
+    top: calc(27 * var(--u));
+    width: calc(10 * var(--u));
+    height: calc(8 * var(--u));
+    z-index: 4;
+
+    overflow: hidden;
+    background: linear-gradient(180deg, #ffd3a8 0%, #d98aa6 55%, #6b4a86 100%);
+    border: calc(0.7 * var(--u)) solid #7a4a22;
+    box-shadow: 0 calc(0.6 * var(--u)) calc(1 * var(--u)) rgba(0, 0, 0, 0.3);
+}
+
+/* Collines enneigées */
+
+.apt-frame::before {
+    content: "";
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    bottom: -20%;
+    height: 70%;
+
+    background:
+        radial-gradient(ellipse 60% 55% at 25% 100%, #ffffff 0 62%, transparent 64%),
+        radial-gradient(ellipse 55% 45% at 80% 100%, #f1f4ff 0 62%, transparent 64%);
+}
+
+/* Lune */
+
+.apt-frame::after {
+    content: "";
+    position: absolute;
+    top: 14%;
+    right: 16%;
+    width: 22%;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+    background: #fff3c0;
+    box-shadow: 0 0 calc(1 * var(--u)) rgba(255, 243, 192, 0.7);
+}
+
+/* Fenêtre : nuit d'hiver, avec des étoiles et la lune */
+
+/* Fenêtre : plus grande (vers la gauche et vers le bas), cliquable (bouton).
+   Placée après l'ordinateur dans le HTML, elle passe au-dessus de sa zone. */
+
+.apt-item.apt-window {
+    position: absolute;
+    left: calc(30 * var(--u));
+    top: calc(10 * var(--u));
+    width: calc(26 * var(--u));
+    height: calc(21 * var(--u));
+    /* Au-dessus de l'obscurité (z 5, placée avant dans le HTML) : la vue reste éclairée */
+    z-index: 5;
+
+    /* Le cadre s'assombrit en fondu, comme l'obscurité (0,8 s) */
+    transition: filter 0.2s, transform 0.2s, border-color 0.8s ease;
+
+    background: linear-gradient(180deg, #121c38 0%, #22345e 60%, #4f6790 100%);
+    border: calc(0.8 * var(--u)) solid #8a4f2a;
+    box-shadow: inset 0 0 calc(2 * var(--u)) rgba(0, 0, 0, 0.35);
+}
+
+/* Dans le noir, seul le cadre et les barreaux s'assombrissent :
+   le ciel, la lune et la neige restent visibles (la fenêtre est au-dessus de l'obscurité) */
+
+.apartment.lights-off .apt-window {
+    border-color: #25151a;
+}
+
+/* Voile sombre sur la vue (à l'intérieur du cadre), en fondu comme l'obscurité */
+
+.apt-window::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background: rgba(10, 6, 20, 0.3);
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.8s ease;
+}
+
+.apartment.lights-off .apt-window::after {
+    opacity: 1;
+}
+
+.window-bar-v,
+.window-bar-h {
+    transition: background-color 0.8s ease;
+}
+
+.apartment.lights-off .window-bar-v,
+.apartment.lights-off .window-bar-h {
+    background: #25151a;
+}
+
+/* Étoiles */
+
+.apt-window > span {
+    position: absolute;
+}
+
+.window-moon {
+    right: 12%;
+    top: 14%;
+    width: 18%;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, #ffffff 0%, #fff1cf 60%, #f0d9a0 100%);
+    box-shadow: 0 0 calc(2 * var(--u)) rgba(255, 240, 200, 0.45);
+}
+
+.window-bar-v {
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: calc(0.7 * var(--u));
+    transform: translateX(-50%);
+    z-index: 2; /* barreaux au-dessus de la neige */
+    background: #8a4f2a;
+}
+
+.window-bar-h {
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: calc(0.7 * var(--u));
+    transform: translateY(-50%);
+    z-index: 2; /* barreaux au-dessus de la neige */
+    background: #8a4f2a;
+}
+
+/* Tringle et rideaux */
+
+.apt-rod {
+    position: absolute;
+    left: calc(26 * var(--u));
+    top: calc(8.5 * var(--u));
+    width: calc(34 * var(--u));
+    height: calc(0.9 * var(--u));
+    z-index: 3;
+
+    background: linear-gradient(180deg, #e0b070, #7a4a22);
+    border-radius: calc(0.5 * var(--u));
+}
+
+.apt-curtain {
+    position: absolute;
+    top: calc(9.5 * var(--u));
+    width: calc(4 * var(--u));
+    height: calc(23 * var(--u));
+    z-index: 3;
+
+    background: repeating-linear-gradient(
+        90deg,
+        #8e2b3d 0,
+        #8e2b3d calc(1.2 * var(--u)),
+        #b8475e calc(1.7 * var(--u)),
+        #8e2b3d calc(2.4 * var(--u))
+    );
+    box-shadow: inset calc(-1 * var(--u)) 0 calc(1 * var(--u)) rgba(0, 0, 0, 0.3);
+}
+
+.apt-curtain-left {
+    left: calc(26 * var(--u));
+    border-radius: 0 0 calc(3 * var(--u)) calc(1 * var(--u));
+}
+
+.apt-curtain-right {
+    left: calc(56 * var(--u));
+    border-radius: 0 0 calc(1 * var(--u)) calc(3 * var(--u));
+    box-shadow: inset calc(1 * var(--u)) 0 calc(1 * var(--u)) rgba(0, 0, 0, 0.3);
+}
+
+/* Obscurité quand la lampe est éteinte */
+
+.apt-darkness {
+    position: absolute;
+    inset: 0;
+    /* Au-dessus des meubles (z 4), sous la lampe (z 5, placée après dans le HTML) */
+    z-index: 5;
+
+    background: rgba(12, 6, 20, 0.8);
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.8s ease;
+}
+
+.apartment.lights-off .apt-darkness {
+    opacity: 1;
+}
+
+.apt-title {
+    position: absolute;
+    top: 22px;
+    left: 24px;
+    z-index: 6;
+
+    margin: 0;
+    padding: 10px 16px;
+
+    background: var(--ink);
+    border: 3px solid var(--pink);
+    color: var(--pink);
+
+    font-size: 12px;
+    letter-spacing: 2px;
+    line-height: 1.6;
+
+    text-shadow: 2px 2px 0 #1b1224;
+}
+
+.apt-hint {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+
+    margin: 0;
+    padding: 8px 14px;
+
+    background: rgba(25, 17, 38, 0.9);
+    border: 2px solid var(--lilac);
+    color: var(--cream);
+
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* =========================================
+   OBJETS CLIQUABLES
+========================================= */
+
+.apt-item {
+    position: absolute;
+    z-index: 4;
+
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    /* Supprime le carré bleu que le téléphone affiche au tap */
+    -webkit-tap-highlight-color: transparent;
+
+    transition: filter 0.2s, transform 0.2s;
+}
+
+/* Appui (téléphone, ou clic maintenu) : même surlignage que le survol souris */
+
+.apt-item:active {
+    filter: drop-shadow(0 0 6px var(--cream-glow)) brightness(1.1);
+    transform: translateY(-3px);
+}
+
+/* Survol uniquement sur écran avec souris : sur téléphone, le tap
+   laissait l'objet « collé » en position survolée. */
+@media (hover: hover) {
+    .apt-item:hover {
+        filter: drop-shadow(0 0 6px var(--cream-glow)) brightness(1.1);
+        transform: translateY(-3px);
+    }
+}
+
+.apt-item:focus-visible {
+    filter: drop-shadow(0 0 6px var(--cream-glow)) brightness(1.1);
+    outline: 3px solid var(--cream);
+    outline-offset: 4px;
+}
+
+.apt-item > span {
+    position: absolute;
+    display: block;
+}
+
+/* Ombre au sol sous les gros meubles */
+
+.apt-pc::before,
+.apt-fridge::before,
+.apt-sofa::before,
+.apt-tree::before {
+    content: "";
+    position: absolute;
+    left: -4%;
+    right: -4%;
+    bottom: -2%;
+    height: 6%;
+    z-index: -1;
+
+    background: radial-gradient(ellipse at center, rgba(20, 8, 4, 0.55) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Positions et tailles en unités --u (1 % de la largeur du cadre).
+   Le cadre fait 75 --u de haut ; le sol commence à 58 --u
+   (sol de 17 --u). Tout ce qui est posé au sol finit à 58 --u. */
+
+.apt-shelf {
+    left: calc(63 * var(--u));
+    top: calc(8 * var(--u));
+    width: calc(21 * var(--u));
+    height: calc(16 * var(--u));
+}
+
+.apt-lamp {
+    left: calc(3 * var(--u));
+    top: calc(19 * var(--u));
+    width: calc(9 * var(--u));
+    height: calc(43 * var(--u));
+    /* Même niveau que les autres meubles : l'obscurité passe par-dessus */
+    z-index: 4;
+}
+
+.apt-pc {
+    left: calc(41 * var(--u));
+    /* Sous la fenêtre (qui finit à 31 --u) ; le bas reste à 62 --u, sur le sol */
+    top: calc(32 * var(--u));
+    width: calc(24 * var(--u));
+    height: calc(30 * var(--u));
+}
+
+.apt-fridge {
+    left: calc(84 * var(--u));
+    top: calc(15 * var(--u));
+    width: calc(14 * var(--u));
+    height: calc(47 * var(--u));
+}
+
+.apt-sofa {
+    left: calc(12 * var(--u));
+    top: calc(42 * var(--u));
+    width: calc(27 * var(--u));
+    height: calc(20 * var(--u));
+}
+
+.apt-tree {
+    left: calc(68 * var(--u));
+    top: calc(28 * var(--u));
+    width: calc(13 * var(--u));
+    height: calc(34 * var(--u));
+}
+
+/* =========================================
+   MEUBLES
+   Même style que les livres : aplats de couleur,
+   une bande d'accent et un léger reflet.
+   Pas de gros contours : seulement des ombres douces.
+========================================= */
+
+/* Étagère */
+
+.shelf-board {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(1.2 * var(--u));
+
+    background: linear-gradient(180deg, #d69a64 0%, #b87a48 45%, #8a4a22 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        0 calc(0.5 * var(--u)) calc(0.8 * var(--u)) rgba(0, 0, 0, 0.3);
+}
+
+/* Zone des livres : chaque livre a sa place (--l), sa largeur (--w) et sa hauteur (--h) */
+
+.shelf-books {
+    left: calc(0.8 * var(--u));
+    bottom: calc(1.2 * var(--u));
+    width: calc(14 * var(--u));
+    height: calc(11 * var(--u));
+}
+
+/* Livre debout : dos coloré avec deux bandes et une étiquette */
+
+.shelf-book {
+    position: absolute;
+    bottom: 0;
+    left: var(--l);
+    width: var(--w);
+    height: var(--h);
+
+    background:
+        linear-gradient(180deg, transparent 0 8%, var(--a) 8% 12%, transparent 12% 86%, var(--a) 86% 90%, transparent 90%),
+        var(--c);
+    border-radius: 2px 2px 0 0;
+    box-shadow:
+        inset 2px 0 0 rgba(255, 255, 255, 0.18),
+        inset -2px 0 0 rgba(0, 0, 0, 0.25);
+}
+
+.shelf-book::after {
+    content: "";
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    top: 38%;
+    height: 24%;
+
+    background: rgba(255, 240, 205, 0.85);
+    border-radius: 1px;
+}
+
+/* Livre couché à plat : pas d'étiquette, tranche des pages à droite */
+
+.shelf-book.shelf-flat {
+    bottom: var(--b);
+    background: var(--c);
+    box-shadow: inset -3px 0 0 #efe6d4, inset 0 2px 0 rgba(255, 255, 255, 0.2);
+}
+
+.shelf-book.shelf-flat::after {
+    display: none;
+}
+
+/* Boule à neige : un petit sapin dans la boule */
+
+.shelf-globe {
+    right: 4%;
+    bottom: calc(1.2 * var(--u));
+    width: calc(4.6 * var(--u));
+    height: calc(4.6 * var(--u));
+
+    border-radius: 50%;
+    overflow: hidden;
+    background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.95) 0 8%, rgba(190, 225, 255, 0.45) 30%, rgba(60, 90, 150, 0.45) 100%);
+    box-shadow:
+        inset 0 0 0 2px rgba(255, 255, 255, 0.5),
+        0 calc(0.4 * var(--u)) calc(0.6 * var(--u)) rgba(0, 0, 0, 0.25);
+}
+
+.shelf-globe::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 22%;
+    width: 34%;
+    height: 44%;
+
+    transform: translateX(-50%);
+    background: #2f8a4c;
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+
+.shelf-globe::after {
+    content: "";
+    position: absolute;
+    left: 30%;
+    right: 30%;
+    bottom: 6%;
+    height: 12%;
+
+    background: #c9573f;
+    border-radius: 3px;
+}
+
+/* Lampe : abat-jour en tissu plissé, liseré doré, pied en laiton */
+
+.apt-lamp-shade {
+    /* Même principe que les autres objets : largeur et hauteur en --u */
+    left: 0;
+    top: 0;
+    width: calc(9 * var(--u));
+    height: calc(10.3 * var(--u));
+
+    /* Plis verticaux du tissu sur un dégradé chaud */
+    background:
+        repeating-linear-gradient(90deg, rgba(120, 70, 20, 0.07) 0 calc(0.5 * var(--u)), transparent calc(0.5 * var(--u)) calc(1 * var(--u))),
+        linear-gradient(90deg, #d9a14a 0%, #ffe9b0 30%, #fff6d8 50%, #f2cc7e 75%, #c98a3a 100%);
+    clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
+}
+
+/* Liseré doré en haut de l'abat-jour */
+
+.apt-lamp-shade::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 8%;
+
+    background: linear-gradient(180deg, #f0c06a, #c98a3a);
+}
+
+/* Frange en bas de l'abat-jour */
+
+.apt-lamp-shade::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 10%;
+
+    background: linear-gradient(180deg, #c98a3a, #a86a2a);
+}
+
+.apartment.lights-off .apt-lamp-shade {
+    background: linear-gradient(90deg, #5e4632 0%, #8a6a4a 40%, #6e5238 100%);
+}
+
+.apt-lamp-stem {
+    left: 47%;
+    width: 6%;
+    top: 22%;
+    bottom: 6%;
+
+    background: linear-gradient(90deg, #a87a3a, #f0c06a 50%, #a87a3a);
+    border-radius: 2px;
+}
+
+.apt-lamp-base {
+    left: 18%;
+    right: 18%;
+    bottom: 0;
+    height: 6%;
+
+    background: linear-gradient(180deg, #f0c06a 0%, #c98a3a 60%, #8a5a25 100%);
+    border-radius: 50% / 70%;
+}
+
+/* Halo de la lampe allumée (dans le bouton, derrière les formes) */
+
+.apt-lamp::after {
+    /* Lumière qui part du bas de l'abat-jour (24 % de la hauteur) */
+    content: "";
+    position: absolute;
+    left: -90%;
+    right: -90%;
+    top: 20%;
+    height: 60%;
+    z-index: -1;
+
+    background: radial-gradient(
+        ellipse at 50% 0%,
+        rgba(255, 220, 130, 0.7),
+        transparent 70%
+    );
+
+    opacity: 1;
+    pointer-events: none;
+    transition: opacity 0.6s;
+}
+
+.apartment.lights-off .apt-lamp::after {
+    opacity: 0;
+}
+
+/* Ordinateur : bureau en bois à caisson de tiroirs, écran fin sur pied,
+   clavier, souris et une tasse fumante. Zone : 24 × 33 --u. */
+
+/* Écran : cadre sombre, petite diode en bas */
+
+.pc-monitor {
+    left: calc(3 * var(--u));
+    top: 0;
+    width: calc(18 * var(--u));
+    height: calc(11.5 * var(--u));
+
+    background: linear-gradient(160deg, #3d2f5a 0%, #241a38 100%);
+    border-radius: calc(0.9 * var(--u));
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 0 calc(2.2 * var(--u)) rgba(255, 145, 200, 0.35),
+        0 calc(0.8 * var(--u)) calc(1.2 * var(--u)) rgba(0, 0, 0, 0.3);
+}
+
+/* Diode d'alimentation */
+
+.pc-monitor::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: calc(0.45 * var(--u));
+    width: calc(0.7 * var(--u));
+    height: calc(0.3 * var(--u));
+
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #6bf08f;
+    box-shadow: 0 0 calc(0.6 * var(--u)) #6bf08f;
+}
+
+.pc-screen {
+    position: absolute;
+    top: calc(0.6 * var(--u));
+    left: calc(0.6 * var(--u));
+    right: calc(0.6 * var(--u));
+    bottom: calc(1.4 * var(--u));
+
+    background: linear-gradient(150deg, #ff9ccf 0%, #bd9cff 55%, #6fc3ff 100%);
+    border-radius: calc(0.4 * var(--u));
+    overflow: hidden;
+    box-shadow: inset 0 0 calc(1.2 * var(--u)) rgba(255, 255, 255, 0.25);
+}
+
+/* Une fenêtre ouverte sur le bureau : barre de titre rose, contenu clair */
+
+.pc-screen::before {
+    content: "";
+    position: absolute;
+    left: 14%;
+    top: 16%;
+    width: 52%;
+    height: 56%;
+
+    background:
+        linear-gradient(180deg, #ff6fb3 0 22%, transparent 22%),
+        repeating-linear-gradient(180deg, transparent 0 calc(0.7 * var(--u)), rgba(90, 59, 112, 0.25) calc(0.7 * var(--u)) calc(0.9 * var(--u))) 0 30% / 100% 70% no-repeat,
+        #fff6fb;
+    border-radius: calc(0.3 * var(--u));
+    box-shadow: calc(0.3 * var(--u)) calc(0.4 * var(--u)) 0 rgba(57, 35, 61, 0.35);
+}
+
+/* Barre des tâches en bas de l'écran */
+
+.pc-screen::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 11%;
+
+    background:
+        radial-gradient(circle, #ff91c8 0 55%, transparent 60%) 4% 50% / calc(0.8 * var(--u)) calc(0.8 * var(--u)) no-repeat,
+        #39233d;
+}
+
+/* Pied de l'écran : col fin et socle ovale */
+
+.pc-stand {
+    left: calc(10.8 * var(--u));
+    top: calc(11.5 * var(--u));
+    width: calc(2.4 * var(--u));
+    height: calc(2.6 * var(--u));
+
+    background: linear-gradient(90deg, #4a3d6a, #8a7bb0 50%, #4a3d6a);
+}
+
+.pc-base {
+    left: calc(8.5 * var(--u));
+    top: calc(14 * var(--u));
+    width: calc(7 * var(--u));
+    height: calc(1 * var(--u));
+
+    background: linear-gradient(180deg, #8a7bb0, #4a3d6a);
+    border-radius: 50% / 100% 100% 0 0;
+}
+
+/* Plateau du bureau */
+
+.pc-desk {
+    left: 0;
+    top: calc(15 * var(--u));
+    width: calc(24 * var(--u));
+    height: calc(1.7 * var(--u));
+    z-index: 1;
+
+    background:
+        repeating-linear-gradient(90deg, transparent 0 calc(6 * var(--u)), rgba(0, 0, 0, 0.1) calc(6 * var(--u)) calc(6 * var(--u) + 1px)),
+        linear-gradient(180deg, #e8ad72 0%, #cf8c52 55%, #9c5c2e 100%);
+    border-radius: calc(0.4 * var(--u));
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.35),
+        0 calc(0.7 * var(--u)) calc(0.9 * var(--u)) rgba(0, 0, 0, 0.3);
+}
+
+/* Caisson de deux tiroirs, à gauche */
+
+.pc-drawers {
+    left: calc(1.5 * var(--u));
+    top: calc(16.7 * var(--u));
+    width: calc(8.5 * var(--u));
+    height: calc(13.3 * var(--u));
+
+    background:
+        linear-gradient(180deg, transparent 0 48.5%, #5b2f14 48.5% 51.5%, transparent 51.5%),
+        linear-gradient(90deg, #c98650, #b3703c 60%, #96592b);
+    box-shadow:
+        inset 0 0 0 calc(0.25 * var(--u)) #7a4524,
+        inset calc(0.5 * var(--u)) 0 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Poignées des tiroirs */
+
+.pc-drawers::before,
+.pc-drawers::after {
+    content: "";
+    position: absolute;
+    left: 34%;
+    width: 32%;
+    height: calc(0.5 * var(--u));
+
+    background: linear-gradient(180deg, #fbe6b4, #d9b36a);
+    border-radius: calc(0.25 * var(--u));
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.pc-drawers::before {
+    top: 22%;
+}
+
+.pc-drawers::after {
+    top: 73%;
+}
+
+/* Fond du bureau, entre le caisson et le pied */
+
+.pc-panel {
+    left: calc(10 * var(--u));
+    top: calc(16.7 * var(--u));
+    width: calc(10.5 * var(--u));
+    height: calc(7 * var(--u));
+
+    background: linear-gradient(180deg, #4a2410 0%, #6e3a1c 100%);
+    box-shadow: inset 0 calc(0.6 * var(--u)) calc(0.8 * var(--u)) rgba(0, 0, 0, 0.45);
+}
+
+/* Pied de droite */
+
+.pc-leg {
+    left: calc(20.5 * var(--u));
+    top: calc(16.7 * var(--u));
+    width: calc(2 * var(--u));
+    height: calc(13.3 * var(--u));
+
+    background: linear-gradient(90deg, #c98650, #a8642f 55%, #7a4524);
+    box-shadow: inset calc(0.3 * var(--u)) 0 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Clavier et souris posés sur le bureau */
+
+.pc-keyboard {
+    left: calc(5.5 * var(--u));
+    top: calc(14.2 * var(--u));
+    width: calc(10 * var(--u));
+    height: calc(1.3 * var(--u));
+    z-index: 2;
+
+    background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0 2px, transparent 2px 5px),
+        linear-gradient(180deg, #6a5a92, #3f3260);
+    border-radius: calc(0.3 * var(--u));
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        0 calc(0.25 * var(--u)) 0 rgba(0, 0, 0, 0.25);
+}
+
+.pc-mouse {
+    left: calc(17.1 * var(--u));
+    top: calc(14.4 * var(--u));
+    width: calc(1.7 * var(--u));
+    height: calc(1.1 * var(--u));
+    z-index: 2;
+
+    background: linear-gradient(180deg, #ffb4d6, #e0709f);
+    border-radius: 50% 50% 40% 40%;
+    box-shadow: 0 calc(0.2 * var(--u)) 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Tasse : corps rouge avec une bande crème, anse et petite vapeur */
+
+.pc-mug {
+    left: calc(19.4 * var(--u));
+    top: calc(12 * var(--u));
+    width: calc(2.6 * var(--u));
+    height: calc(3.3 * var(--u));
+    z-index: 2;
+
+    background:
+        linear-gradient(180deg, transparent 0 28%, #fff1d6 28% 42%, transparent 42%),
+        linear-gradient(90deg, #ff5d6e, #c93a4f 70%, #a52a3e);
+    border-radius: 0 0 40% 40%;
+}
+
+.pc-mug::after {
+    /* Anse de la tasse */
+    content: "";
+    position: absolute;
+    right: -38%;
+    top: 22%;
+    width: 42%;
+    height: 50%;
+
+    border: 2px solid #c93a4f;
+    border-left: none;
+    border-radius: 0 50% 50% 0;
+}
+
+.pc-mug::before {
+    /* Vapeur */
+    content: "";
+    position: absolute;
+    left: 15%;
+    right: 15%;
+    top: -62%;
+    height: 56%;
+
+    background:
+        radial-gradient(ellipse at 32% 62%, rgba(255, 255, 255, 0.6), transparent 62%),
+        radial-gradient(ellipse at 68% 34%, rgba(255, 255, 255, 0.5), transparent 62%);
+    filter: blur(1px);
+    pointer-events: none;
+}
+
+/* Frigo : blanc légèrement bleuté, joint et poignées en acier */
+
+.fridge-body {
+    inset: 0;
+
+    background: linear-gradient(90deg, #f7fbff 0%, #e9eff5 55%, #c9d4de 100%);
+    border-radius: 8px;
+    box-shadow:
+        inset 2px 0 0 rgba(255, 255, 255, 0.9),
+        inset -3px 0 0 rgba(0, 0, 0, 0.08),
+        0 calc(0.6 * var(--u)) calc(1 * var(--u)) rgba(0, 0, 0, 0.25);
+}
+
+/* Reflet sur la porte */
+
+.fridge-shine {
+    left: 8%;
+    top: 5%;
+    width: 5%;
+    height: 36%;
+
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
+    border-radius: 4px;
+}
+
+/* Joint entre le congélateur et le réfrigérateur */
+
+.fridge-line {
+    left: 4%;
+    right: 4%;
+    top: 60%;
+    height: 3px;
+
+    background: linear-gradient(180deg, rgba(60, 75, 90, 0.35), rgba(255, 255, 255, 0.8));
+    border-radius: 2px;
+}
+
+/* Poignées en acier brossé */
+
+.fridge-handle {
+    left: 12%;
+    width: 5px;
+
+    background: linear-gradient(90deg, #7d8894, #ffffff 45%, #98a3ae);
+    border-radius: 3px;
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.fridge-handle-top {
+    top: 25%;
+    height: 18%;
+}
+
+.fridge-handle-bottom {
+    top: 66%;
+    height: 12%;
+}
+
+.fridge-magnet {
+    top: 34%;
+    left: 30%;
+    width: 22%;
+    height: 14%;
+
+    background: var(--pink-post-it);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    transform: rotate(-4deg);
+}
+
+.fridge-magnet-star {
+    top: 70%;
+    left: 56%;
+    width: 16%;
+    height: auto;
+    aspect-ratio: 1;
+
+    background: #6bf08f;
+    border-radius: 50%;
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.4),
+        0 1px 2px rgba(0, 0, 0, 0.2);
+    transform: rotate(6deg);
+}
+
+/* Canapé moelleux */
+
+.sofa-back {
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 56%;
+
+    /* Capitonnage : petits points clairs sur la couleur du canapé */
+    background:
+        radial-gradient(circle closest-side, rgba(255, 255, 255, 0.16) 0 calc(0.25 * var(--u)), transparent calc(0.32 * var(--u))) 0 0 / calc(1.6 * var(--u)) calc(1.6 * var(--u)),
+        linear-gradient(180deg, #d795cf 0%, #b865a8 100%);
+    border-radius: 30px 30px 10px 10px;
+    box-shadow:
+        inset 0 3px 0 rgba(255, 255, 255, 0.2),
+        inset 0 -4px 0 rgba(0, 0, 0, 0.1);
+}
+
+.sofa-arm-left,
+.sofa-arm-right {
+    top: 22%;
+    bottom: 14%;
+    width: 15%;
+
+    background: linear-gradient(90deg, #d28bc4, #a85a98);
+    border-radius: 18px;
+    box-shadow:
+        inset 2px 0 0 rgba(255, 255, 255, 0.2),
+        inset -2px 0 0 rgba(0, 0, 0, 0.1);
+}
+
+.sofa-arm-left {
+    left: -2%;
+}
+
+.sofa-arm-right {
+    right: -2%;
+}
+
+.sofa-seat {
+    left: 0;
+    right: 0;
+    bottom: 14%;
+    height: 34%;
+    /* L'assise passe devant les coussins */
+    z-index: 2;
+
+    background: linear-gradient(180deg, #e8b0dc 0%, #c77fb9 100%);
+    border-radius: 10px;
+    box-shadow:
+        inset 0 3px 0 rgba(255, 255, 255, 0.25),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.sofa-cushion {
+    left: 50%;
+    top: 52%;
+    bottom: 14%;
+    width: 2px;
+
+    background: rgba(0, 0, 0, 0.18);
+}
+
+/* Coussins */
+
+.sofa-pillow {
+    top: 17%;
+    width: 26%;
+    height: 38%;
+    /* Coussins derrière l'assise */
+    z-index: 1;
+
+    border-radius: 40% 40% 36% 36%;
+    box-shadow:
+        inset 3px 3px 0 rgba(255, 255, 255, 0.25),
+        inset -4px -4px 0 rgba(0, 0, 0, 0.12);
+}
+
+.sofa-pillow-l {
+    left: 17%;
+    background: linear-gradient(135deg, #9ff0de, #3fb3a0);
+    transform: rotate(-8deg);
+}
+
+.sofa-pillow-r {
+    left: 46%;
+    background: linear-gradient(135deg, #ffe08a, #e8963c);
+    transform: rotate(6deg);
+}
+
+.sofa-leg {
+    bottom: 0;
+    width: 8%;
+    height: 14%;
+
+    background: linear-gradient(90deg, #7a4424, #a86a3a, #7a4424);
+    border-radius: 3px;
+}
+
+.sofa-leg-l {
+    left: 10%;
+}
+
+.sofa-leg-r {
+    right: 10%;
+}
+
+/* Sapin de Noël : étoile dorée, trois étages ombrés, boules brillantes et cadeaux */
+
+.tree-star {
+    position: absolute;
+    left: 39%;
+    top: 0;
+    width: 22%;
+    height: 9%;
+    z-index: 2;
+
+    overflow: visible;
+    filter: drop-shadow(0 0 calc(0.6 * var(--u)) rgba(255, 220, 90, 0.9));
+}
+
+/* Étages : bords en dents de scie comme des branches */
+
+.tree-tier {
+    position: absolute;
+
+    clip-path: polygon(
+        50% 0%,
+        60% 18%,
+        72% 14%,
+        88% 45%,
+        100% 100%,
+        0% 100%,
+        12% 45%,
+        28% 14%,
+        40% 18%
+    );
+    background: linear-gradient(90deg, #3fa35c 0%, #2b7f45 50%, #174d2a 100%);
+}
+
+/* Lumière en haut, ombre en bas de chaque étage */
+
+.tree-tier::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, transparent 40%, rgba(0, 0, 0, 0.28) 100%);
+}
+
+.tree-tier-1 {
+    top: 7%;
+    left: 14%;
+    width: 72%;
+    height: 25%;
+}
+
+.tree-tier-2 {
+    top: 26%;
+    left: 6%;
+    width: 88%;
+    height: 30%;
+}
+
+.tree-tier-3 {
+    top: 48%;
+    left: 0;
+    width: 100%;
+    height: 36%;
+}
+
+/* Boules : position donnée par --x et --y (en % du sapin), avec un reflet */
+
+.tree-bauble {
+    left: var(--x);
+    top: var(--y);
+    width: 11%;
+    aspect-ratio: 1;
+
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 30%, #ffffff 0 7%, var(--c) 24%, var(--cd) 90%);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.tree-bauble::after {
+    content: "";
+    position: absolute;
+    left: 22%;
+    top: 16%;
+    width: 24%;
+    height: 24%;
+
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.bauble-red { --c: #ff4d5e; --cd: #9a1b2d; }
+.bauble-gold { --c: #ffd54a; --cd: #b8831c; }
+.bauble-blue { --c: #6fb6ff; --cd: #1f5aa6; }
+.bauble-white { --c: #fff6e8; --cd: #b9aea0; }
+
+/* Pied du sapin : un pot en forme de seau, avec un rebord */
+
+.tree-stand {
+    left: 30%;
+    width: 40%;
+    top: 82%;
+    height: 18%;
+
+    background: linear-gradient(90deg, #7d2f26 0%, #c95a45 35%, #e27b62 55%, #7d2f26 100%);
+    clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%);
+}
+
+.tree-stand::before {
+    /* Rebord du pot */
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 30%;
+
+    background: linear-gradient(180deg, #f3a07f, #c95a45);
+}
+
+/* Cadeaux au pied du sapin */
+
+.tree-gift {
+    bottom: 0;
+    height: 12%;
+
+    box-shadow:
+        inset 0 3px 0 rgba(255, 255, 255, 0.25),
+        0 2px 0 rgba(0, 0, 0, 0.15);
+}
+
+.tree-gift-l {
+    left: 0;
+    width: 26%;
+    background: linear-gradient(90deg, #e04a6a, #c33657);
+}
+
+.tree-gift-r {
+    right: 0;
+    width: 22%;
+    height: 9%;
+    background: linear-gradient(90deg, #5fb8e0, #2f7fa8);
+}
+
+/* Rubans des cadeaux : un vertical et un horizontal */
+
+.tree-gift::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 42%;
+    width: 16%;
+
+    background: #ffd54a;
+}
+
+.tree-gift::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 40%;
+    height: 18%;
+
+    background: #ffd54a;
+}
+
+/* Popups */
+
+.popup {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+
+    background: rgba(16, 13, 28, 0.72);
+}
+
+.popup-box {
+    position: relative;
+
+    width: min(440px, 100%);
+    padding: 26px 26px 22px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(40, 27, 57, 0.98),
+        rgba(25, 17, 38, 0.99)
+    );
+    border: 3px solid var(--lilac);
+    box-shadow:
+        0 0 0 3px var(--shadow-dark),
+        0 0 25px rgba(189, 156, 255, 0.15);
+
+    color: var(--cream);
+}
+
+/* Apparition : la popup part du meuble cliqué et grossit jusqu'à sa taille normale */
+
+.popup-box.appear {
+    animation: popup-appear 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes popup-appear {
+    from {
+        transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(0.08);
+        opacity: 0;
+    }
+
+    to {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+}
+
+.popup-box.shake {
+    animation: popup-shake 0.5s ease-in-out;
+}
+
+@keyframes popup-shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(3px); }
+}
+
+.popup-title {
+    margin: 0 0 14px;
+
+    color: var(--pink);
+    font-size: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.popup-text {
+    margin: 0 0 18px;
+
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.popup-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+
+    width: 32px;
+    height: 32px;
+
+    background: var(--ink);
+    border: 2px solid var(--lilac);
+    color: var(--cream);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.popup-btn {
+    margin-top: 8px;
+    padding: 12px 22px;
+    font-size: 18px;
+
+    background: var(--violet);
+    border: 2px solid var(--lilac);
+    color: var(--pink-light);
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.popup-btn:hover {
+    background: #6e4b88;
+    color: var(--white);
+}
+
+.pc-form label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--lilac-light);
+    font-size: 13px;
+}
+
+.pc-form input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 18px;
+
+    background: var(--popup-bg);
+    border: 2px solid var(--lilac);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.pc-error {
+    margin: 10px 0 0;
+
+    color: #ff8fa3;
+    font-size: 17px;
+}
+
+/* Notes écrites à la main (police d'écriture d'enfant, selon l'appareil) */
+
+.postit,
+.paper-note {
+    margin: 6px 0 18px;
+    padding: 20px 22px;
+
+    font-family: var(--font-handwriting);
+    font-size: 24px;
+    line-height: 1.5;
+
+    transform: rotate(-2deg);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.postit {
+    background: var(--pink-post-it);
+    color: #3a3320;
+}
+
+.paper-note {
+    background: var(--yellow-post-it);
+    color: var(--ink);
+    transform: rotate(1.5deg);
+}
+
+/* Papier chiffonné (indice trouvé dans le canapé) :
+   bords irréguliers, plis visibles, teinte un peu jaunie */
+
+.paper-note.crumpled {
+    background-color: #f4efe2;
+    background-image:
+        repeating-linear-gradient(
+            35deg,
+            transparent 0px,
+            transparent 38px,
+            rgba(120, 100, 60, 0.12) 38px,
+            rgba(120, 100, 60, 0.12) 40px
+        ),
+        repeating-linear-gradient(
+            -20deg,
+            transparent 0px,
+            transparent 52px,
+            rgba(120, 100, 60, 0.1) 52px,
+            rgba(120, 100, 60, 0.1) 54px
+        ),
+        linear-gradient(120deg, #fbf8f0 0%, #e9e2cf 35%, #fdfbf4 55%, #e2d9c3 80%, #f5f0e2 100%);
+
+    clip-path: polygon(
+        3% 4%, 28% 0%, 55% 3%, 78% 0%, 98% 5%,
+        100% 30%, 96% 58%, 100% 82%, 90% 100%,
+        60% 96%, 35% 100%, 8% 97%,
+        0% 78%, 4% 52%, 0% 25%
+    );
+
+    box-shadow: none;
+    transform: rotate(-3deg);
+    padding: 34px 32px;
+}
+
+.postit-sign {
+    display: block;
+    margin-top: 16px;
+    text-align: right;
+    font-size: 28.5px;
+    color: var(--plum-title);
+}
+
+/* Champ "search" (voir le HTML/JS) affiché comme un champ ordinaire */
+.pc-form input {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.pc-form input::-webkit-search-cancel-button {
+    display: none;
+}

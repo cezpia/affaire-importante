@@ -1,0 +1,660 @@
+/* =========================================
+   PARC : discussion avec Frédéric le pigeon
+   Ambiance verte, grise et marron (une ville derrière les arbres)
+========================================= */
+
+.park-screen {
+    display: none;
+
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            180deg,
+            #6f7f6e 0%,
+            #9aa792 55%,
+            #5d6b59 100%
+        );
+}
+
+.park-screen.visible {
+    display: block;
+    animation: chapterFade 0.8s ease-out;
+}
+
+.park-chapter {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    z-index: 15;
+    color: #efe8d4;
+    text-shadow: 2px 2px 0 #2d332a;
+}
+
+/* Ville : immeubles de style haussmannien, de l'autre côté de la rue */
+
+.park-city {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 41%;
+    height: 52%;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 1%;
+}
+
+/* Façade en pierre, fenêtres à petits balcons (tuile SVG répétée) */
+
+.park-building {
+    position: relative;
+    border-top: 5px solid #efe6d2;
+
+    background-color: #d4c4a6;
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='64'%3E%3Crect x='8' y='6' width='28' height='42' fill='%23e9dfcc'/%3E%3Crect x='11' y='9' width='22' height='36' fill='%233c4a57'/%3E%3Crect x='6' y='47' width='32' height='3' fill='%23efe6d2'/%3E%3Crect x='5' y='50' width='34' height='1.5' fill='%2352585c'/%3E%3C/svg%3E");
+    /* Les fenêtres ne sont jamais coupées : la zone de la façade s'arrête au rez-de-chaussée
+       (padding-bottom = 15 % de la hauteur de l'immeuble) et les tuiles sont ajustées (round). */
+    background-repeat: round;
+    background-origin: content-box;
+    padding-bottom: calc(52cqh * var(--building-height) * 0.15);
+    box-shadow:
+        inset 0 -50px 50px -20px rgba(60, 50, 40, 0.22),
+        inset -10px 0 14px -8px rgba(60, 50, 40, 0.18),
+        inset 6px 0 10px -8px rgba(255, 255, 255, 0.35);
+}
+
+/* Toit en zinc (mansarde), avec un léger reflet */
+
+.park-building::before {
+    content: "";
+    position: absolute;
+    left: -3%;
+    right: -3%;
+    top: -14%;
+    height: 14%;
+
+    background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0) 0 18px, rgba(255, 255, 255, 0.12) 18px 20px), linear-gradient(180deg, #7a8592, #4f5862);
+    clip-path: polygon(0 100%, 6% 0, 94% 0, 100% 100%);
+}
+
+/* Rez-de-chaussée : auvent vert et vitrine sombre */
+
+.park-ground-floor {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 15%;
+
+    background: linear-gradient(180deg, #6f8a64 0 32%, #3a3f38 32%);
+}
+
+.park-building.b1 { --building-height: 0.86; width: 19%; height: 86%; }
+.park-building.b2 { --building-height: 0.74; width: 18%; height: 74%; background-color: #cbb99b; }
+.park-building.b3 { --building-height: 0.92; width: 21%; height: 92%; background-color: #e0d4bb; }
+.park-building.b4 { --building-height: 0.70; width: 18%; height: 70%; background-color: #c9b596; }
+.park-building.b5 { --building-height: 0.80; width: 20%; height: 80%; background-color: #d9cbb0; }
+
+/* La rue : asphalte, bordure claire et bandes blanches */
+
+.park-road {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 35%;
+    height: 6%;
+
+    background: #4b4d4f;
+    border-top: 3px solid #9b9789;
+}
+
+.park-road::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 2px;
+
+    background: repeating-linear-gradient(90deg, #d8d2bf 0 26px, transparent 26px 52px);
+}
+
+/* Arbres : feuillage vert, tronc marron */
+
+.park-tree {
+    position: absolute;
+    z-index: 1; /* au-dessus du sol et de l'allée, pour que le pied du tronc ne soit pas coupé */
+    bottom: 35%;
+
+    border-radius: 50% 50% 40% 40%;
+    background:
+        radial-gradient(circle at 32% 28%, rgba(190, 220, 150, 0.45), transparent 38%),
+        radial-gradient(circle at 70% 62%, rgba(30, 55, 35, 0.35), transparent 45%),
+        radial-gradient(circle at 40% 35%, #7fa46a, #3f5e38 70%);
+    box-shadow: inset 0 -14px 0 rgba(0, 0, 0, 0.18);
+}
+
+.park-tree::after {
+    content: "";
+    position: absolute;
+    top: calc(100% - 4px); /* sort du bas du feuillage, sans le recouvrir */
+    left: 42%;
+
+    width: 16%;
+    height: 14px; /* le pied s'arrête à la limite herbe / allée */
+
+    /* Ombre du feuillage en haut, écorce en dégradé, pied qui s'évase */
+    background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 70%),
+        linear-gradient(90deg, #7a5638, #5a3e2b 55%, #3f2a1c);
+    clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%);
+}
+
+.park-tree-1 { left: -4%;  width: 24%; height: 44%; }
+.park-tree-2 { left: 18%;  width: 14%; height: 28%; }
+.park-tree-3 { left: 58%;  width: 18%; height: 36%; }
+.park-tree-4 { left: 82%;  width: 22%; height: 48%; }
+
+/* Sol : herbe */
+
+.park-screen .floor {
+    background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 60px, rgba(0, 0, 0, 0.04) 60px 120px),
+        linear-gradient(180deg, #5f7d47, #3c5530);
+    border-top: 4px solid #7a8a5a;
+}
+
+/* Allée en gravier, sur l'herbe */
+
+.park-path {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 20%;
+    height: 14%;
+
+    background: linear-gradient(180deg, #b7a282, #8d7858);
+    border-top: 3px solid #6e5d45;
+}
+
+/* Banc en bois */
+
+.park-bench {
+    position: absolute;
+    z-index: 15; /* devant le vent (z-index 10) */
+    left: 8%;
+    bottom: 27.75%; /* plus proche de nous que la poubelle */
+
+    width: 24%;
+    height: 9%;
+
+    background: repeating-linear-gradient(180deg, transparent 0 14px, rgba(0, 0, 0, 0.25) 14px 16px), linear-gradient(180deg, #9a6a3c 0%, #6b4424 60%, #4a2e18 100%);
+    border-radius: 6px 6px 3px 3px;
+    border-top: 6px solid #c49a63;
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+}
+
+.park-bench::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 8%;
+    right: 8%;
+
+    height: 90%;
+
+    /* Deux pieds en métal, pas un bloc plein */
+    background: linear-gradient(90deg, #4a4a44 0 6%, transparent 6% 94%, #4a4a44 94%);
+}
+
+/* Poubelle de parc : dessin SVG fait à la main (assets/images/trash-can.svg), un trapèze en métal gris
+   avec des nervures penchées, ouvert sur le dessus (ni couvercle, ni neige).
+   Cliquable seulement à la fin du dialogue (bouton activé par park.js, sans surbrillance). */
+
+.park-trash {
+    position: absolute;
+    z-index: 14; /* devant le banc, derrière les pigeons (15) */
+    left: 32.5%;
+    bottom: 32.4%; /* le pied est posé sur son ombre, plus loin de nous que le banc */
+
+    /* Taille en % du parc (largeur ET hauteur), comme les arbres et le banc :
+       la poubelle suit le décor quand la fenêtre change de proportions. */
+    width: 7.5%;
+    height: 13.5%;
+    padding: 0;
+
+    background: none;
+    border: 0;
+    cursor: default;
+}
+
+/* Le dessin est sur un calque à part, pour passer devant l'ombre (z-index -1 de ::after) */
+.park-trash::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: url("../../assets/images/trash-can.svg") no-repeat center / 100% 100%;
+}
+
+/* Ombre au sol */
+.park-trash::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 4%;
+    right: 4%;
+    bottom: calc(-4px + 0.75cqh); /* + 0,75 % : compense la descente de la poubelle, l'ombre ne bouge pas */
+    height: 10px;
+
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+}
+
+.park-trash:not(:disabled) {
+    cursor: pointer;
+}
+
+.park-trash:not(:disabled):hover,
+.park-trash:not(:disabled):focus-visible {
+    transform: scale(1.06);
+    outline: none;
+}
+
+/* Message discret en bas de l'écran, une fois le dialogue terminé */
+.park-message {
+    display: none;
+
+    position: absolute;
+    z-index: 25;
+    left: 0;
+    right: 0;
+    bottom: 9%; /* sur l'herbe, au-dessus des congères (moins lisible sur la neige) */
+
+    margin: 0;
+    text-align: center;
+
+    color: rgba(239, 232, 212, 0.75);
+    font-family: var(--font-os);
+    font-size: 15px;
+    font-style: italic;
+    text-shadow: 1px 1px 0 #2d332a;
+    pointer-events: none;
+}
+
+.park-screen.dialogue-done .park-message {
+    display: block;
+}
+
+/* Dialogue terminé : la boîte disparaît, il ne reste que la poubelle à cliquer */
+.park-screen.dialogue-done .park-box {
+    display: none;
+}
+
+/* Frédéric */
+
+.park-pigeon {
+    position: absolute;
+    left: 40%;
+    bottom: 30%;
+
+    /* Taille : 36,4 % de la largeur du parc, et au plus 37 % de sa hauteur.
+       --ratio = hauteur / largeur de l'image (calculé dans src/js/scenes/park/park.js),
+       pour que les images très hautes (le boss) ne deviennent pas géantes. */
+    --ratio: 0.888;
+    --max-height: 37cqh;   /* le boss a une hauteur max plus grande (voir src/js/scenes/park/park.js) */
+    width: min(36.4cqw, calc(var(--max-height) / var(--ratio)));
+    z-index: 15; /* au-dessus du vent (z-index 10), sous la boîte de dialogue (25) */
+
+    /* Mouvement façon intro : le pigeon glisse et change de taille */
+    transition:
+        left 1.05s cubic-bezier(0.65, 0, 0.35, 1),
+        width 1.05s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Premier dialogue : Frédéric est petit (45 %), en bas à droite */
+.park-pigeon.is-small {
+    left: 80%;
+    /* 45 % de la taille normale */
+    width: min(16.4cqw, calc(16.6cqh / var(--ratio)));
+}
+
+/* Le parc est un "conteneur" : cqw / cqh = pourcentages de sa largeur / hauteur */
+.park-screen {
+    container-type: size;
+}
+
+/* Frédéric sort par la droite, ou le chef revient de la droite */
+.park-pigeon.is-away {
+    left: 120%;
+}
+
+.park-pigeon.no-transition {
+    transition: none;
+}
+
+.park-pigeon img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    filter:
+        drop-shadow(0 0 12px rgba(255, 255, 255, 0.12))
+        drop-shadow(0 10px 0 rgba(0, 0, 0, 0.25));
+}
+
+/* Boîte de dialogue : vert foncé et marron, comme le reste du parc */
+
+/* Boîte de dialogue du parc et choix au-dessus */
+
+.park-box {
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    bottom: 28px;
+    z-index: 25; /* devant le vent et le banc */
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.park-screen .park-box .dialogue {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+}
+
+.park-choices {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.park-choices[hidden] {
+    display: none;
+}
+
+.park-choice-btn {
+    padding: 12px 22px;
+    background: #5a4632;
+    border: 2px solid #9aa58f;
+    box-shadow: 4px 4px 0 #2d332a;
+
+    color: #efe8d4;
+    font-family: var(--font-os);
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    cursor: pointer;
+    transition: color 0.2s, background 0.2s;
+}
+
+.park-choice-btn:hover,
+.park-choice-btn:focus-visible {
+    color: #ffffff;
+    background: #6b5239;
+    outline: none;
+}
+
+.park-screen .dialogue {
+    z-index: 25; /* devant le vent et le banc */
+    background:
+        linear-gradient(
+            135deg,
+            rgba(44, 52, 40, 0.97),
+            rgba(28, 33, 26, 0.98)
+        );
+    border-color: #9aa58f;
+    box-shadow:
+        0 0 0 3px #2d332a,
+        0 0 25px rgba(154, 165, 143, 0.15);
+}
+
+.park-screen .dialogue:hover {
+    border-color: #c8d4b8;
+    box-shadow:
+        0 0 0 3px #2d332a,
+        0 0 35px rgba(200, 212, 184, 0.2);
+}
+
+.park-screen .dialogue::before {
+    background: #b8895a;
+}
+
+.park-screen .speaker {
+    background: #5a4632;
+    border-color: #9aa58f;
+    color: #efe8d4;
+    text-shadow: 1px 1px 0 #2d332a;
+}
+
+.park-screen .dialogue-text {
+    color: #efe8d4;
+}
+
+.park-screen .hint {
+    color: #b5b9a8;
+}
+
+.park-screen .next {
+    color: #d9b77e;
+}
+
+.park-screen .next:hover {
+    color: #ffffff;
+}
+
+/* =========================================
+   NEIGE DANS LE PARC
+   Pas de blanc partout : des plaques aux bords arrondis posées sur les
+   arbres, les toits, le banc et le sol. Les formes courbes des chapeaux
+   sont des SVG dans assets/images/snow/ (étirés à la taille de l'élément).
+========================================= */
+
+/* Chapeau de neige sur le feuillage (il se balance avec l'arbre) */
+
+.park-tree::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+
+    background: url("../../assets/images/snow/tree-cap.svg") no-repeat center / 100% 100%;
+    pointer-events: none;
+}
+
+/* Neige sur les toits en zinc, au-dessus du toit */
+
+.park-building::after {
+    content: "";
+    position: absolute;
+    left: -3%;
+    right: -3%;
+    top: -17%;
+    height: 17%;
+
+    background: url("../../assets/images/snow/roof-cap.svg") no-repeat center / 100% 100%;
+    pointer-events: none;
+}
+
+/* Un toit sur deux est retourné, pour que les courbes ne se répètent pas */
+.park-building.b2::after,
+.park-building.b4::after {
+    transform: scaleX(-1);
+}
+
+/* Neige sur l'assise du banc */
+
+.park-bench::before {
+    content: "";
+    position: absolute;
+    left: 3%;
+    width: 94%;
+    top: -14px;
+    height: 24px;
+
+    background: url("../../assets/images/snow/bench-cap.svg") no-repeat center / 100% 100%;
+    pointer-events: none;
+}
+
+/* Neige au sol : des plaques ovales, plus larges que hautes */
+
+.park-snow-ground {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.snow-patch {
+    position: absolute;
+
+    background: #eef3f7;
+    border-radius: 50% 46% 54% 42% / 72% 66% 34% 30%;
+    box-shadow: inset 0 -5px 0 #c3d0dc;
+}
+
+/* Sur l'allée et le long du trottoir */
+.sp1  { left: 1%;   bottom: 26.5%; width: 15%; height: 4.6%; }
+.sp2  { left: 17%;  bottom: 32.6%; width: 9%;  height: 2.6%; border-radius: 40% 55% 45% 50% / 80% 70% 30% 30%; }
+.sp3  { left: 33%;  bottom: 27.5%; width: 11%; height: 4%;   border-radius: 55% 42% 48% 52% / 68% 74% 28% 32%; }
+.sp4  { left: 47%;  bottom: 32.5%; width: 12%; height: 3%; }
+.sp5  { left: 60%;  bottom: 27%;   width: 19%; height: 5%;   border-radius: 44% 56% 40% 60% / 76% 62% 38% 24%; }
+.sp6  { left: 72%;  bottom: 32.8%; width: 10%; height: 2.8%; border-radius: 52% 44% 56% 40% / 70% 78% 26% 30%; }
+.sp7  { left: 85%;  bottom: 26.5%; width: 17%; height: 5.2%; }
+
+/* Congères en bas de l'écran, sur l'herbe (le reste est caché par la boîte de dialogue) */
+.sp8  { left: -4%;  bottom: -2.5%; width: 36%; height: 6.5%; }
+.sp9  { left: 30%;  bottom: -2.5%; width: 34%; height: 6%;   border-radius: 46% 54% 40% 60% / 80% 66% 34% 20%; }
+.sp10 { left: 62%;  bottom: -2.5%; width: 30%; height: 6.8%; border-radius: 56% 44% 52% 48% / 66% 80% 20% 34%; }
+.sp11 { left: 88%;  bottom: -2.5%; width: 20%; height: 6%; }
+
+/* =========================================
+   VENT DANS LE PARC
+   Traînées claires qui filent, feuilles qui tourbillonnent,
+   arbres qui se balancent.
+========================================= */
+
+/* Traits de vent : fins, peu nombreux, qui filent vers la droite comme les feuilles */
+
+.park-streak {
+    position: absolute;
+    left: -40px;
+    z-index: 10;
+
+    height: 1.3px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(236, 244, 228, 0.5),
+        transparent
+    );
+
+    pointer-events: none;
+    opacity: 0;
+
+    animation: parkStreak var(--streak-duration, 6s) linear infinite;
+}
+
+/* Huit traits, même durée, départs décalés de 0,75 s : il y en a toujours à l'écran */
+.park-streak-1 { top: 12%; width: 90px;  animation-delay: calc(var(--streak-duration, 6s) * 0); }
+.park-streak-2 { top: 26%; width: 60px;  animation-delay: calc(var(--streak-duration, 6s) * -0.125); }
+.park-streak-3 { top: 40%; width: 120px; animation-delay: calc(var(--streak-duration, 6s) * -0.25); }
+.park-streak-4 { top: 54%; width: 70px;  animation-delay: calc(var(--streak-duration, 6s) * -0.375); }
+.park-streak-5 { top: 68%; width: 50px;  animation-delay: calc(var(--streak-duration, 6s) * -0.5); }
+.park-streak-6 { top: 82%; width: 100px; animation-delay: calc(var(--streak-duration, 6s) * -0.625); }
+.park-streak-7 { top: 33%; width: 80px;  animation-delay: calc(var(--streak-duration, 6s) * -0.75); }
+.park-streak-8 { top: 60%; width: 65px;  animation-delay: calc(var(--streak-duration, 6s) * -0.875); }
+
+@keyframes parkStreak {
+    0% {
+        left: -5%;
+        opacity: 0;
+        transform: translateY(0) rotate(0deg);
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    /* Trajectoire ondulée : le trait monte, redescend, remonte... */
+
+    25% {
+        transform: translateY(-14px) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    75% {
+        transform: translateY(14px) rotate(3deg);
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 105%;
+        opacity: 0;
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+.park-leaf {
+    position: absolute;
+    left: -40px;
+    z-index: 10;
+
+    width: 14px;
+    height: 8px;
+
+    border-radius: 50% 0 50% 0;
+    background: #8a6a3a;
+
+    pointer-events: none;
+    opacity: 0;
+
+}
+
+.park-leaf-2 { width: 11px; height: 7px; background: #6f8f4e; }
+.park-leaf-3 { width: 12px; height: 7px; background: #a0784a; }
+.park-leaf-4 { width: 10px; height: 6px; background: #5f7f42; }
+.park-leaf-5 { width: 13px; height: 8px; background: #94703f; }
+
+
+/* Les arbres se balancent doucement, pied fixe */
+
+.park-tree {
+    transform-origin: 50% 100%;
+    animation: parkSway 6s ease-in-out infinite;
+}
+
+.park-tree-2 { animation-delay: -2s; }
+.park-tree-3 { animation-delay: -4s; }
+.park-tree-4 { animation-delay: -1s; animation-duration: 7s; }
+
+@keyframes parkSway {
+    0%,
+    100% {
+        transform: rotate(-1deg);
+    }
+
+    50% {
+        transform: rotate(1.4deg);
+    }
+}

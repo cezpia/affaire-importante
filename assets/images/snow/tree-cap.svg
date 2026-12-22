@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50" preserveAspectRatio="none">
+  <path fill="#b9c8d6" d="M3.3,32 A51,50 0 0 1 96.7,32 Q91,41 84,36 Q77,30 70,37 Q62,43 55,36 Q47,29 40,36 Q33,43 25,35 Q14,29 3.3,32 Z"/>
+  <path fill="#eef3f7" d="M3.3,30 A51,50 0 0 1 96.7,30 Q91,37 84,31 Q77,25 70,32 Q62,38 55,31 Q47,24 40,31 Q33,38 25,30 Q14,24 3.3,30 Z"/>
+  <path fill="#ffffff" opacity="0.7" d="M20,17 Q34,8 52,9 Q38,11 29,20 Q22,22 20,17 Z"/>
+</svg>

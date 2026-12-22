@@ -1,0 +1,571 @@
+/* =========================================
+   HALL DES SALLES : une pièce en perspective. Mur du fond (salles 2, 3 et
+   toilettes), murs latéraux (salles 1 et 4), tapis rouge, mobilier devant.
+========================================= */
+
+.hall-screen-view {
+    display: none;
+
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+
+    container-type: size;
+    overflow: hidden;
+
+    /* Mur du fond : tentures sombres et soubassement */
+    background:
+        linear-gradient(180deg, transparent 0 58cqh, #c79a4b 58cqh 58.8cqh, #1d0d13 58.8cqh),
+        radial-gradient(ellipse at 50% 30%, rgba(255, 205, 130, 0.14), transparent 55%),
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0 12px, transparent 12px 38px),
+        #3b1a27;
+}
+
+.hall-screen-view.visible {
+    display: block;
+    animation: chapterFade 0.8s ease-out;
+}
+
+.hall-room,
+.hall-room > div,
+.hall-props,
+.hall-props > * {
+    position: absolute;
+    pointer-events: none;
+}
+
+.hall-room,
+.hall-props {
+    inset: 0;
+}
+
+.hall-ceiling {
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 12cqh;
+
+    background: linear-gradient(180deg, #0c0710, #1b0f1a);
+    clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
+}
+
+.hall-wall {
+    top: 0;
+    bottom: 0;
+    width: 22%;
+
+    background:
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0 8px, transparent 8px 34px),
+        linear-gradient(var(--to), #2c121d, #1a0a11);
+}
+
+.hall-wall--left {
+    --to: 270deg;
+    left: 0;
+    clip-path: polygon(0 0, 100% 12cqh, 100% calc(100% - 30cqh), 0 calc(100% - 8cqh));
+}
+
+.hall-wall--right {
+    --to: 90deg;
+    right: 0;
+    clip-path: polygon(0 12cqh, 100% 0, 100% calc(100% - 8cqh), 0 calc(100% - 30cqh));
+}
+
+.hall-floor {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 30cqh;
+
+    background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 60%),
+        repeating-conic-gradient(from 90deg at 50% -60%, #2b1c2c 0 4deg, #221622 4deg 8deg);
+    clip-path: polygon(0 22cqh, 22% 0, 78% 0, 100% 22cqh, 100% 100%, 0 100%);
+}
+
+/* Tapis rouge bordé d'or, qui file vers le fond */
+.hall-runner {
+    left: 25%;
+    width: 50%;
+    bottom: 0;
+    height: 30cqh;
+
+    background: linear-gradient(180deg, #4e0f18, #8a1f2b);
+    clip-path: polygon(36% 0, 64% 0, 100% 100%, 0 100%);
+}
+
+.hall-runner::before,
+.hall-runner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: #c79a4b;
+    clip-path: polygon(36% 0, 37% 0, 4% 100%, 2% 100%);
+}
+
+.hall-runner::after {
+    clip-path: polygon(63% 0, 64% 0, 98% 100%, 96% 100%);
+}
+
+/* Suspension au milieu du plafond : tige, abat-jour en laiton et halo */
+.hall-chandelier {
+    left: 50%;
+    top: 0;
+    width: 11cqh;
+    height: 17cqh;
+    transform: translateX(-50%);
+
+    background: linear-gradient(#5c4327, #5c4327) 50% 0 / 3px 70% no-repeat;
+}
+
+.hall-chandelier::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1.5cqh;
+    height: 5cqh;
+
+    background: linear-gradient(90deg, #6b4d24, #d8ae5a 45%, #6b4d24);
+    border-radius: 999px 999px 4px 4px;
+}
+
+.hall-chandelier::after {
+    content: "";
+    position: absolute;
+    left: 25%;
+    right: 25%;
+    bottom: 0;
+    height: 1.5cqh;
+
+    background: #ffe3a3;
+    border-radius: 0 0 999px 999px;
+    box-shadow: 0 8px 45px 20px rgba(255, 205, 120, 0.28);
+}
+
+.hall-column {
+    bottom: 29cqh;
+    width: 2.4%;
+    height: 59cqh;
+
+    background: linear-gradient(90deg, #5c4327, #c79a4b 40%, #4a341d);
+    border-top: 2cqh solid #8a6a32;
+    border-bottom: 2.5cqh solid #8a6a32;
+}
+
+.hall-column--left { left: 41.3%; }
+.hall-column--right { right: 41.3%; }
+
+/* Appliques sur les colonnes */
+.hall-lamp {
+    bottom: 68cqh;
+    width: 3cqh;
+    height: 4cqh;
+
+    background: #ffe3a3;
+    border-radius: 999px 999px 4px 4px;
+    box-shadow: 0 0 30px 12px rgba(255, 205, 120, 0.25);
+}
+
+.hall-lamp--left { left: calc(42.5% - 1.5cqh); }
+.hall-lamp--right { right: calc(42.5% - 1.5cqh); }
+
+.hall-gallery {
+    display: none;
+}
+
+/* ---------- Les portes ---------- */
+
+.hall-door {
+    position: absolute;
+    padding: 0;
+
+    background: none;
+    border: 0;
+    pointer-events: none;
+}
+
+.hall-screen,
+.hall-leaf {
+    position: absolute;
+    left: 0;
+    right: 0;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+}
+
+.hall-door:hover .hall-leaf,
+.hall-door:focus-visible .hall-leaf {
+    filter: brightness(1.6);
+}
+
+.hall-door:focus-visible {
+    outline: none;
+}
+
+/* Nom lu par les lecteurs d'écran */
+.hall-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+/* Double battant capitonné à hublots */
+.hall-leaf {
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+
+    background:
+        linear-gradient(#c79a4b, #c79a4b) 50% 0 / 3px 100% no-repeat,
+        radial-gradient(circle at 25% 36%, #8fb6c9 0 7%, #c79a4b 7.5% 9%, transparent 9.5%),
+        radial-gradient(circle at 75% 36%, #8fb6c9 0 7%, #c79a4b 7.5% 9%, transparent 9.5%),
+        linear-gradient(#e0b25a, #e0b25a) 44% 62% / 4% 12% no-repeat,
+        linear-gradient(#e0b25a, #e0b25a) 56% 62% / 4% 12% no-repeat,
+        linear-gradient(180deg, #7a1f2c, #43101a);
+}
+
+.hall-number {
+    position: absolute;
+    top: 9%;
+    padding: 0 0.45em;
+
+    background: #e0b25a;
+    border-radius: 4px;
+
+    color: #2a1410;
+    font-family: var(--font-title);
+    font-size: clamp(14px, min(2.4cqw, 4cqh), 32px);
+    font-weight: 700;
+}
+
+/* Petit écran au-dessus de chaque porte */
+.hall-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3em;
+    overflow: hidden;
+
+    background: #0b1a27;
+    box-shadow: inset 0 0 0 3px #4a4f58;
+
+    color: #cfe9ff;
+    font-family: var(--font-code);
+    font-size: clamp(8px, min(1.15cqw, 1.9cqh), 15px);
+    line-height: 1.1;
+    text-align: center;
+}
+
+.hall-screen strong {
+    font-family: var(--font-title);
+    text-transform: uppercase;
+}
+
+.hall-status {
+    color: #7dff9a;
+}
+
+/* Mur du fond : salles 2 et 3 */
+.hall-door--back-left,
+.hall-door--back-right {
+    bottom: 30cqh;
+    width: 15%;
+    height: 45cqh;
+}
+
+.hall-door--back-left { left: 24.5%; }
+.hall-door--back-right { right: 24.5%; }
+
+.hall-door--back-left .hall-leaf,
+.hall-door--back-right .hall-leaf {
+    height: 32cqh;
+    border: 4px solid #8a6a32;
+    border-bottom: 0;
+}
+
+.hall-door--back-left .hall-screen,
+.hall-door--back-right .hall-screen {
+    top: 0;
+    height: 11cqh;
+}
+
+/* Murs latéraux : salles 1 et 4, en perspective */
+.hall-door--side-left,
+.hall-door--side-right {
+    bottom: 11.5cqh;
+    width: 14%;
+    height: 70.5cqh;
+}
+
+.hall-door--side-left { left: 3.5%; }
+.hall-door--side-right { right: 3.5%; }
+
+/* Mêmes battants et mêmes écrans qu'au fond, pivotés en 3D pour suivre le mur :
+   hublots, poignées et numéro sont déformés avec la porte. Le point de fuite
+   (transform-origin) est à l'horizon du hall, à 49cqh du bas. */
+.hall-door--side-left :is(.hall-leaf, .hall-screen),
+.hall-door--side-right :is(.hall-leaf, .hall-screen) {
+    width: 17.3cqw;
+}
+
+.hall-door--side-left :is(.hall-leaf, .hall-screen) {
+    left: 0;
+    right: auto;
+    transform: perspective(24.3cqw) rotateY(40deg);
+}
+
+.hall-door--side-right :is(.hall-leaf, .hall-screen) {
+    left: auto;
+    right: 0;
+    transform: perspective(24.3cqw) rotateY(-40deg);
+}
+
+.hall-door--side-left .hall-leaf,
+.hall-door--side-right .hall-leaf {
+    bottom: 8.6cqh;
+    height: 43.6cqh;
+    border: 4px solid #8a6a32;
+    border-bottom: 0;
+    transform-origin: 50% calc(100% - 28.9cqh);
+}
+
+.hall-door--side-left .hall-screen,
+.hall-door--side-right .hall-screen {
+    bottom: 55.2cqh;
+    height: 10.8cqh;
+    transform-origin: 50% calc(100% + 17.7cqh);
+}
+
+/* Toilettes : petite porte au centre du mur du fond */
+.hall-door--toilets {
+    left: 45.5%;
+    bottom: 30cqh;
+    width: 9%;
+    height: 28cqh;
+}
+
+.hall-door--toilets .hall-leaf {
+    height: 100%;
+    align-items: flex-start;
+    padding-top: 18%;
+
+    background:
+        radial-gradient(circle at 84% 58%, #c9ced6 0 4%, transparent 4.5%),
+        linear-gradient(180deg, #2b3a52, #182236);
+    border: 4px solid #6b7486;
+    border-bottom: 0;
+}
+
+.hall-wc {
+    width: 64%;
+    height: auto;
+}
+
+/* ---------- Mobilier ---------- */
+
+/* Potelets dorés et cordons de velours, de part et d'autre du tapis */
+.hall-rope {
+    bottom: 5cqh;
+    width: 7%;
+    height: 16cqh;
+}
+
+.hall-rope--left { left: 26%; }
+.hall-rope--right { right: 26%; }
+
+.hall-rope i {
+    position: absolute;
+    width: 6px;
+    height: 100%;
+
+    background: linear-gradient(90deg, #8a6a32, #f0d590, #8a6a32);
+    border-radius: 6px 6px 0 0;
+}
+
+.hall-rope i::before {
+    content: "";
+    position: absolute;
+    left: -4px;
+    top: -8px;
+    width: 14px;
+    height: 14px;
+
+    background: #e0b25a;
+    border-radius: 50%;
+}
+
+.hall-rope i:first-child { left: 0; }
+.hall-rope i:last-child { right: 0; }
+
+.hall-rope::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 0;
+    height: 45%;
+
+    border-bottom: 7px solid #a3182a;
+    border-radius: 0 0 50% 50%;
+}
+
+/* Banquette de velours, à droite */
+.hall-bench {
+    right: 9%;
+    bottom: 4cqh;
+    width: 16%;
+    height: 10cqh;
+
+    background:
+        linear-gradient(#5a3a22, #5a3a22) 8% 100% / 7% 35% no-repeat,
+        linear-gradient(#5a3a22, #5a3a22) 92% 100% / 7% 35% no-repeat,
+        linear-gradient(180deg, #a83a48, #6a1a28) 0 0 / 100% 70% no-repeat;
+    border-radius: 14px 14px 0 0;
+}
+
+.hall-bin {
+    right: 13%;
+    bottom: 11cqh;
+    width: 5cqh;
+}
+
+.hall-plant {
+    right: 1%;
+    bottom: 2cqh;
+    height: 24cqh;
+}
+
+.hall-message {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 1.5cqh;
+    margin: 0;
+    pointer-events: none;
+
+    color: #f4e7c8;
+    font-style: italic;
+    text-align: center;
+    text-shadow: 0 1px 4px #000, 0 0 8px #000;
+}
+
+.hall-message.is-new {
+    animation: chapterFade 0.4s ease-out;
+}
+
+/* ---------- En hauteur (téléphone) ----------
+   Comme la bibliothèque : le même hall sur deux niveaux, avec une galerie. */
+@container (max-aspect-ratio: 1/1) {
+    .hall-screen-view {
+        background:
+            radial-gradient(ellipse at 50% 30%, rgba(255, 205, 130, 0.14), transparent 60%),
+            repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0 12px, transparent 12px 38px),
+            #3b1a27;
+    }
+
+    .hall-room > .hall-ceiling,
+    .hall-room > .hall-wall,
+    .hall-room > .hall-column,
+    .hall-room > .hall-lamp,
+    .hall-bin {
+        display: none;
+    }
+
+    .hall-chandelier {
+        width: 8cqh;
+        height: 9cqh;
+    }
+
+    .hall-floor {
+        height: 22cqh;
+        clip-path: none;
+    }
+
+    .hall-runner {
+        height: 22cqh;
+    }
+
+    .hall-gallery {
+        display: block;
+        left: 0;
+        right: 0;
+        bottom: 55.5cqh;
+        height: 1.8cqh;
+
+        background: linear-gradient(180deg, #c79a4b, #5c4327);
+        box-shadow: 0 8px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    .hall-screen {
+        font-size: 2.6cqw;
+    }
+
+    .hall-door--side-left,
+    .hall-door--side-right,
+    .hall-door--back-left,
+    .hall-door--back-right {
+        height: 33cqh;
+        width: 36%;
+    }
+
+    .hall-door .hall-leaf {
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: auto;
+        height: 22cqh;
+        transform: none;
+        border: 4px solid #8a6a32;
+        border-bottom: 0;
+    }
+
+    .hall-door .hall-screen {
+        top: 0;
+        bottom: auto;
+        left: 0;
+        right: 0;
+        width: auto;
+        height: 9.5cqh;
+        transform: none;
+    }
+
+    .hall-door .hall-number {
+        top: 7%;
+    }
+
+    /* Galerie : salle 1, toilettes, salle 2 */
+    .hall-door--side-left { left: 2%; bottom: 57.3cqh; width: 34%; }
+    .hall-door--back-left { left: auto; right: 2%; bottom: 57.3cqh; width: 34%; }
+    .hall-door--toilets { left: 39%; bottom: 57.3cqh; width: 22%; height: 22cqh; }
+
+    /* Rez-de-chaussée : salles 3 et 4 */
+    .hall-door--back-right { right: auto; left: 9%; bottom: 22cqh; }
+    .hall-door--side-right { right: 9%; bottom: 22cqh; }
+
+    .hall-rope {
+        bottom: 6cqh;
+        width: 14%;
+        height: 9cqh;
+    }
+
+    .hall-rope--left { left: 6%; }
+    .hall-rope--right { right: 6%; }
+
+    .hall-bench {
+        display: none;
+    }
+
+    .hall-plant {
+        height: 14cqh;
+    }
+
+    .hall-message {
+        bottom: 1cqh;
+    }
+}

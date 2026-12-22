@@ -1,0 +1,153 @@
+/* Les polices (@font-face) sont dans fonts.css, importé avant ce fichier (voir main.css). */
+
+:root {
+    --pink: #ff91c8;
+    --pink-light: #ffd2e9;
+    --purple: #bd9cff;
+    --cream: #fff3dc;
+    --dark: #100d1c;
+    --text: #f9edff;
+    --ink: #39233d;
+    --lilac: #bca0e5;
+    --white: #fff;
+    --cream-panel: #ffe6f2;
+    --plum-title: #a83270;
+    --paper: #fff6fb;
+    --violet: #5a3b70;
+    --shadow-dark: #291d3a;
+    --bg-violet: #21192f;
+    --blue: #2d5bd1;
+    --purple-deep: #382448;
+    --lilac-light: #d8c6e8;
+    --brown-line: #4c3153;
+    --cream-glow: #fff0c9;
+    --popup-bg: #1b1429;
+    --pink-post-it: #f7b8cc;
+    --yellow-post-it: #fff3a0;
+    --font-code: "Courier Prime", monospace;
+    --font-os: "Work Sans", sans-serif;
+    --font-title: "Playfair Display", serif;
+    --font-handwriting: "Just Me Again Down Here", cursive;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Aucun texte ni image ne se sélectionne dans le jeu (pas de menu à l'appui long non plus) */
+* {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+img {
+    -webkit-user-drag: none;
+}
+
+/* Les champs de saisie restent utilisables (iOS bloque la frappe sans cela) */
+input {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+html {
+    min-height: 100%;
+    background: var(--dark);
+}
+
+/* Sur téléphone, un glissement vers le bas ne doit pas actualiser la page */
+html,
+body {
+    overscroll-behavior: none;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(ellipse at 50% 20%, var(--purple-deep) 0%, transparent 60%),
+        var(--dark);
+
+    color: var(--text);
+    font-family: var(--font-code);
+    overflow-x: hidden;
+}
+
+/* Écrans où l'on fait glisser des objets : le navigateur ne défile jamais */
+.trash-search-screen,
+.puzzle-screen {
+    touch-action: none;
+}
+
+button {
+    font: inherit;
+}
+
+button:focus-visible,
+.dialogue:focus-visible {
+    outline: 3px solid var(--cream);
+    outline-offset: 5px;
+}
+
+.game {
+    /* Le jeu occupe tout l'écran (100 % en largeur et en hauteur) :
+       il s'adapte à la forme de l'écran, sans limite de taille. */
+    width: 100%;
+    height: 100svh;
+
+    position: relative;
+    overflow: hidden;
+
+    background: var(--popup-bg);
+
+    box-shadow:
+        0 0 80px rgba(190, 130, 255, 0.12),
+        0 0 0 1px rgba(255, 255, 255, 0.08);
+
+    /* Caché tant que src/js/core/scale.js n'a pas appliqué l'échelle (voir .is-ready) */
+    opacity: 0;
+}
+
+.game.is-ready {
+    opacity: 1;
+    transition: opacity 0.25s ease-out;
+}
+
+.scene {
+    position: relative;
+    min-height: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(19, 13, 31, 0.05) 0%,
+            rgba(19, 13, 31, 0.1) 45%,
+            rgba(19, 13, 31, 0.95) 100%
+        ),
+        radial-gradient(
+            ellipse at 50% 25%,
+            #76518a 0%,
+            #392748 35%,
+            #20172d 75%
+        );
+}
+
+/* =========================================
+   RESPONSIVE (petits écrans)
+========================================= */
+
+@media (max-width: 700px) {
+    .game,
+    .scene {
+        min-height: 100svh;
+    }
+}

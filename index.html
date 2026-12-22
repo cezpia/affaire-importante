@@ -4,11 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Affaire Lilith — Enquête féline</title>
+<title>Une Affaire Importante</title>
 
-<!-- Polices intégrées en base64 dans css/fonts.css : pas de préchargement ni de requête (marche en file://) -->
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Affaire Lilith : un jeu d'enquête féline. Retrouve la chatte disparue de Maiabey.">
+<meta name="theme-color" content="#100d1c">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/css/main.css">
 
 <!-- Sans JavaScript, le jeu ne peut pas démarrer : on évite au moins une page invisible -->
 <noscript><style>.game { opacity: 1; }</style></noscript>
@@ -16,15 +18,15 @@
 
 <body>
 
-<main class="game" aria-label="Affaire Lilith, jeu d'enquête">
+<main class="game" data-text-aria="aria.jeu">
 
     <div class="scene" id="scene">
 
         <!-- Décor du commissariat -->
 
-        <div class="wall-lower" aria-hidden="true"></div>
+        <div class="intro-only wall-lower" aria-hidden="true"></div>
 
-        <div class="window" aria-hidden="true">
+        <div class="intro-only window" aria-hidden="true">
             <!-- La ville au loin, derrière la neige -->
             <svg class="skyline" viewBox="0 0 200 60" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
                 <g fill="#6a4a8c">
@@ -74,27 +76,27 @@
             <div class="snow"></div>
             <div class="moon"></div>
         </div>
-        <div class="window-sill" aria-hidden="true"></div>
+        <div class="intro-only window-sill" aria-hidden="true"></div>
 
         <!-- Horloge (8h : l'heure de la disparition) et tableau d'enquête -->
-        <div class="clock" aria-hidden="true"></div>
-        <div class="board" aria-hidden="true">
+        <div class="intro-only clock" aria-hidden="true"></div>
+        <div class="intro-only board" aria-hidden="true">
             <span class="note note-1"></span>
             <span class="note note-2"></span>
             <span class="note note-3"></span>
         </div>
 
-        <div class="floor" aria-hidden="true"></div>
-        <div class="rug" aria-hidden="true"></div>
-        <div class="desk" aria-hidden="true"></div>
+        <div class="intro-only floor" aria-hidden="true"></div>
+        <div class="intro-only rug" aria-hidden="true"></div>
+        <div class="intro-only desk" aria-hidden="true"></div>
 
-        <div class="lamp" aria-hidden="true">
+        <div class="intro-only lamp" aria-hidden="true">
             <div class="lamp-shade"></div>
             <div class="lamp-stem"></div>
             <div class="lamp-base"></div>
         </div>
 
-        <div class="files" aria-hidden="true">
+        <div class="intro-only files" aria-hidden="true">
             <div class="file"></div>
             <div class="file"></div>
             <div class="file"></div>
@@ -102,26 +104,25 @@
 
         <!-- Interface supérieure -->
 
-        <header class="top-ui">
+        <header class="intro-only top-ui">
             <div class="logo">
-                <h1 data-texte="accueil.titre"></h1>
-                <p data-texte="accueil.sousTitre"></p>
+                <h1 data-text="accueil.titre"></h1>
+                <p data-text="accueil.sousTitre"></p>
             </div>
 
-            <div class="chapter" id="chapterLabel" data-texte-html="chapitres.intro"></div>
+            <div class="chapter" id="chapterLabel" data-text-html="chapitres.intro"></div>
         </header>
 
         <!-- Groupe policier + avis -->
 
-        <div class="character-stage" id="characterStage">
+        <div class="intro-only character-stage" id="characterStage">
 
             <div class="character" id="character">
                 <img
-                    src="images/policier1.png"
-                    data-texte-alt="dialogue.locuteur"
+                    src="assets/images/policier1.webp"
+                    data-text-alt="dialogue.locuteur"
                 >
             </div>
-
 
             <!-- Conteneur : position et rétrécissement -->
             <div class="poster-slot" id="posterSlot">
@@ -130,18 +131,18 @@
                 <article
                     class="poster-event"
                     id="poster"
-                    aria-label="Avis de disparition de Lilith"
+                    data-text-aria="aria.avisDisparition"
                 >
-                    <h2 data-texte="avis.titre"></h2>
+                    <h2 data-text="avis.titre"></h2>
 
                     <img
-                        src="images/chat1.png"
+                        src="assets/images/chat1.webp"
                         alt=""
                     >
 
-                    <div class="poster-name" data-texte="avis.nom"></div>
+                    <div class="poster-name" data-text="avis.nom"></div>
 
-                    <p data-texte-html="avis.texte"></p>
+                    <p data-text-html="avis.texte"></p>
                 </article>
 
             </div>
@@ -151,13 +152,13 @@
         <!-- Boîte de dialogue -->
 
         <section
-            class="dialogue"
+            class="intro-only dialogue"
             id="dialogue"
             tabindex="0"
-            aria-label="Zone de dialogue. Clique pour continuer."
+            data-text-aria="aria.zoneDialogue"
         >
 
-            <div class="speaker" id="speaker" data-texte="dialogue.locuteur"></div>
+            <div class="speaker" id="speaker" data-text="dialogue.locuteur"></div>
 
             <p
                 class="dialogue-text"
@@ -168,13 +169,13 @@
 
             <div class="dialogue-bottom">
 
-                <span class="hint" id="hint" data-texte="indice.continuer"></span>
+                <span class="hint" id="hint" data-text="indice.continuer"></span>
 
                 <button
                     class="next"
                     id="nextButton"
                     type="button"
-                    data-texte="bouton.suivant"
+                    data-text="bouton.suivant"
                 ></button>
 
             </div>
@@ -186,13 +187,13 @@
         <section
             class="chapter-screen transition-screen"
             id="transition"
-            aria-label="Transition"
+            data-text-aria="aria.transition"
         >
             <div class="transition-icon" aria-hidden="true">🚪</div>
 
-            <p class="transition-text" data-texte="transition.texte"></p>
+            <p class="transition-text" data-text="transition.texte"></p>
 
-            <button class="popup-btn transition-btn" id="transitionBtn" type="button" data-texte="transition.bouton"></button>
+            <button class="popup-btn transition-btn" id="transitionBtn" type="button" data-text="transition.bouton"></button>
         </section>
 
         <!-- Partie 1 : appartement de Lilith -->
@@ -200,7 +201,7 @@
         <section
             class="apartment"
             id="apartment"
-            aria-label="Appartement de Lilith"
+            data-text-aria="aria.appartement"
         >
           <div class="apt-stage" id="aptStage">
             <!-- Décor de la pièce : mur, plinthe, sol, tapis, rideaux (sans clic) -->
@@ -209,7 +210,7 @@
             <div class="apt-floor" aria-hidden="true"></div>
             <div class="apt-rug" aria-hidden="true"></div>
 
-            <button class="apt-item apt-frame" type="button" data-item="frame" aria-label="Tableau"></button>
+            <button class="apt-item apt-frame" type="button" data-item="frame" data-text-aria="aria.tableau"></button>
 
             <div class="apt-rod" aria-hidden="true"></div>
             <div class="apt-curtain apt-curtain-left" aria-hidden="true"></div>
@@ -218,10 +219,9 @@
             <!-- Obscurité : au-dessus des meubles (z 5) -->
             <div class="apt-darkness" aria-hidden="true"></div>
 
+            <p class="apt-title" data-text="appartement.titre"></p>
 
-            <p class="apt-title" data-texte="appartement.titre"></p>
-
-            <button class="apt-item apt-shelf" type="button" data-item="shelf" aria-label="Étagère">
+            <button class="apt-item apt-shelf" type="button" data-item="shelf" data-text-aria="aria.etagere">
                 <span class="shelf-books">
                     <span class="shelf-book shelf-flat" style="--l: 0; --w: calc(2.8 * var(--u)); --h: calc(0.9 * var(--u)); --b: 0; --c: #3f6e8c"></span>
                     <span class="shelf-book shelf-flat" style="--l: calc(0.25 * var(--u)); --w: calc(2.4 * var(--u)); --h: calc(0.8 * var(--u)); --b: calc(0.9 * var(--u)); --c: #f2c46d"></span>
@@ -237,13 +237,13 @@
                 <span class="shelf-board"></span>
             </button>
 
-            <button class="apt-item apt-lamp" type="button" data-item="lamp" data-texte-aria="aria.lampeAllumee">
+            <button class="apt-item apt-lamp" type="button" data-item="lamp" data-text-aria="aria.lampeAllumee">
                 <span class="apt-lamp-shade"></span>
                 <span class="apt-lamp-stem"></span>
                 <span class="apt-lamp-base"></span>
             </button>
 
-            <button class="apt-item apt-pc" type="button" data-item="pc" aria-label="Ordinateur">
+            <button class="apt-item apt-pc" type="button" data-item="pc" data-text-aria="aria.ordinateur">
                 <span class="pc-drawers"></span>
                 <span class="pc-panel"></span>
                 <span class="pc-leg"></span>
@@ -259,14 +259,14 @@
             </button>
 
             <!-- Fenêtre : cliquable, placée après l'ordinateur pour passer au-dessus de sa zone -->
-            <button class="apt-item apt-window" type="button" data-item="window" aria-label="Fenêtre">
-                <span class="snow" data-flocons="24"></span>
+            <button class="apt-item apt-window" type="button" data-item="window" data-text-aria="aria.fenetre">
+                <span class="snow" data-flakes="24"></span>
                 <span class="window-moon"></span>
                 <span class="window-bar-v"></span>
                 <span class="window-bar-h"></span>
             </button>
 
-            <button class="apt-item apt-fridge" type="button" data-item="fridge" aria-label="Frigo">
+            <button class="apt-item apt-fridge" type="button" data-item="fridge" data-text-aria="aria.frigo">
                 <span class="fridge-body"></span>
                 <span class="fridge-shine"></span>
                 <span class="fridge-line"></span>
@@ -276,7 +276,7 @@
                 <span class="fridge-magnet fridge-magnet-star"></span>
             </button>
 
-            <button class="apt-item apt-sofa" type="button" data-item="sofa" aria-label="Canapé moelleux">
+            <button class="apt-item apt-sofa" type="button" data-item="sofa" data-text-aria="aria.canape">
                 <span class="sofa-back"></span>
                 <span class="sofa-arm-left"></span>
                 <span class="sofa-arm-right"></span>
@@ -288,36 +288,36 @@
                 <span class="sofa-leg sofa-leg-r"></span>
             </button>
 
-            <button class="apt-item apt-tree" type="button" data-item="tree" aria-label="Sapin de Noël">
+            <button class="apt-item apt-tree" type="button" data-item="tree" data-text-aria="aria.sapin">
                 <svg class="tree-star" viewBox="0 0 100 100" aria-hidden="true">
                     <defs>
-                        <linearGradient id="etoileDegrade" x1="0" y1="0" x2="0" y2="1">
+                        <linearGradient id="starGradient" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0" stop-color="#fff6b0"></stop>
                             <stop offset="1" stop-color="#e0a52a"></stop>
                         </linearGradient>
                     </defs>
-                    <polygon points="50,2 62,36 98,36 69,57 80,92 50,71 20,92 31,57 2,36 38,36" fill="url(#etoileDegrade)"></polygon>
+                    <polygon points="50,2 62,36 98,36 69,57 80,92 50,71 20,92 31,57 2,36 38,36" fill="url(#starGradient)"></polygon>
                 </svg>
                 <span class="tree-tier tree-tier-1"></span>
                 <span class="tree-tier tree-tier-2"></span>
                 <span class="tree-tier tree-tier-3"></span>
-                <span class="tree-bauble bauble-rouge" style="--x: 40%; --y: 19%"></span>
-                <span class="tree-bauble bauble-or" style="--x: 58%; --y: 27%"></span>
-                <span class="tree-bauble bauble-bleu" style="--x: 48%; --y: 34%"></span>
-                <span class="tree-bauble bauble-or" style="--x: 30%; --y: 44%"></span>
-                <span class="tree-bauble bauble-rouge" style="--x: 66%; --y: 40%"></span>
-                <span class="tree-bauble bauble-blanc" style="--x: 52%; --y: 55%"></span>
-                <span class="tree-bauble bauble-bleu" style="--x: 36%; --y: 62%"></span>
-                <span class="tree-bauble bauble-or" style="--x: 60%; --y: 58%"></span>
-                <span class="tree-bauble bauble-rouge" style="--x: 45%; --y: 72%"></span>
-                <span class="tree-bauble bauble-blanc" style="--x: 72%; --y: 75%"></span>
-                <span class="tree-bauble bauble-or" style="--x: 28%; --y: 78%"></span>
+                <span class="tree-bauble bauble-red" style="--x: 40%; --y: 19%"></span>
+                <span class="tree-bauble bauble-gold" style="--x: 58%; --y: 27%"></span>
+                <span class="tree-bauble bauble-blue" style="--x: 48%; --y: 34%"></span>
+                <span class="tree-bauble bauble-gold" style="--x: 30%; --y: 44%"></span>
+                <span class="tree-bauble bauble-red" style="--x: 66%; --y: 40%"></span>
+                <span class="tree-bauble bauble-white" style="--x: 52%; --y: 55%"></span>
+                <span class="tree-bauble bauble-blue" style="--x: 36%; --y: 62%"></span>
+                <span class="tree-bauble bauble-gold" style="--x: 60%; --y: 58%"></span>
+                <span class="tree-bauble bauble-red" style="--x: 45%; --y: 72%"></span>
+                <span class="tree-bauble bauble-white" style="--x: 72%; --y: 75%"></span>
+                <span class="tree-bauble bauble-gold" style="--x: 28%; --y: 78%"></span>
                 <span class="tree-stand"></span>
                 <span class="tree-gift tree-gift-l"></span>
                 <span class="tree-gift tree-gift-r"></span>
             </button>
 
-            <p class="apt-hint" data-texte="appartement.indice"></p>
+            <p class="apt-hint" data-text="appartement.indice"></p>
 
           </div>
             <!-- Popups : au-dessus de toute la pièce (hors du cadre) -->
@@ -332,29 +332,35 @@
                     aria-modal="true"
                     aria-labelledby="popupTitle"
                 >
-                    <button class="popup-close" id="popupClose" type="button" data-texte-aria="aria.fermer">×</button>
+                    <button class="popup-close" id="popupClose" type="button" data-text-aria="aria.fermer">×</button>
 
                     <h3 class="popup-title" id="popupTitle"></h3>
 
                     <p class="popup-text" id="popupText"></p>
 
-                    <div class="postit" id="postit" hidden data-texte-html="popups.frigo.postit"></div>
+                    <div class="postit" id="postit" hidden data-text-html="popups.frigo.postit"></div>
 
                     <div class="paper-note" id="paperNote" hidden></div>
 
                     <form class="pc-form" id="pcForm" hidden>
-                        <label for="pcInput" data-texte="popups.ordinateur.label"></label>
+                        <label for="pcInput" data-text="popups.ordinateur.label"></label>
                         <input
                             id="pcInput"
-                            type="text"
+                            type="search"
+                            name="code-jeu"
                             autocomplete="off"
+                            autocapitalize="none"
+                            autocorrect="off"
+                            data-1p-ignore
+                            data-lpignore="true"
+                            data-bwignore
                             spellcheck="false"
                         >
-                        <p class="pc-error" id="pcError" hidden data-texte="popups.ordinateur.erreur"></p>
-                        <button class="popup-btn" type="submit" data-texte="popups.ordinateur.bouton"></button>
+                        <p class="pc-error" id="pcError" hidden data-text="popups.ordinateur.erreur"></p>
+                        <button class="popup-btn" type="submit" data-text="popups.ordinateur.bouton"></button>
                     </form>
 
-                    <button class="popup-btn" id="popupOk" type="button" data-texte="appartement.fermer"></button>
+                    <button class="popup-btn" id="popupOk" type="button" data-text="appartement.fermer"></button>
                 </div>
             </div>
         </section>
@@ -364,11 +370,11 @@
         <section
             class="loading-screen"
             id="loading"
-            aria-label="Connexion à la session"
+            data-text-aria="aria.connexion"
             hidden
         >
-            <p class="loading-logo" data-texte="os.logo"></p>
-            <p class="loading-title" data-texte="connexion.titre"></p>
+            <p class="loading-logo" data-text="os.logo"></p>
+            <p class="loading-title" data-text="connexion.titre"></p>
 
             <pre class="loading-lines" id="loadingLines"></pre>
 
@@ -383,7 +389,7 @@
         <section
             class="pc-os"
             id="pcOs"
-            aria-label="Ordinateur de Lilith"
+            data-text-aria="aria.ordinateurLilith"
             hidden
         >
             <div class="os-desktop" id="osDesktop">
@@ -391,12 +397,12 @@
                 <div class="os-icons" id="osIcons">
                     <button class="os-icon" type="button" data-app="email">
                         <span class="os-icon-img" aria-hidden="true">📧</span>
-                        <span class="os-icon-label" data-texte="os.icones.email"></span>
+                        <span class="os-icon-label" data-text="os.icones.email"></span>
                     </button>
 
                     <button class="os-icon" type="button" data-app="web">
                         <span class="os-icon-img" aria-hidden="true">🌐</span>
-                        <span class="os-icon-label" data-texte="os.icones.web"></span>
+                        <span class="os-icon-label" data-text="os.icones.web"></span>
                     </button>
                 </div>
 
@@ -404,17 +410,17 @@
 
                 <button class="os-icon os-icon-trash" type="button" data-app="trash">
                     <span class="os-icon-img" aria-hidden="true">🗑️</span>
-                    <span class="os-icon-label" data-texte="os.icones.trash"></span>
+                    <span class="os-icon-label" data-text="os.icones.trash"></span>
                 </button>
 
-                <!-- Fenêtre : Email (contenu rempli par js/pc.js) -->
+                <!-- Fenêtre : Email (contenu rempli par src/js/scenes/pc/email.js) -->
 
                 <div class="os-window" id="win-email" data-app="email" hidden>
                     <div class="os-titlebar">
-                        <span class="os-title" data-texte="os.fenetres.email.titre"></span>
+                        <span class="os-title" data-text="os.fenetres.email.titre"></span>
                         <span class="os-winbtns">
-                            <button class="os-winbtn" type="button" data-min data-texte-aria="aria.reduire">–</button>
-                            <button class="os-winbtn" type="button" data-close data-texte-aria="aria.fermer">×</button>
+                            <button class="os-winbtn" type="button" data-min data-text-aria="aria.reduire">–</button>
+                            <button class="os-winbtn" type="button" data-close data-text-aria="aria.fermer">×</button>
                         </span>
                     </div>
                     <div class="os-body email-layout">
@@ -427,21 +433,21 @@
 
                 <div class="os-window" id="win-trash" data-app="trash" hidden>
                     <div class="os-titlebar">
-                        <span class="os-title" data-texte="os.fenetres.trash.titre"></span>
+                        <span class="os-title" data-text="os.fenetres.trash.titre"></span>
                         <span class="os-winbtns">
-                            <button class="os-winbtn" type="button" data-min data-texte-aria="aria.reduire">–</button>
-                            <button class="os-winbtn" type="button" data-close data-texte-aria="aria.fermer">×</button>
+                            <button class="os-winbtn" type="button" data-min data-text-aria="aria.reduire">–</button>
+                            <button class="os-winbtn" type="button" data-close data-text-aria="aria.fermer">×</button>
                         </span>
                     </div>
                     <div class="os-body">
-                        <p class="trash-status" id="trashStatus" data-texte="os.corbeille.consigne"></p>
+                        <p class="trash-status" id="trashStatus" data-text="os.corbeille.consigne"></p>
                         <ul class="trash-list" id="trashList">
                             <li>
-                                <button class="trash-item" type="button" id="trashSecret" data-texte="os.corbeille.fichier"></button>
+                                <button class="trash-item" type="button" id="trashSecret" data-text="os.corbeille.fichier"></button>
                             </li>
                         </ul>
                         <div class="os-actions">
-                            <button class="popup-btn" type="button" id="restoreBtn" hidden data-texte="os.corbeille.restaurer"></button>
+                            <button class="popup-btn" type="button" id="restoreBtn" hidden data-text="os.corbeille.restaurer"></button>
                         </div>
                     </div>
                 </div>
@@ -450,21 +456,21 @@
 
                 <div class="os-window os-window-web" id="win-web" data-app="web" hidden>
                     <div class="os-titlebar">
-                        <span class="os-title" data-texte="os.fenetres.web.titre"></span>
+                        <span class="os-title" data-text="os.fenetres.web.titre"></span>
                         <span class="os-winbtns">
-                            <button class="os-winbtn" type="button" data-min data-texte-aria="aria.reduire">–</button>
-                            <button class="os-winbtn" type="button" data-close data-texte-aria="aria.fermer">×</button>
+                            <button class="os-winbtn" type="button" data-min data-text-aria="aria.reduire">–</button>
+                            <button class="os-winbtn" type="button" data-close data-text-aria="aria.fermer">×</button>
                         </span>
                     </div>
                     <div class="os-body web-body">
                         <div class="browser-toolbar">
-                            <button class="os-navbtn" id="navBack" type="button" data-texte-aria="aria.precedent">◀</button>
-                            <button class="os-navbtn" id="navHome" type="button" data-texte-aria="aria.accueil">⌂</button>
-                            <div class="browser-addr" id="browserAddr" data-texte="os.adresses.accueil"></div>
-                            <button class="os-navbtn os-navbtn-wide" id="historyBtn" type="button" aria-expanded="false" data-texte="os.navigateur.historique"></button>
+                            <button class="os-navbtn" id="navBack" type="button" data-text-aria="aria.precedent">◀</button>
+                            <button class="os-navbtn" id="navHome" type="button" data-text-aria="aria.accueil">⌂</button>
+                            <div class="browser-addr" id="browserAddr" data-text="os.adresses.accueil"></div>
+                            <button class="os-navbtn os-navbtn-wide" id="historyBtn" type="button" aria-expanded="false" data-text="os.navigateur.historique"></button>
                         </div>
                         <div class="history-panel" id="historyPanel" hidden>
-                            <p class="history-title" data-texte="os.navigateur.titreHistorique"></p>
+                            <p class="history-title" data-text="os.navigateur.titreHistorique"></p>
                             <ul class="history-list" id="historyList"></ul>
                         </div>
                         <div class="web-page" id="webPage"></div>
@@ -475,34 +481,34 @@
 
                 <div class="os-window" id="win-note" data-app="note" hidden>
                     <div class="os-titlebar">
-                        <span class="os-title" data-texte="os.fenetres.note.titre"></span>
+                        <span class="os-title" data-text="os.fenetres.note.titre"></span>
                         <span class="os-winbtns">
-                            <button class="os-winbtn" type="button" data-min data-texte-aria="aria.reduire">–</button>
-                            <button class="os-winbtn" type="button" data-close data-texte-aria="aria.fermer">×</button>
+                            <button class="os-winbtn" type="button" data-min data-text-aria="aria.reduire">–</button>
+                            <button class="os-winbtn" type="button" data-close data-text-aria="aria.fermer">×</button>
                         </span>
                     </div>
                     <div class="os-body">
-                        <pre class="note-text" data-texte="os.note"></pre>
+                        <pre class="note-text" data-text="os.note"></pre>
                     </div>
                 </div>
 
             </div>
 
             <div class="os-taskbar">
-                <span class="os-logo" data-texte="os.logo"></span>
+                <span class="os-logo" data-text="os.logo"></span>
                 <div class="os-tasks" id="osTasks"></div>
                 <span class="os-clock" id="osClock"></span>
             </div>
         </section>
 
-        <!-- Carte : trajet de l'appartement jusqu'au parc (js/carte.js) -->
+        <!-- Carte : trajet de l'appartement jusqu'au parc (src/js/scenes/map/map.js) -->
 
         <section class="map-screen" id="mapScreen">
             <div class="map-frame">
-                <svg id="mapSvg" class="map-svg" viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid slice" role="img" data-texte-aria="carte.aria"></svg>
+                <svg id="mapSvg" class="map-svg" viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid slice" role="img" data-text-aria="carte.aria"></svg>
             </div>
 
-            <div class="map-recherche" data-texte="carte.recherche"></div>
+            <div class="map-search" data-text="carte.recherche"></div>
 
             <div class="map-zoom" aria-hidden="true">
                 <span>+</span>
@@ -510,24 +516,24 @@
             </div>
 
             <div class="map-arrival" id="mapArrival">
-                <p class="map-arrival-texte" data-texte="carte.message"></p>
-                <button class="map-bouton" id="mapBouton" type="button" data-texte="carte.bouton"></button>
+                <p class="map-arrival-text" data-text="carte.message"></p>
+                <button class="map-button" id="mapButton" type="button" data-text="carte.bouton"></button>
             </div>
         </section>
 
-        <!-- Parc : discussion avec Frédéric le pigeon (js/parc.js) -->
+        <!-- Parc : discussion avec Frédéric le pigeon (src/js/scenes/park/park.js) -->
 
-        <section class="park-screen" id="parcScreen" aria-label="Parc des Pigeons">
+        <section class="park-screen" id="parkScreen" data-text-aria="aria.parc">
 
-            <div class="chapter park-chapter" data-texte-html="chapitres.parc"></div>
+            <div class="chapter park-chapter" data-text-html="chapitres.parc"></div>
 
             <!-- Arrière-plan : la ville, derrière les arbres -->
             <div class="park-city" aria-hidden="true">
-                <span class="park-building b1"><span class="park-rdc"></span></span>
-                <span class="park-building b2"><span class="park-rdc"></span></span>
-                <span class="park-building b3"><span class="park-rdc"></span></span>
-                <span class="park-building b4"><span class="park-rdc"></span></span>
-                <span class="park-building b5"><span class="park-rdc"></span></span>
+                <span class="park-building b1"><span class="park-ground-floor"></span></span>
+                <span class="park-building b2"><span class="park-ground-floor"></span></span>
+                <span class="park-building b3"><span class="park-ground-floor"></span></span>
+                <span class="park-building b4"><span class="park-ground-floor"></span></span>
+                <span class="park-building b5"><span class="park-ground-floor"></span></span>
             </div>
 
             <!-- La rue, entre les immeubles et le parc -->
@@ -541,7 +547,29 @@
             <div class="floor" aria-hidden="true"></div>
             <div class="park-path" aria-hidden="true"></div>
 
+            <!-- Neige au sol : plaques arrondies (les chapeaux de neige des arbres, des toits et du banc sont en CSS) -->
+            <div class="park-snow-ground" aria-hidden="true">
+                <span class="snow-patch sp1"></span>
+                <span class="snow-patch sp2"></span>
+                <span class="snow-patch sp3"></span>
+                <span class="snow-patch sp4"></span>
+                <span class="snow-patch sp5"></span>
+                <span class="snow-patch sp6"></span>
+                <span class="snow-patch sp7"></span>
+                <span class="snow-patch sp8"></span>
+                <span class="snow-patch sp9"></span>
+                <span class="snow-patch sp10"></span>
+                <span class="snow-patch sp11"></span>
+            </div>
+
             <div class="park-bench" aria-hidden="true"></div>
+
+            <!-- Poubelle : cliquable une fois le dialogue terminé (src/js/scenes/park/park.js) -->
+            <button class="park-trash" id="parkTrash" type="button" disabled data-text-aria="parc.poubelle.nom">
+            </button>
+
+            <!-- Message discret en bas, affiché quand le dialogue est terminé -->
+            <p class="park-message" data-text="parc.poubelle.message"></p>
 
             <!-- Vent : traînées claires et feuilles qui filent (même principe que la pluie de l'intro) -->
             <span class="park-streak park-streak-1" aria-hidden="true"></span>
@@ -559,52 +587,574 @@
             <span class="park-leaf park-leaf-5" aria-hidden="true"></span>
 
             <div class="park-pigeon">
-                <img src="images/pigeon1.png" data-texte-alt="parc.locuteur" alt="">
+                <img src="assets/images/pigeon1.webp" data-text-alt="parc.locuteur" alt="">
             </div>
 
             <!-- Boîte de dialogue, avec les choix au-dessus -->
-            <div class="parc-boite">
+            <div class="park-box">
 
-                <!-- Les boutons de choix sont créés par js/parc.js -->
-                <div class="parc-choix" id="parcChoix" hidden></div>
+                <!-- Les boutons de choix sont créés par src/js/scenes/park/park.js -->
+                <div class="park-choices" id="parkChoices" hidden></div>
 
                 <section
                     class="dialogue"
-                    id="parcDialogue"
+                    id="parkDialogue"
                     tabindex="0"
-                    aria-label="Zone de dialogue. Clique pour continuer."
+                    data-text-aria="aria.zoneDialogue"
                 >
-                    <div class="speaker" data-texte="parc.locuteur"></div>
+                    <div class="speaker" data-text="parc.locuteur"></div>
 
-                    <p class="dialogue-text" id="parcText" aria-live="polite" aria-atomic="true"></p>
+                    <p class="dialogue-text" id="parkText" aria-live="polite" aria-atomic="true"></p>
 
                     <div class="dialogue-bottom">
-                        <span class="hint" id="parcHint" data-texte="indice.continuer"></span>
+                        <span class="hint" id="parkHint" data-text="indice.continuer"></span>
 
-                        <button class="next" id="parcNext" type="button" data-texte="bouton.suivant"></button>
+                        <button class="next" id="parkNext" type="button" data-text="bouton.suivant"></button>
                     </div>
                 </section>
 
             </div>
         </section>
 
-        <!-- Placeholder : étape 3 (affiché après la connexion au site) -->
+        <!-- Fouille de la poubelle : retrouver les morceaux du papier (src/js/scenes/trashSearch.js) -->
+
+        <section class="trash-search-screen" id="trashSearchScreen" data-text-aria="fouille.aria">
+            <h2 class="trash-search-title" data-text="fouille.titre"></h2>
+            <p class="trash-search-help" data-text="fouille.consigne"></p>
+            <p class="trash-search-counter" id="trashCounter" aria-live="polite"></p>
+
+            <!-- Les déchets et les morceaux cachés sont créés par le JS -->
+            <div class="trash-field" id="trashField"></div>
+
+            <div class="trash-done" id="trashDone" hidden>
+                <p data-text="fouille.termine"></p>
+                <button class="trash-done-button" id="trashDoneButton" type="button" data-text="fouille.bouton"></button>
+            </div>
+        </section>
+
+        <!-- Puzzle : remettre les morceaux du papier en place (src/js/scenes/puzzle.js) -->
+
+        <section class="puzzle-screen" id="puzzleScreen" data-text-aria="puzzle.aria">
+            <h2 class="puzzle-title" data-text="puzzle.titre"></h2>
+            <p class="puzzle-help" data-text="puzzle.consigne"></p>
+
+            <!-- Les morceaux sont créés par le JS -->
+            <div class="puzzle-board" id="puzzleBoard"></div>
+
+            <div class="puzzle-solved" id="puzzleSolved" hidden>
+                <p data-text="puzzle.reussi"></p>
+                <button class="trash-done-button" id="puzzleContinue" type="button" data-text="puzzle.bouton"></button>
+            </div>
+        </section>
+
+        <!-- Judy retourne le papier : le message codé au dos (src/js/scenes/judy.js) -->
+
+        <section class="judy-screen" id="judyScreen" data-text-aria="judy.aria">
+            <img class="judy-character" src="assets/images/policier1.webp" data-text-alt="dialogue.locuteur" alt="">
+
+            <div class="judy-paper" id="judyPaper">
+                <div class="judy-paper-inner">
+                    <!-- Recto : la brochure (dessinée par le JS) ; verso : le message -->
+                    <div class="judy-face" id="judyFront"></div>
+                    <div class="judy-face judy-back"><p data-text="judy.messageCode"></p></div>
+                </div>
+            </div>
+
+            <section class="dialogue" id="judyDialogue" tabindex="0" data-text-aria="aria.zoneDialogue">
+                <div class="speaker" data-text="dialogue.locuteur"></div>
+
+                <p class="dialogue-text" id="judyText" aria-live="polite" aria-atomic="true"></p>
+
+                <div class="dialogue-bottom">
+                    <span class="hint" id="judyHint" data-text="indice.continuer"></span>
+
+                    <button class="next" id="judyNext" type="button" data-text="bouton.suivant"></button>
+                </div>
+            </section>
+        </section>
+
+        <!-- La grande bibliothèque : trouver le bon rayon (src/js/scenes/library.js) -->
+
+        <section class="library-screen" id="libraryScreen" data-text-aria="bibliotheque.aria">
+            <!-- Décor de la pièce (purement visuel) -->
+            <div class="library-room" aria-hidden="true">
+                <div class="library-floor"></div>
+                <div class="library-gallery"></div>
+                <div class="library-window"></div>
+                <div class="library-lamp library-lamp--left"></div>
+                <div class="library-lamp library-lamp--right"></div>
+                <div class="library-rug"></div>
+                <div class="library-ladder"></div>
+                <div class="library-table"><span>📖</span></div>
+            </div>
+
+            <h2 class="library-title" data-text="bibliotheque.titre"></h2>
+
+            <!-- Les meubles (un par rayon) sont créés par le JS -->
+            <div class="library-grid" id="libraryGrid"></div>
+
+            <div class="library-popup" id="libraryPopup" hidden>
+                <div class="library-popup-box" role="dialog" aria-modal="true" aria-labelledby="libraryPopupTitle">
+                    <div class="library-popup-icon" id="libraryPopupIcon" aria-hidden="true"></div>
+                    <h3 id="libraryPopupTitle"></h3>
+                    <p id="libraryPopupText"></p>
+
+                    <div class="library-popup-buttons">
+                        <button class="trash-done-button" id="libraryGo" type="button" data-text="bibliotheque.yAller"></button>
+                        <button class="trash-done-button" id="libraryBack" type="button" data-text="bibliotheque.retour"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gros plan sur l'étagère du décodage et livres ouverts (src/js/scenes/shelf.js) -->
+
+        <section class="shelf-screen" id="shelfScreen" data-text-aria="etagere.aria">
+            <!-- La même plaque que sur le meuble dans la bibliothèque (remplie par le JS) -->
+            <h2 class="shelf-sign" id="shelfSign"></h2>
+
+            <!-- Les planches et les livres sont créés par le JS -->
+            <div class="shelf-planks" id="shelfPlanks"></div>
+
+            <div class="book-popup" id="bookPopup" role="dialog" aria-modal="true" aria-labelledby="bookTitle" hidden>
+                <button class="trash-done-button book-close" id="bookClose" type="button" data-text="etagere.fermer"></button>
+
+                <!-- Les deux pages sont construites par scenes/bookPages.js -->
+                <div class="book-pages" id="bookPages"></div>
+
+                <div class="book-message">
+                    <p data-text="judy.messageCode"></p>
+                </div>
+
+                <form class="book-answer" id="answerForm" autocomplete="off">
+                    <label for="answerInput" data-text="etagere.question"></label>
+                    <input id="answerInput" type="search" name="texte-jeu" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" data-1p-ignore data-lpignore="true" data-bwignore>
+                    <button class="trash-done-button" type="submit" data-text="etagere.valider"></button>
+                    <output id="answerFeedback" aria-live="polite"></output>
+                </form>
+            </div>
+        </section>
+
+        <!-- PLACEHOLDER de développement : écran provisoire affiché après le parc (src/js/scenes/placeholder-dev.js) -->
+
+        <!-- Le message décodé : Judy propose le cinéma (src/js/scenes/decoded.js) -->
+
+        <section class="judy-screen" id="decodedScreen" data-text-aria="messageDecode.aria">
+            <img class="judy-character" src="assets/images/policier1.webp" data-text-alt="dialogue.locuteur" alt="">
+
+            <div class="judy-paper judy-paper--decoded">
+                <div class="judy-face judy-back">
+                    <p data-text="judy.messageCode"></p>
+                    <p class="judy-decoded" data-text="messageDecode.traduction"></p>
+                </div>
+            </div>
+
+            <section class="dialogue" id="decodedDialogue" tabindex="0" data-text-aria="aria.zoneDialogue">
+                <div class="speaker" data-text="dialogue.locuteur"></div>
+
+                <p class="dialogue-text" id="decodedText" aria-live="polite" aria-atomic="true"></p>
+
+                <div class="dialogue-bottom">
+                    <span class="hint" id="decodedHint" data-text="indice.continuer"></span>
+
+                    <button class="next" id="decodedNext" type="button" data-text="bouton.suivant"></button>
+                </div>
+            </section>
+        </section>
+
+        <!-- À la caisse du cinéma : les jumeaux Albert (src/js/scenes/cinema.js) -->
+
+        <section class="cinema-screen" id="cinemaScreen" data-text-aria="cinema.aria">
+            <!-- Dessins réutilisés (non affichés) -->
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+                <defs>
+                    <symbol id="cinemaBucket" viewBox="0 0 60 70">
+                        <circle cx="14" cy="14" r="9" fill="#fff3c4"/>
+                        <circle cx="29" cy="9" r="10" fill="#ffe9a8"/>
+                        <circle cx="45" cy="14" r="9" fill="#fff3c4"/>
+                        <circle cx="22" cy="20" r="8" fill="#ffe08a"/>
+                        <circle cx="38" cy="20" r="8" fill="#fff8dc"/>
+                        <path d="M6 22h48l-6 46H12z" fill="#fff"/>
+                        <path d="M14 22l3 46h-5zM30 22v46h-6l-1-46zM46 22l-3 46h5z" fill="#c8312f"/>
+                        <path d="M6 22h48l-1 5H7z" fill="#a82724"/>
+                    </symbol>
+                </defs>
+            </svg>
+
+            <!-- Mur du hall -->
+            <div class="cinema-wall" aria-hidden="true"></div>
+            <div class="cinema-sign" aria-hidden="true" data-text="cinema.enseigne"></div>
+
+            <!-- Affiche du film de cowboy -->
+            <svg class="cinema-poster" viewBox="0 0 200 300" aria-hidden="true">
+                <defs>
+                    <linearGradient id="posterSky" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#f2c26b"/>
+                        <stop offset="0.55" stop-color="#e2733a"/>
+                        <stop offset="1" stop-color="#8f2f26"/>
+                    </linearGradient>
+                </defs>
+                <rect width="200" height="300" fill="url(#posterSky)"/>
+                <circle cx="100" cy="150" r="52" fill="#ffe7a3" opacity="0.85"/>
+                <path d="M0 230l30-30 22 18 30-40 30 36 24-22 28 34 36-26v100H0z" fill="#5b1f1b"/>
+                <!-- Bandoulières de munitions (derrière le buste) -->
+                <!-- Cheveux blond clair, fins : derrière le corps et le visage -->
+                <g transform="translate(0 16)">
+                <path d="M77 150C74 172 76 194 83 206L117 206C124 194 126 172 123 150z" fill="#f3dc8e"/>
+                <path d="M78 156C76 174 78 192 84 204M122 156C124 174 122 192 116 204" fill="none" stroke="#dcb65a" stroke-width="1.4" stroke-linecap="round"/>
+                </g>
+                <!-- Corps tout en noir -->
+                <path d="M56 300c0-48 12-92 44-92s44 44 44 92z" fill="#17171b"/>
+                <path d="M76 222.8L130 300L112 300L64 231.2z" fill="#2b2b32"/>
+                <path d="M124 222.8L70 300L88 300L136 231.2z" fill="#2b2b32"/>
+                <g fill="#8f949e" stroke="#5b5f68" stroke-width="0.6">
+                    <rect x="74.9" y="232.4" width="4" height="9" rx="1" transform="rotate(55.1 76.9 236.9)"/><rect x="83.0" y="244.0" width="4" height="9" rx="1" transform="rotate(55.1 85.0 248.5)"/><rect x="91.2" y="255.7" width="4" height="9" rx="1" transform="rotate(55.1 93.2 260.2)"/><rect x="99.3" y="267.3" width="4" height="9" rx="1" transform="rotate(55.1 101.3 271.8)"/><rect x="107.4" y="278.9" width="4" height="9" rx="1" transform="rotate(55.1 109.4 283.4)"/><rect x="114.9" y="289.7" width="4" height="9" rx="1" transform="rotate(55.1 116.9 294.2)"/>
+                    <rect x="121.1" y="232.4" width="4" height="9" rx="1" transform="rotate(124.9 123.1 236.9)"/><rect x="113.0" y="244.0" width="4" height="9" rx="1" transform="rotate(124.9 115.0 248.5)"/><rect x="104.8" y="255.7" width="4" height="9" rx="1" transform="rotate(124.9 106.8 260.2)"/><rect x="96.7" y="267.3" width="4" height="9" rx="1" transform="rotate(124.9 98.7 271.8)"/><rect x="88.6" y="278.9" width="4" height="9" rx="1" transform="rotate(124.9 90.6 283.4)"/><rect x="81.1" y="289.7" width="4" height="9" rx="1" transform="rotate(124.9 83.1 294.2)"/>
+                </g>
+                <g transform="translate(0 16)">
+                <!-- Visage plus fin -->
+                <path d="M81 156C81 150 88 146 100 146S119 150 119 156V172C119 188 111 196 100 196S81 188 81 172z" fill="#efc09a"/>
+                <path d="M81 156C81 150 88 146 100 146S119 150 119 156V159H81z" fill="#f3dc8e"/>
+                <!-- Ombre du chapeau sur le haut du visage -->
+                <path d="M82 152h36v11q-18 3-36 0z" fill="#7a4a2c" opacity="0.35"/>
+                <!-- Yeux : deux simples points noirs -->
+                <circle cx="91" cy="164" r="2.4" fill="#17110e"/>
+                <circle cx="109" cy="164" r="2.4" fill="#17110e"/>
+                <!-- Mèches fines sur les tempes -->
+                <g fill="none" stroke-linecap="round">
+                    <path d="M82 151C79 163 80 175 85 184" stroke="#f3dc8e" stroke-width="2.4"/>
+                    <path d="M118 151C121 163 120 175 115 184" stroke="#f3dc8e" stroke-width="2.4"/>
+                    <path d="M83 153C81 163 82 172 85 179M117 153C119 163 118 172 115 179" stroke="#fbeeb5" stroke-width="0.9"/>
+                </g>
+                <!-- Bandana noir sur le bas du visage -->
+                <path d="M79 171q21 7 42 0l-1 15-20 20-20-20z" fill="#2a2a33"/>
+                <path d="M79 171q21 7 42 0" fill="none" stroke="#3d3d49" stroke-width="2"/>
+                <g fill="#c9c9d4"><circle cx="91" cy="182" r="1.4"/><circle cx="100" cy="187" r="1.4"/><circle cx="109" cy="182" r="1.4"/><circle cx="100" cy="198" r="1.4"/><circle cx="95" cy="192" r="1.2"/><circle cx="105" cy="192" r="1.2"/></g>
+                <!-- Chapeau noir -->
+                <g transform="translate(100 154) scale(0.68) translate(-100 -154)">
+                <!-- Couronne arrondie, pincée au centre ; bord large relevé sur les côtés -->
+                <path d="M72 152C69 130 73 112 82 105Q92 114 100 112Q108 114 118 105C127 112 131 130 128 152z" fill="#17171b"/>
+                <path d="M100 112Q99 128 100 150" fill="none" stroke="#0b0b0e" stroke-width="2"/>
+                <path d="M82 105Q92 114 100 112" fill="none" stroke="#3a3a44" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M118 105Q108 114 100 112" fill="none" stroke="#2c2c35" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M71 140Q100 146 129 140L128.5 148Q100 154 71.5 148z" fill="#3a3a44"/>
+                <path d="M44 138Q50 156 100 157Q150 156 156 138Q146 150 126 150L74 150Q54 150 44 138z" fill="#101014"/>
+                <path d="M52 146Q70 154 100 154" fill="none" stroke="#3a3a44" stroke-width="1.2" stroke-linecap="round"/>
+                </g>
+                <!-- Tresse fine sur l'épaule -->
+                <g fill="#f3dc8e" stroke="#cfa94a" stroke-width="0.9">
+                    <ellipse cx="123.5" cy="200" rx="3.6" ry="4.8" transform="rotate(-22 123.5 200)"/>
+                    <ellipse cx="125.5" cy="208" rx="3.6" ry="4.8" transform="rotate(22 125.5 208)"/>
+                    <ellipse cx="124.5" cy="216" rx="3.5" ry="4.7" transform="rotate(-22 124.5 216)"/>
+                    <ellipse cx="126" cy="224" rx="3.4" ry="4.6" transform="rotate(22 126 224)"/>
+                    <ellipse cx="125" cy="232" rx="3.3" ry="4.5" transform="rotate(-22 125 232)"/>
+                    <ellipse cx="126" cy="240" rx="3.2" ry="4.4" transform="rotate(22 126 240)"/>
+                    <path d="M123.5 244.5q2.5 9 5 0z"/>
+                </g>
+                <rect x="123" y="243" width="6" height="2.8" rx="1" fill="#a3262a"/>
+                </g>
+                <!-- Textes -->
+                <text x="100" y="40" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="23" letter-spacing="2.5" fill="#6e1b12" stroke="#1c0a06" stroke-width="1.2" paint-order="stroke" stroke-linejoin="round" data-text="cinema.affiche.prenom"></text>
+                <text x="100" y="66" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="23" letter-spacing="2.5" fill="#6e1b12" stroke="#1c0a06" stroke-width="1.2" paint-order="stroke" stroke-linejoin="round" data-text="cinema.affiche.nom"></text>
+                <text x="100" y="282" text-anchor="middle" font-family="Courier Prime, monospace" font-size="10" fill="#ffe9a8" data-text="cinema.affiche.realisation"></text>
+                <text x="100" y="294" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="12" fill="#fff" data-text="cinema.affiche.realisateur"></text>
+            </svg>
+
+            <!-- Machine à pop-corn derrière la caisse -->
+            <div class="cinema-menu" aria-hidden="true">
+                <span data-text="cinema.popcorn.enseigne"></span>
+                <strong data-text="cinema.popcorn.prix"></strong>
+            </div>
+
+            <svg class="cinema-machine" viewBox="0 0 120 200" aria-hidden="true">
+                <path d="M14 30L60 6l46 24z" fill="#c8312f"/>
+                <rect x="14" y="30" width="92" height="102" fill="#f6f1e3" fill-opacity="0.35" stroke="#e8d9b8" stroke-width="4"/>
+                <g fill="#fff3c4">
+                    <circle cx="34" cy="116" r="10"/><circle cx="54" cy="118" r="11"/><circle cx="76" cy="116" r="10"/><circle cx="92" cy="118" r="9"/>
+                    <circle cx="44" cy="100" r="10" fill="#ffe08a"/><circle cx="66" cy="102" r="10"/><circle cx="84" cy="100" r="9" fill="#ffe08a"/>
+                    <circle cx="52" cy="84" r="9"/><circle cx="72" cy="86" r="9" fill="#ffe08a"/><circle cx="62" cy="70" r="8"/>
+                </g>
+                <rect x="8" y="132" width="104" height="62" fill="#b32622"/>
+                <rect x="8" y="132" width="104" height="8" fill="#e0b25a"/>
+                <circle cx="60" cy="166" r="12" fill="#ffd26a"/>
+            </svg>
+
+            <!-- Sol du hall -->
+            <div class="cinema-floor" aria-hidden="true"></div>
+
+            <!-- Jumeaux derrière le comptoir -->
+            <div class="cinema-albert cinema-albert-1">
+                <img src="assets/images/axolot1.webp" data-text-alt="cinema.albert" alt="">
+                <span class="cinema-moustache" aria-hidden="true"></span>
+            </div>
+
+            <div class="cinema-albert cinema-albert-2">
+                <img src="assets/images/axolot1.webp" data-text-alt="cinema.albert" alt="">
+                <span class="cinema-moustache" aria-hidden="true"></span>
+            </div>
+
+            <!-- Comptoir : caisse enregistreuse et seaux de pop-corn en vente -->
+            <div class="cinema-counter" aria-hidden="true"></div>
+
+            <svg class="cinema-bucket cinema-bucket-1" viewBox="0 0 60 70" aria-hidden="true"><use href="#cinemaBucket"/></svg>
+            <svg class="cinema-bucket cinema-bucket-2" viewBox="0 0 60 70" aria-hidden="true"><use href="#cinemaBucket"/></svg>
+            <svg class="cinema-bucket cinema-bucket-3" viewBox="0 0 60 70" aria-hidden="true"><use href="#cinemaBucket"/></svg>
+
+            <svg class="cinema-register" viewBox="0 0 90 70" aria-hidden="true">
+                <rect x="6" y="32" width="78" height="34" rx="4" fill="#3c4048" stroke="#1d1f24" stroke-width="3"/>
+                <rect x="14" y="6" width="44" height="26" rx="3" fill="#1f2a22" stroke="#1d1f24" stroke-width="3"/>
+                <text x="36" y="25" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="14" fill="#7dff9a" data-text="cinema.popcorn.prix"></text>
+                <g fill="#c9ced6"><rect x="14" y="40" width="10" height="7"/><rect x="28" y="40" width="10" height="7"/><rect x="42" y="40" width="10" height="7"/><rect x="14" y="52" width="10" height="7"/><rect x="28" y="52" width="10" height="7"/><rect x="42" y="52" width="10" height="7"/></g>
+                <rect x="60" y="40" width="18" height="19" fill="#d9a94a"/>
+            </svg>
+
+            <!-- Grille-pain donné par Judy -->
+            <svg class="cinema-toaster" viewBox="0 32 140 78" aria-hidden="true">
+                <defs>
+                    <linearGradient id="toasterChrome" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#f4f6fa"/>
+                        <stop offset="0.45" stop-color="#bfc6d2"/>
+                        <stop offset="1" stop-color="#7d8594"/>
+                    </linearGradient>
+                </defs>
+                <!-- Corps chromé -->
+                <rect x="8" y="38" width="124" height="62" rx="20" fill="url(#toasterChrome)" stroke="#4a4f58" stroke-width="4"/>
+                <rect x="14" y="36" width="112" height="10" rx="5" fill="#2b2e35"/>
+                <path d="M22 54q40-8 96 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+                <!-- Bouton et levier -->
+                <circle cx="108" cy="78" r="8" fill="#d9534f" stroke="#4a4f58" stroke-width="3"/>
+                <circle cx="106" cy="76" r="2.5" fill="#fff" opacity="0.7"/>
+                <rect x="124" y="58" width="12" height="8" rx="3" fill="#2b2e35"/>
+                <rect x="24" y="72" width="44" height="8" rx="4" fill="#9aa2b0" opacity="0.7"/>
+                <!-- Pieds -->
+                <rect x="20" y="100" width="22" height="8" rx="3" fill="#2b2e35"/>
+                <rect x="98" y="100" width="22" height="8" rx="3" fill="#2b2e35"/>
+            </svg>
+
+            <!-- Les deux moustaches, posées sur le comptoir par Judy -->
+            <span class="cinema-prop-moustache cinema-prop-moustache-1" aria-hidden="true"></span>
+            <span class="cinema-prop-moustache cinema-prop-moustache-2" aria-hidden="true"></span>
+
+            <img class="cinema-judy" src="assets/images/policier1.webp" data-text-alt="dialogue.locuteur" alt="">
+
+            <section class="dialogue" id="cinemaDialogue" tabindex="0" data-text-aria="aria.zoneDialogue">
+                <div class="speaker" data-text="cinema.albert"></div>
+
+                <p class="dialogue-text" id="cinemaText" aria-live="polite" aria-atomic="true"></p>
+
+                <div class="dialogue-bottom">
+                    <span class="hint" id="cinemaHint" data-text="indice.continuer"></span>
+
+                    <button class="next" id="cinemaNext" type="button" data-text="bouton.suivant"></button>
+                </div>
+            </section>
+        </section>
+
+        <!-- Hall des salles : une vraie pièce (murs, tapis, portes 1 à 4, toilettes) -->
+        <section class="hall-screen-view" id="hallScreen" data-text-aria="hall.aria">
+            <!-- Décor (purement visuel) -->
+            <div class="hall-room" aria-hidden="true">
+                <div class="hall-ceiling"></div>
+                <div class="hall-wall hall-wall--left"></div>
+                <div class="hall-wall hall-wall--right"></div>
+                <div class="hall-floor"></div>
+                <div class="hall-runner"></div>
+                <div class="hall-gallery"></div>
+                <div class="hall-column hall-column--left"></div>
+                <div class="hall-column hall-column--right"></div>
+                <div class="hall-lamp hall-lamp--left"></div>
+                <div class="hall-lamp hall-lamp--right"></div>
+                <div class="hall-chandelier"></div>
+            </div>
+
+            <button class="hall-door hall-door--side-left" type="button" data-room="1">
+                <span class="hall-screen">
+                    <strong data-text="hall.film"></strong>
+                    <span class="hall-status" data-text="hall.diffusion"></span>
+                </span>
+                <span class="hall-leaf"><span class="hall-number">1</span></span>
+                <span class="hall-sr" data-text="hall.salles.1"></span>
+            </button>
+            <button class="hall-door hall-door--back-left" type="button" data-room="2">
+                <span class="hall-screen">
+                    <strong data-text="hall.film"></strong>
+                    <span class="hall-status" data-text="hall.diffusion"></span>
+                </span>
+                <span class="hall-leaf"><span class="hall-number">2</span></span>
+                <span class="hall-sr" data-text="hall.salles.2"></span>
+            </button>
+            <button class="hall-door hall-door--toilets" type="button" data-room="toilets">
+                <span class="hall-leaf">
+                    <svg class="hall-wc" viewBox="0 0 48 32" aria-hidden="true">
+                        <g fill="#f4e7c8">
+                            <circle cx="12" cy="5" r="4"/><path d="M6 11h12v11h-3v9h-6v-9H6z"/>
+                            <circle cx="36" cy="5" r="4"/><path d="M33 11h6l5 14h-5v6h-6v-6h-5z"/>
+                            <rect x="23.4" y="2" width="1.2" height="29"/>
+                        </g>
+                    </svg>
+                </span>
+                <span class="hall-sr" data-text="hall.toilettes"></span>
+            </button>
+            <button class="hall-door hall-door--back-right" type="button" data-room="3">
+                <span class="hall-screen">
+                    <strong data-text="hall.film"></strong>
+                    <span class="hall-status" data-text="hall.diffusion"></span>
+                </span>
+                <span class="hall-leaf"><span class="hall-number">3</span></span>
+                <span class="hall-sr" data-text="hall.salles.3"></span>
+            </button>
+            <button class="hall-door hall-door--side-right" type="button" data-room="4">
+                <span class="hall-screen">
+                    <strong data-text="hall.film"></strong>
+                    <span class="hall-status" data-text="hall.diffusion"></span>
+                </span>
+                <span class="hall-leaf"><span class="hall-number">4</span></span>
+                <span class="hall-sr" data-text="hall.salles.4"></span>
+            </button>
+
+            <!-- Mobilier du premier plan -->
+            <div class="hall-props" aria-hidden="true">
+                <div class="hall-rope hall-rope--left"><i></i><i></i></div>
+                <div class="hall-rope hall-rope--right"><i></i><i></i></div>
+                <div class="hall-bench"></div>
+                <svg class="hall-bin" viewBox="0 0 60 70"><use href="#hallBucket"/></svg>
+                <svg class="hall-plant" viewBox="0 0 80 120">
+                    <g fill="#3f7a52">
+                        <path d="M40 82C10 70 4 40 8 22c20 10 32 34 34 56z"/>
+                        <path d="M40 82c30-12 36-40 33-58-20 10-31 34-33 56z"/>
+                        <path d="M40 84C26 56 30 22 41 4c13 20 13 52 1 80z" fill="#4f9364"/>
+                    </g>
+                    <path d="M20 80h40l-6 38H26z" fill="#a0653c"/><rect x="17" y="76" width="46" height="9" rx="2" fill="#b97a4b"/>
+                </svg>
+                <svg width="0" height="0">
+                    <symbol id="hallBucket" viewBox="0 0 60 70">
+                        <circle cx="16" cy="18" r="9" fill="#e8dcae"/><circle cx="31" cy="12" r="10" fill="#ddcb8c"/><circle cx="45" cy="18" r="9" fill="#e8dcae"/>
+                        <path d="M6 22h48l-6 46H12z" fill="#e8e2d8"/>
+                        <path d="M14 22l3 46h-5zM30 22v46h-6l-1-46zM46 22l-3 46h5z" fill="#a12a29"/>
+                    </symbol>
+                </svg>
+            </div>
+
+            <p class="hall-message" id="hallMessage" aria-live="polite" data-text="hall.consigne"></p>
+        </section>
+
+        <!-- Salle 3, vue depuis le fond : écran, sièges, sortie de secours -->
+        <section class="theater-screen" id="theaterScreen" data-text-aria="salle.aria">
+            <!-- Décor de la salle (purement visuel) -->
+            <div class="theater-decor" aria-hidden="true">
+                <div class="theater-ceiling"></div>
+                <div class="theater-wall theater-wall--left"></div>
+                <div class="theater-wall theater-wall--right"></div>
+                <div class="theater-sconce theater-sconce--left"></div>
+                <div class="theater-sconce theater-sconce--right"></div>
+                <div class="theater-floor"></div>
+                <div class="theater-aisle"></div>
+            </div>
+
+            <!-- L'écran, ses rideaux et le bord de la scène -->
+            <div class="theater-stage">
+                <div class="theater-movie">
+                    <img id="theaterMovie" data-src="assets/images/projected_movie.gif" data-text-alt="salle.film" alt="">
+                </div>
+                <div class="theater-curtain theater-curtain--left" aria-hidden="true"></div>
+                <div class="theater-curtain theater-curtain--right" aria-hidden="true"></div>
+                <div class="theater-valance" aria-hidden="true"></div>
+                <div class="theater-apron" aria-hidden="true"></div>
+            </div>
+
+            <div class="theater-beam" id="theaterBeam" aria-hidden="true"></div>
+
+            <button class="theater-exit" id="theaterExit" type="button" data-text-aria="salle.sortie">
+                <svg class="theater-exit-sign" viewBox="0 0 64 32" aria-hidden="true">
+                    <rect width="64" height="32" rx="2" fill="#12804a"/>
+                    <!-- Flèche vers la porte -->
+                    <path d="M5 14h11v-5l9 7-9 7v-5H5z" fill="#fff"/>
+                    <!-- Porte ouverte et personnage qui court -->
+                    <rect x="35" y="3" width="23" height="26" fill="#fff"/>
+                    <g stroke="#12804a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                        <path d="M45 11l-3 9"/>
+                        <path d="M45 12l-6-1-3 4M45 12l4 4 4 0"/>
+                        <path d="M42 20l6 3v5M42 20l-3 5-6 1"/>
+                    </g>
+                    <circle cx="49" cy="8" r="2.8" fill="#12804a"/>
+                </svg>
+                <span class="theater-exit-door" aria-hidden="true"></span>
+            </button>
+
+            <!-- Les rangées de sièges sont créées par theater.js -->
+            <div class="theater-seats" id="theaterSeats" aria-hidden="true"></div>
+        </section>
+
+        <!-- Derrière la sortie de secours : l'escalier -->
+        <section class="metro-screen" id="stairsScreen" data-text-aria="escalier.aria">
+            <svg class="metro-art" id="stairsArt" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+            <button class="stairs-button" id="stairsButton" type="button" data-text-aria="escalier.descendre"></button>
+            <p class="metro-caption" id="stairsCaption"></p>
+        </section>
+
+        <!-- La station de métro abandonnée (dessin : stationArt.js) -->
+        <section class="metro-screen" id="stationScreen" data-text-aria="station.aria">
+            <svg class="metro-art" id="stationArt" preserveAspectRatio="xMidYMid slice"></svg>
+            <p class="metro-caption" id="stationCaption" aria-live="polite"></p>
+            <div class="metro-popup" id="stationPopup" role="dialog" aria-labelledby="stationPopupText" hidden>
+                <p id="stationPopupText" data-text="station.porte.texte"></p>
+                <div class="metro-popup-actions">
+                    <button class="popup-btn" id="stationForce" type="button" data-text="station.porte.forcer"></button>
+                    <button class="popup-btn" id="stationBack" type="button" data-text="station.porte.retour"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- La salle de contrôle (dessin : controlArt.js) et le puzzle des aiguillages -->
+        <section class="metro-screen" id="controlScreen" data-text-aria="controle.aria">
+            <svg class="metro-art" id="controlArt" preserveAspectRatio="xMidYMid slice"></svg>
+            <p class="metro-caption" id="controlCaption" aria-live="polite"></p>
+            <div class="switch-overlay" id="switchOverlay" role="dialog" data-text-aria="controle.pupitre" hidden>
+                <div class="switch-panel">
+                    <div class="switch-screen">
+                        <svg class="network" id="networkMap" viewBox="0 0 400 300" aria-hidden="true"></svg>
+                    </div>
+                    <p class="switch-status" id="switchStatus" aria-live="polite"></p>
+                    <div class="switch-buttons" id="switchButtons"></div>
+                    <div class="switch-actions">
+                        <button class="popup-btn" id="switchReset" type="button" data-text="controle.reinitialiser"></button>
+                        <button class="popup-btn" id="switchClose" type="button" data-text="controle.retour"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Le trajet en métro (dessin : rideArt.js) et le hamster contrôleur -->
+        <section class="metro-screen ride-screen" id="rideScreen" data-text-aria="rame.aria">
+            <svg class="metro-art" id="rideArt" preserveAspectRatio="xMidYMid slice"></svg>
+            <img class="ride-hamster" id="rideHamster" src="assets/images/hamster1.webp" data-text-alt="rame.noms.hamster" alt="">
+            <p class="metro-caption" id="rideCaption" aria-live="polite"></p>
+            <section class="dialogue" id="rideDialogue" tabindex="0" data-text-aria="aria.zoneDialogue" hidden>
+                <div class="speaker"></div>
+                <p class="dialogue-text" id="rideText" aria-live="polite" aria-atomic="true"></p>
+                <div class="dialogue-bottom">
+                    <span class="hint" id="rideHint"></span>
+                    <button class="next" id="rideNext" type="button" data-text="bouton.suivant"></button>
+                    <button class="popup-btn" id="ridePay" type="button" data-text="rame.payer" hidden></button>
+                </div>
+            </section>
+        </section>
 
         <section
             class="chapter-screen"
-            id="chapterOne"
-            aria-labelledby="chapterOneTitle"
+            id="devPlaceholderScreen"
+            aria-labelledby="devPlaceholderTitle"
         >
             <div class="chapter-icon" aria-hidden="true">
                 🏙️
             </div>
 
-            <h2 id="chapterOneTitle" tabindex="-1" data-texte-html="etapeTrois.titre"></h2>
+            <h2 id="devPlaceholderTitle" tabindex="-1" data-text-html="placeholderDev.titre"></h2>
 
-            <p data-texte="etapeTrois.texte"></p>
+            <p data-text="placeholderDev.texte"></p>
 
             <p>
-                <strong data-texte="etapeTrois.suite"></strong>
+                <strong data-text="placeholderDev.suite"></strong>
             </p>
         </section>
 
@@ -612,12 +1162,7 @@
 
 </main>
 
-<script src="js/textes.js"></script>
-<script src="js/apartment.js"></script>
-<script src="js/pc.js"></script>
-<script src="js/carte.js"></script>
-<script src="js/parc.js"></script>
-<script src="js/main.js"></script>
+<script type="module" src="src/js/main.js"></script>
 
 </body>
 </html>
