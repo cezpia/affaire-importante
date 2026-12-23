@@ -196,6 +196,42 @@
             <button class="popup-btn transition-btn" id="transitionBtn" type="button" data-text="transition.bouton"></button>
         </section>
 
+        <!-- Sauvegarde : le dossier au retour, le choix des chapitres -->
+
+        <section class="save-screen" id="resumeScreen" data-text-aria="reprise.aria">
+            <div class="case-folder">
+                <p class="case-tab" data-text="reprise.onglet"></p>
+                <span class="case-stamp" id="resumeStamp"></span>
+
+                <figure class="case-photo">
+                    <img src="assets/images/chat2.webp" data-text-alt="avis.nom" alt="">
+                    <figcaption data-text="avis.nom"></figcaption>
+                </figure>
+
+                <div class="case-body">
+                    <h2 data-text="reprise.titre"></h2>
+                    <p data-text="reprise.texte"></p>
+                    <p class="case-where" data-text="reprise.ou"></p>
+                    <p class="case-chapter" id="resumeChapter"></p>
+                    <div class="case-progress" id="resumeBar" aria-hidden="true"></div>
+                    <p class="case-count" id="resumeCount"></p>
+                </div>
+
+                <div class="case-actions">
+                    <button class="save-button save-button--main" id="resumeContinue" type="button" data-text="reprise.continuer"></button>
+                    <button class="save-button" id="resumeChapters" type="button" data-text="reprise.chapitre"></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="save-screen chapters-screen" id="chaptersScreen" data-text-aria="sommaire.aria">
+            <h2 data-text="sommaire.titre"></h2>
+            <p class="chapters-subtitle" data-text="sommaire.sousTitre"></p>
+            <div class="chapters-list" id="chaptersList"></div>
+            <button class="save-button" id="chaptersBack" type="button" data-text="sommaire.retour"></button>
+            <button class="chapters-erase" id="chaptersErase" type="button" data-text="sommaire.effacer"></button>
+        </section>
+
         <!-- Partie 1 : appartement de Lilith -->
 
         <section
@@ -1234,7 +1270,7 @@
                 <p class="end-credits" data-text="qg.fin.credits"></p>
                 <div class="end-actions">
                     <button class="popup-btn" id="endChoice" type="button" data-text="qg.fin.choix"></button>
-                    <button class="popup-btn" id="endRestart" type="button" data-text="qg.fin.recommencer"></button>
+                    <button class="popup-btn" id="endChapters" type="button" data-text="qg.fin.chapitres"></button>
                 </div>
             </div>
         </section>

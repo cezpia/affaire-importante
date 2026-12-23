@@ -37,6 +37,15 @@ export function createTrashApp({ onRestore }) {
             return;
         }
 
+        restore();
+    });
+
+    /** Sort le fichier de la corbeille (sans effet s'il l'est déjà). */
+    function restore() {
+        if (restored) {
+            return;
+        }
+
         restored = true;
 
         restoreButton.hidden = true;
@@ -44,5 +53,7 @@ export function createTrashApp({ onRestore }) {
         status.textContent = t("os.corbeille.restaure");
 
         onRestore();
-    });
+    }
+
+    return { restore };
 }

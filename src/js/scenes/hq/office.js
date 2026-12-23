@@ -19,8 +19,9 @@ const SIGN_MS = 3400;    // le stylo doré signe la carte, sur le bureau
 /**
  * @param {object} options
  * @param {(result: { joined: boolean, name?: string }) => void} options.onEnd
+ * @param {() => void} options.onChoice Appelé quand le choix final s'affiche.
  */
-export function createOfficeScene({ onEnd }) {
+export function createOfficeScene({ onEnd, onChoice }) {
     const screen = byId("officeScreen");
     const choice = byId("officeChoice");
     const form = byId("officeForm");
@@ -64,6 +65,7 @@ export function createOfficeScene({ onEnd }) {
     }
 
     function ask() {
+        onChoice();
         choice.hidden = false;
         choice.focus();   // aucune réponse présélectionnée
     }

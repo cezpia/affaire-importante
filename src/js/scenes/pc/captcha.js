@@ -29,7 +29,7 @@ function shuffled(list) {
     return copy;
 }
 
-export function createCaptcha() {
+export function createCaptcha({ onVerified: onSuccessOnce } = {}) {
     const site = TEXTES.os.site;
     const texts = site.defi;
 
@@ -84,6 +84,7 @@ export function createCaptcha() {
 
             if (correct) {
                 verified = true;
+                onSuccessOnce?.();
                 close();
                 onSuccess();
                 return;
@@ -186,6 +187,10 @@ export function createCaptcha() {
     return {
         createWidget,
         close,
+        /** Partie reprise : le captcha avait déjà été réussi. */
+        restore() {
+            verified = true;
+        },
         reset,
         get verified() {
             return verified;

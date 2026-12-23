@@ -592,4 +592,8 @@ Bon, moi faut que j'y aille, j'ai plein de trucs à faire : des miettes à inspe
 
 **FIN — Un jeu réalisé par Cezpia**
 
-*Boutons : « Revenir au choix » / « Recommencer le jeu ».*
+*Boutons : « Revenir au choix » / « Revenir à un chapitre » (liste des chapitres).*
+
+## Retour dans le jeu
+
+*La progression est sauvegardée. Une fois le premier chapitre fini, à la visite suivante on choisit : « Continuer l'enquête » ou « Chapitres » (seuls les chapitres déjà atteints s'ouvrent, les autres sont scellés). Dans les chapitres, « Effacer la sauvegarde » demande un second clic.*

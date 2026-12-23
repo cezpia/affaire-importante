@@ -17,8 +17,9 @@ const CLOCK_REFRESH_MS = 30000;
 /**
  * @param {object} options
  * @param {() => void} options.onLeave Appelé quand le joueur quitte le PC (vers la carte).
+ * @param {(flag: "captcha"|"fileRestored") => void} options.onProgress À sauvegarder.
  */
-export function createPcScene({ onLeave }) {
+export function createPcScene({ onLeave, onProgress }) {
     const root = byId("pcOs");
     const desktop = byId("osDesktop");
     const icons = byId("osIcons");
@@ -26,7 +27,7 @@ export function createPcScene({ onLeave }) {
 
     const windows = createWindowManager({ desktop, taskbar: byId("osTasks") });
     const email = createEmailApp();
-    const browser = createBrowserApp({ onEnterPark: onLeave });
+    const browser = createBrowserApp({ onEnterPark: onLeave, onCaptcha: () => onProgress("captcha") });
 
     let selectedIcon = null;
     let clockTimer = null;
@@ -72,7 +73,12 @@ export function createPcScene({ onLeave }) {
         bindIcon(icon);
     }
 
-    createTrashApp({ onRestore: addSecretFileIcon });
+    const trash = createTrashApp({
+        onRestore() {
+            addSecretFileIcon();
+            onProgress("fileRestored");
+        }
+    });
 
     /* ---------- Horloge ---------- */
 
@@ -86,6 +92,16 @@ export function createPcScene({ onLeave }) {
 
     return {
         resetCaptcha: browser.resetCaptcha,
+        /** Partie reprise : remet ce qui avait été accompli sur le PC. */
+        restore(flags) {
+            if (flags.captcha) {
+                browser.restoreCaptcha();
+            }
+
+            if (flags.fileRestored) {
+                trash.restore();
+            }
+        },
         open() {
             root.hidden = false;
 
@@ -98,6 +114,7 @@ export function createPcScene({ onLeave }) {
         },
         close() {
             clearInterval(clockTimer);
+            browser.close();
             root.hidden = true;
         }
     };

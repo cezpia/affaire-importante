@@ -137,9 +137,14 @@ export function createIntroScene({ onFinish }) {
         scene.classList.add("chapter-mode");
     }
 
-    function finish() {
+    /** Intro terminée ou sautée (partie reprise) : le commissariat laisse la place. */
+    function skip() {
         close();
         chapterLabel.innerHTML = t("chapitres.partie1");
+    }
+
+    function finish() {
+        skip();
         onFinish();
     }
 
@@ -159,5 +164,5 @@ export function createIntroScene({ onFinish }) {
         }
     });
 
-    return { open, close };
+    return { open, close, skip };
 }

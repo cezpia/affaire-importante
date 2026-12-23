@@ -13,8 +13,9 @@ import { createSwitchPuzzle } from "./switchPuzzle.js";
 /**
  * @param {object} options
  * @param {() => void} options.onLeave Appelé quand on sort, la rame appelée.
+ * @param {() => void} options.onSolved Appelé dès que la rame est appelée.
  */
-export function createControlScene({ onLeave }) {
+export function createControlScene({ onLeave, onSolved }) {
     const screen = byId("controlScreen");
     const art = byId("controlArt");
     const caption = byId("controlCaption");
@@ -23,7 +24,15 @@ export function createControlScene({ onLeave }) {
     let puzzle = null;
     let room = null;
 
-    puzzle = createSwitchPuzzle({ onChange: () => room?.redraw() });
+    puzzle = createSwitchPuzzle({
+        onChange() {
+            room?.redraw();
+
+            if (puzzle?.solved) {
+                onSolved();
+            }
+        }
+    });
     room = fitSvg(screen, art, (width, height) => drawControlRoom(width, height, puzzle));
     puzzle.reset();
 

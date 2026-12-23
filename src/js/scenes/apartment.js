@@ -63,6 +63,7 @@ export function createApartmentScene({ onUnlock }) {
 
     // Meuble cliqué : la popup part de sa position et grossit
     let originButton = null;
+    let openTimer = null;
 
     const canOpenImmediately = window.matchMedia("(hover: hover)").matches;
     const openDelay = canOpenImmediately ? 0 : TOUCH_OPEN_DELAY_MS;
@@ -212,7 +213,8 @@ export function createApartmentScene({ onUnlock }) {
             if (openDelay === 0) {
                 openObject(item);
             } else {
-                setTimeout(function() {
+                clearTimeout(openTimer);
+                openTimer = setTimeout(function() {
                     openObject(item);
                 }, openDelay);
             }
@@ -263,6 +265,7 @@ export function createApartmentScene({ onUnlock }) {
             updateRoomUnit();
         },
         close() {
+            clearTimeout(openTimer);
             closePopup();
             apartment.classList.remove("visible");
         }

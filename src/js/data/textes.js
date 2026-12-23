@@ -88,6 +88,45 @@ export const TEXTES = {
         missionCommence: "La mission commence !"
     },
 
+    /* ---------- Retour dans le jeu (une partie est sauvegardée) ---------- */
+
+    reprise: {
+        aria: "Reprendre la partie",
+        onglet: "AFFAIRE LILITH",
+        tampon: "EN COURS",
+        tamponClos: "CLASSÉE",
+        titre: "Te revoilà !",
+        texte: "Ton dossier est resté ouvert sur le bureau.",
+        ou: "Tu en étais à",
+        avancement: "Chapitres débloqués : {n} sur {total}",
+        continuer: "CONTINUER L'ENQUÊTE ▶",
+        chapitre: "CHAPITRES"
+    },
+
+    // Le choix des chapitres (au retour, et depuis l'écran de fin)
+    sommaire: {
+        aria: "Choix du chapitre",
+        titre: "Les dossiers",
+        sousTitre: "Rouvre un chapitre déjà exploré.",
+        retour: "RETOUR",
+        ici: "ICI",
+        secret: "???",
+        effacer: "Effacer la sauvegarde",
+        confirmer: "SÛR ? CLIQUE ENCORE",
+        verrouille: "Chapitre pas encore débloqué",
+        noms: {
+            intro: "Le bureau de police",
+            appartement: "L'appartement",
+            pc: "L'ordinateur de Lilith",
+            parc: "Le parc des Pigeons",
+            bibliotheque: "La bibliothèque",
+            cinema: "Le cinéma",
+            metro: "La station abandonnée",
+            qg: "L'infiltration",
+            direction: "La direction"
+        }
+    },
+
     /* ---------- Accueil (haut de l'écran) ---------- */
 
     accueil: {
@@ -1008,7 +1047,7 @@ export const TEXTES = {
             mot: "FIN",
             credits: "Un jeu réalisé par Cezpia",
             choix: "REVENIR AU CHOIX",
-            recommencer: "RECOMMENCER LE JEU"
+            chapitres: "REVENIR À UN CHAPITRE"
         }
     }
 };

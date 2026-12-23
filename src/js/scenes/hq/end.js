@@ -15,8 +15,9 @@ const STIFFNESS = 600;  // raideur du ressort : plus c'est haut, plus c'est vif
 /**
  * @param {object} options
  * @param {() => void} options.onBackToChoice
+ * @param {() => void} options.onChapters
  */
-export function createEndScene({ onBackToChoice }) {
+export function createEndScene({ onBackToChoice, onChapters }) {
     const screen = byId("endScreen");
     const card = byId("endCard");
 
@@ -100,7 +101,7 @@ export function createEndScene({ onBackToChoice }) {
     }
 
     byId("endChoice").addEventListener("click", onBackToChoice);
-    byId("endRestart").addEventListener("click", () => window.location.reload());
+    byId("endChapters").addEventListener("click", onChapters);
 
     /** @param {{ joined?: boolean, name?: string }} [result] */
     function open(result = {}) {

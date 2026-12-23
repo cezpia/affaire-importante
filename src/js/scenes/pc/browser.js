@@ -17,7 +17,7 @@ const GATE_KEYWORD = "pigeon";
  * @param {object} options
  * @param {() => void} options.onEnterPark Appelé au clic sur "Y ALLER" (page Emplacement).
  */
-export function createBrowserApp({ onEnterPark }) {
+export function createBrowserApp({ onEnterPark, onCaptcha }) {
     const webPage = byId("webPage");
     const address = byId("browserAddr");
     const historyButton = byId("historyBtn");
@@ -30,7 +30,7 @@ export function createBrowserApp({ onEnterPark }) {
     let pageStack = [];
 
     // Gardé pour toute la partie : un captcha réussi le reste
-    const captcha = createCaptcha();
+    const captcha = createCaptcha({ onVerified: onCaptcha });
 
     /* ---------- Navigation ---------- */
 
@@ -331,5 +331,5 @@ export function createBrowserApp({ onEnterPark }) {
         displayPage(previous.name, previous.data);
     });
 
-    return { reset, resetCaptcha: captcha.reset };
+    return { reset, close: captcha.close, resetCaptcha: captcha.reset, restoreCaptcha: captcha.restore };
 }
