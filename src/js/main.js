@@ -254,11 +254,17 @@ const chapters = createChaptersScene({
     }
 });
 
-// Outils locaux facultatifs : le dossier dev/ n'est pas versionné, le jeu s'en passe
-import("./dev/devtools.js").then(
-    (dev) => dev.installDevTools({ go, scenes: { intro, transition, apartment, loading, pc, map, park, trashSearch, puzzle, judy, library, shelf, decoded, cinema, hall, theater, stairs, station, control, ride, infiltration, capture, office, end, resume, chapters } }),
-    () => {}
-);
+// Outils locaux facultatifs : le dossier dev/ n'est pas versionné, le jeu s'en
+// passe. On ne le cherche que depuis cet ordinateur ou le réseau de la maison :
+// en ligne il n'existe pas, et le demander afficherait une erreur dans la console.
+const LOCAL_HOSTS = /^(localhost|127\.0\.0\.1|\[::1\]|10\..*|192\.168\..*|172\.(1[6-9]|2\d|3[01])\..*)$/;
+
+if (LOCAL_HOSTS.test(window.location.hostname)) {
+    import("./dev/devtools.js").then(
+        (dev) => dev.installDevTools({ go, scenes: { intro, transition, apartment, loading, pc, map, park, trashSearch, puzzle, judy, library, shelf, decoded, cinema, hall, theater, stairs, station, control, ride, infiltration, capture, office, end, resume, chapters } }),
+        () => {}
+    );
+}
 
 const jump = takeJump();
 
