@@ -5,7 +5,7 @@
  * décrit l'enchaînement. Chaque scène expose `open()` / `close()` et reçoit
  * en paramètre ce qu'elle doit appeler quand elle est terminée.
  *
- *   intro -> transition -> appartement -> connexion -> PC -> carte -> parc -> fouille de la poubelle -> puzzle -> Judy -> carte -> bibliothèque -> étagère du décodage -> message décodé -> carte (trajet "cinema") -> cinéma (les Albert) -> hall des salles -> salle 3 -> escalier -> station abandonnée -> salle de contrôle -> métro à quai -> trajet en métro (hamster contrôleur) -> placeholder (dev)
+ *   intro -> transition -> appartement -> connexion -> PC -> carte -> parc -> fouille de la poubelle -> puzzle -> Judy -> carte -> bibliothèque -> étagère du décodage -> message décodé -> carte (trajet "cinema") -> cinéma (les Albert) -> hall des salles -> salle 3 -> escalier -> station abandonnée -> salle de contrôle -> métro à quai -> trajet en métro (hamster contrôleur) -> QG -> écran de fin
  */
 
 import { applyTexts } from "./core/i18n.js";
@@ -15,6 +15,10 @@ import { createApartmentScene } from "./scenes/apartment.js";
 import { createCinemaScene } from "./scenes/cinema.js";
 import { createControlScene } from "./scenes/metro/control.js";
 import { createRideScene } from "./scenes/metro/ride.js";
+import { createCaptureScene } from "./scenes/hq/capture.js";
+import { createEndScene } from "./scenes/hq/end.js";
+import { createInfiltrationScene } from "./scenes/hq/infiltration.js";
+import { createOfficeScene } from "./scenes/hq/office.js";
 import { createStairsScene } from "./scenes/metro/stairs.js";
 import { createStationScene } from "./scenes/metro/station.js";
 import { createDecodedScene } from "./scenes/decoded.js";
@@ -26,7 +30,6 @@ import { createLoadingScene } from "./scenes/loading.js";
 import { createMapScene } from "./scenes/map/map.js";
 import { createParkScene } from "./scenes/park/park.js";
 import { createPcScene } from "./scenes/pc/index.js";
-import { createDevPlaceholderScene } from "./scenes/placeholder-dev.js";
 import { createPuzzleScene } from "./scenes/puzzle.js";
 import { createShelfScene } from "./scenes/shelf.js";
 import { createTheaterScene } from "./scenes/theater.js";
@@ -42,8 +45,6 @@ initScale();
 // de la suivante pour savoir où aller quand elle se termine.
 
 // PLACEHOLDER de développement : à remplacer par la vraie suite de l'histoire
-const devPlaceholder = createDevPlaceholderScene();
-
 const control = createControlScene({
     onLeave() {
         control.close();
@@ -51,10 +52,38 @@ const control = createControlScene({
     }
 });
 
+const end = createEndScene({
+    onBackToChoice() {
+        end.close();
+        office.open({ atChoice: true });
+    }
+});
+
+const office = createOfficeScene({
+    onEnd(result) {
+        office.close();
+        end.open(result);
+    }
+});
+
+const capture = createCaptureScene({
+    onArrived() {
+        capture.close();
+        office.open();
+    }
+});
+
+const infiltration = createInfiltrationScene({
+    onCaught() {
+        infiltration.close();
+        capture.open();
+    }
+});
+
 const ride = createRideScene({
     onExit() {
         ride.close();
-        devPlaceholder.open();
+        infiltration.open();
     }
 });
 
@@ -197,7 +226,7 @@ const intro = createIntroScene({
 
 // Outils locaux facultatifs : le dossier dev/ n'est pas versionné, le jeu s'en passe
 import("./dev/devtools.js").then(
-    (dev) => dev.installDevTools({ intro, transition, apartment, loading, pc, map, park, trashSearch, puzzle, judy, library, shelf, decoded, cinema, hall, theater, stairs, station, control, ride, devPlaceholder }),
+    (dev) => dev.installDevTools({ intro, transition, apartment, loading, pc, map, park, trashSearch, puzzle, judy, library, shelf, decoded, cinema, hall, theater, stairs, station, control, ride, infiltration, capture, office, end }),
     () => {}
 );
 

@@ -84,9 +84,13 @@ function electricBoard([x, y, w, h]) {
         }
     }
 
-    [["#e2574c", 0.2], ["#e9b949", 0.35], ["#59d985", 0.5]].forEach(function([color, k]) {
+    // La rouge et la jaune sont éteintes ; la verte clignote, avec son halo
+    [["#4a2326", 0.2], ["#4d4022", 0.35], ["#1f4a31", 0.5]].forEach(function([color, k]) {
         svg += `<circle cx="${x + w * k}" cy="${y + h * 0.84}" r="${w * 0.04}" fill="${color}"/>`;
     });
+
+    const green = `cx="${x + w * 0.5}" cy="${y + h * 0.84}"`;
+    svg += `<g class="metro-board-led" fill="#59d985"><circle ${green} r="${w * 0.085}" opacity="0.3"/><circle ${green} r="${w * 0.04}"/></g>`;
 
     const cx = x + w * 0.5;
     const cy = y + h * 0.17;

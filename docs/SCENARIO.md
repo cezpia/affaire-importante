@@ -34,14 +34,14 @@ Lilith, le chat de Maiabey, a disparuuuuuuuuuuuuuuuuu !
 > **AVIS DE DISPARITION**
 > *[photo de Lilith]*
 > **LILITH**
-> Disparue mystérieusement.
+> Disparue ce matin. **Enlèvement probable.**
 > Si vous l'apercevez, contactez le Sergent Judy.
 
 **SERGENT JUDY**
 Voici l'avis de disparition !
 
 **SERGENT JUDY**
-Elle a disparu ce matin vers 8h.
+Elle a disparu ce matin vers 8h. C'est probablement un enlèvement !
 
 *L'avis se réduit et se range sur le côté. Le sergent revient au centre de la scène.*
 
@@ -319,16 +319,13 @@ Okay ma vie, je vais te le chercher de suite !
 Ménaaan ? Toi ici ? Wsh ça va bien ou quoi ?
 
 **BOSS DU PARC**
-Lilith ? La petite chatte ? Gros, je l'ai vue passer par ici, super tôt ce matin ! Même mes potes dormaient encore, c'est dire.
+Lilith ? La petite chatte ? Gros, je l'ai vue ce matin, et elle avait pas l'air bien.
 
 **BOSS DU PARC**
-Elle avait rencard avec un écureuil. Un écureuil, hein. Pas du tout louche, bien sûr.
+Un écureuil à lunettes noires l'a coincée contre le banc. Il lui a filé un papier : « Tu viens, ou ton humain va le regretter. »
 
 **BOSS DU PARC**
-Il lui a filé un papier, puis il a décampé en mode ninja. Même pas un « bonne journée », quel malpoli.
-
-**BOSS DU PARC**
-Elle a lu le papier, elle l'a déchiré en mille morceaux et BAM, direct dans cette poubelle ! Même pas visé, la star.
+Elle tremblait. Elle a déchiré le papier en mille morceaux, direct dans cette poubelle, et elle est partie la tête basse.
 
 **BOSS DU PARC**
 Bon, moi faut que j'y aille, j'ai plein de trucs à faire : des miettes à inspecter, des pigeonnes à draguer... Fouille la poubelle, ciao !
@@ -450,8 +447,11 @@ Bon, moi faut que j'y aille, j'ai plein de trucs à faire : des miettes à inspe
 >
 > **ALBERT** Mais merciiii ! Regarde comme je suis beau !
 > **ALBERT** Très beau ! Et moi, regarde, pareil !
-> **ALBERT** Marché conclu. Alors, voilà ce qu'on sait sur Lilith...
-> **ALBERT** On l'a vue passer par la sortie de secours de la salle 3 !
+> **ALBERT** Marché conclu. Ce midi, elle attendait devant la salle 3.
+> **ALBERT** Deux costauds en imper sont arrivés. Ils l'ont mise dans un grand sac.
+> **ALBERT** Un sac qui criait « Lâchez-moi ! ».
+> **ALBERT** Et hop, par la sortie de secours de la salle 3 !
+> **SERGENT JUDY** Plus aucun doute, cher collègue. C'est bien un enlèvement !
 
 *Bouton [CONTINUER].*
 
@@ -517,13 +517,79 @@ Bon, moi faut que j'y aille, j'ai plein de trucs à faire : des miettes à inspe
 
 ---
 
-## SCÈNE 18 — PLACEHOLDER DE DÉVELOPPEMENT (écran provisoire, à remplacer par la suite)
+## SCÈNE 18 — INT. QG : L'INFILTRATION
 
-> **ÉTAPE 5**
-> **MESSAGE DÉCODÉ**
->
-> Lilith n'a qu'à bien se tenir, l'enquête avance.
->
-> *Suite de l'enquête bientôt disponible...*
+*Faux mini-jeu : une course dans le couloir du QG (gardes en costume, chariots à bagages, tables de service, aspirateurs robots ; croquettes à ramasser). On saute, on glisse, on change de couloir. Impossible à gagner sans que le joueur le sache : vers 20 % du trajet, les passages alternent trop vite d'un bord à l'autre. On finit « ATTRAPÉ ! ».*
 
-**FIN DU CHAPITRE**
+## SCÈNE 19 — LA CAPTURE
+
+*Cezpia, un garde énorme en costume, barre le couloir.*
+
+> **CEZPIA** Halte ! Les visites, c'est sur rendez-vous.
+> **TOI** Raté... Un garde. Un très, très gros garde.
+> **CEZPIA** Moi, c'est Cezpia. Sécurité de la Mafiabey. Et toi, tu vas venir avec moi.
+> **CEZPIA** Bouge pas, je te mets le sac. C'est la procédure.
+
+*Le sac tombe.*
+
+> **TOI** Je ne vois plus rien. Ça sent la patate.
+> **TOI** Des pas... Un ascenseur... Une porte qui grince...
+> **CEZPIA** Chef ? Je vous ai ramené un truc qui rampait dans le couloir.
+
+## SCÈNE 20 — LE BUREAU DE LA DIRECTION
+
+*Cezpia retire le sac. Un bureau impressionnant ; le grand fauteuil est retourné.*
+
+> **???** Alors, c'est toi qui fouilles partout depuis ce matin.
+> **???** Les poubelles, la bibliothèque, le cinéma... Tu n'as reculé devant rien.
+> **???** Pas même devant une amende de 70 €.
+> **TOI** Cette voix... Qui est dans ce fauteuil ?
+
+*Le fauteuil pivote : c'est Lilith.*
+
+> **TOI** Lilith ?! Non... Je n'en crois pas mes yeux.
+> **TOI** C'est toi, le boss de la Mafiabey ?!
+> **LILITH** Je préfère le terme de « directrice générale des affaires opérationnelles ». « Boss », ça manque de professionnalisme.
+> **LILITH** La disparition, l'enlèvement, les indices, le métro... Tout ceci était un test. Organisé par mes soins.
+> **LILITH** Je voulais évaluer tes compétences. Et tu as réussi.
+> **LILITH** Ton profil intéresse beaucoup la Mafiabey. Nous souhaiterions te recruter.
+> **LILITH** Au programme : espionnage, enlèvements, braquages...
+> **LILITH** Et, à terme, la prise de contrôle du monde. Avec tickets restaurant.
+> **LILITH** Alors ? Réfléchis bien. C'est la décision la plus importante de ta carrière.
+
+**LE CHOIX DÉCISIF** : **[ Comptez sur moi. Vive la Mafiabey ! ]** / **[ Désolé, mais je préfère rester du bon côté de la loi. ]**
+
+*Accepter :*
+
+> **LILITH** Excellent choix. Il me faut juste ton nom, pour établir ta carte de membre.
+>
+
+*Une fois le nom donné, un stylo doré signe sur le bureau.*
+
+*Le joueur tape son nom.*
+
+*Refuser :*
+
+> **LILITH** Ah. Quel dommage. Un profil si prometteur...
+> **LILITH** Tu comprendras que je ne peux pas te laisser repartir avec tout ce que tu sais.
+> **LILITH** Merci pour ta candidature. Nous ne la conserverons pas.
+
+*Lilith sort un revolver, le pointe vers nous et tire. Flash blanc.*
+
+---
+
+## SCÈNE 21 — L'ÉCRAN DE FIN
+
+*Si le joueur a accepté : sa carte de membre.*
+
+> **BIENVENUE DANS LA FAMILLE**
+> Affaire classée... à ta façon. Lilith compte sur toi, (nom). Le monde n'a qu'à bien se tenir.
+
+*Si le joueur a refusé : du sang coule sur l'écran.*
+
+> **ÉLIMINÉ**
+> Tu as voulu rester du bon côté de la loi. Le revolver de Lilith, lui, n'était pas de ton côté.
+
+**FIN — Un jeu réalisé par Cezpia**
+
+*Boutons : « Revenir au choix » / « Recommencer le jeu ».*

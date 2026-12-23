@@ -81,7 +81,7 @@ export function drawNetwork(switches, solved, train) {
         }
     });
 
-    svg += label(36, 222, texts.arrivee) + label(364, 222, texts.issue);
+    svg += label(36, 222, texts.finArrivee) + label(364, 222, texts.issue);
     svg += `<path d="M370 243l10 -8l-10 -8" class="net-arrow"/><path d="M34 243l10 -8l-10 -8" class="net-arrow"/>`;
 
     SWITCHES.forEach(function(node, i) {

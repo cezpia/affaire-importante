@@ -735,7 +735,6 @@
             </div>
         </section>
 
-        <!-- PLACEHOLDER de développement : écran provisoire affiché après le parc (src/js/scenes/placeholder-dev.js) -->
 
         <!-- Le message décodé : Judy propose le cinéma (src/js/scenes/decoded.js) -->
 
@@ -1140,22 +1139,104 @@
             </section>
         </section>
 
-        <section
-            class="chapter-screen"
-            id="devPlaceholderScreen"
-            aria-labelledby="devPlaceholderTitle"
-        >
-            <div class="chapter-icon" aria-hidden="true">
-                🏙️
+        <!-- Le QG : faux mini-jeu, capture par Cezpia, bureau de la direction -->
+        <section class="hq-screen" id="infiltrationScreen" tabindex="-1" data-text-aria="qg.infiltration.aria">
+            <canvas class="hq-art" id="infiltrationCanvas"></canvas>
+            <div class="infiltration-hud" id="infiltrationHud" hidden>
+                <div class="infiltration-row">
+                    <span data-text="qg.infiltration.progression"></span>
+                    <span class="infiltration-score" id="infiltrationScore"></span>
+                    <span class="infiltration-lives" id="infiltrationLives"></span>
+                </div>
+                <div class="infiltration-track"><div class="infiltration-bar" id="infiltrationBar"></div></div>
             </div>
+            <p class="infiltration-message" id="infiltrationMessage" aria-live="assertive"></p>
+            <div class="hq-panel" id="infiltrationIntro">
+                <h2 data-text="qg.infiltration.titre"></h2>
+                <p data-text="qg.infiltration.consigne"></p>
+                <button class="popup-btn" id="infiltrationStart" type="button" data-text="qg.infiltration.commencer"></button>
+            </div>
+        </section>
 
-            <h2 id="devPlaceholderTitle" tabindex="-1" data-text-html="placeholderDev.titre"></h2>
+        <section class="hq-screen" id="captureScreen" data-text-aria="qg.capture.aria">
+            <svg class="hq-art" id="captureArt" preserveAspectRatio="xMidYMid slice"></svg>
+            <div class="hq-sack" aria-hidden="true"></div>
+            <section class="dialogue" id="captureDialogue" tabindex="0" data-text-aria="aria.zoneDialogue" hidden>
+                <div class="speaker"></div>
+                <p class="dialogue-text" aria-live="polite" aria-atomic="true"></p>
+                <div class="dialogue-bottom">
+                    <span class="hint"></span>
+                    <button class="next" type="button" data-text="bouton.suivant"></button>
+                </div>
+            </section>
+        </section>
 
-            <p data-text="placeholderDev.texte"></p>
+        <!-- Le flash du coup de feu : reste affiché pendant le passage à l'écran de fin -->
+        <div class="shot-flash" id="shotFlash" aria-hidden="true"></div>
 
-            <p>
-                <strong data-text="placeholderDev.suite"></strong>
-            </p>
+        <section class="hq-screen" id="officeScreen" data-text-aria="qg.bureau.aria">
+            <svg class="hq-art" id="officeArt" preserveAspectRatio="xMidYMid slice"></svg>
+            <div class="hq-sack" aria-hidden="true"></div>
+            <section class="dialogue" id="officeDialogue" tabindex="0" data-text-aria="aria.zoneDialogue" hidden>
+                <div class="speaker"></div>
+                <p class="dialogue-text" aria-live="polite" aria-atomic="true"></p>
+                <div class="dialogue-bottom">
+                    <span class="hint"></span>
+                    <button class="next" type="button" data-text="bouton.suivant"></button>
+                </div>
+            </section>
+            <div class="office-choice" id="officeChoice" tabindex="-1" role="dialog" aria-labelledby="officeChoiceTitle" hidden>
+                <h2 id="officeChoiceTitle" data-text="qg.bureau.choix.titre"></h2>
+                <div class="office-answers">
+                    <button class="office-answer office-answer--yes" id="officeAccept" type="button" data-text="qg.bureau.choix.oui"></button>
+                    <button class="office-answer office-answer--no" id="officeRefuse" type="button" data-text="qg.bureau.choix.non"></button>
+                </div>
+            </div>
+            <form class="hq-panel" id="officeForm" hidden>
+                <h2 data-text="qg.bureau.formulaire.titre"></h2>
+                <p><label for="officeName" data-text="qg.bureau.formulaire.label"></label></p>
+                <input class="office-input" id="officeName" type="text" maxlength="24" autocomplete="off">
+                <button class="popup-btn" type="submit" data-text="qg.bureau.formulaire.valider"></button>
+            </form>
+        </section>
+
+        <!-- L'écran de fin (fond dessiné par endArt.js) -->
+        <section class="hq-screen end-screen" id="endScreen" data-text-aria="qg.fin.aria">
+            <svg class="hq-art" id="endArt" preserveAspectRatio="xMidYMid slice"></svg>
+            <div class="end-content">
+                <h2 id="endTitle" tabindex="-1"></h2>
+                <p id="endText"></p>
+                <div class="member-card" id="endCard">
+                    <div class="member-face">
+                        <!-- Guillochis en filigrane -->
+                        <svg class="member-pattern" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                            <g id="memberLines" fill="none" transform="matrix(-1 0 0 1 480 0)">
+                                <circle cx="420" cy="245" r="40"/><circle cx="420" cy="245" r="62"/><circle cx="420" cy="245" r="86"/><circle cx="420" cy="245" r="112"/><circle cx="420" cy="245" r="140"/>
+                                <path d="M56 12L96 66L56 120L16 66z"/><path d="M56 -23L122 66L56 155L-10 66z"/><path d="M56 -58L148 66L56 190L-36 66z"/><path d="M56 -93L174 66L56 225L-62 66z"/>
+                                <path d="M-60 136H540M-60 150H540M-60 164H540" transform="rotate(-32 240 150)"/>
+                            </g>
+                        </svg>
+                        <!-- Les mêmes traits, éclairés là où tombe le reflet -->
+                        <svg class="member-pattern member-pattern--lit" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                            <use href="#memberLines"/>
+                        </svg>
+                        <p class="member-title" data-text="qg.fin.carte.titre"></p>
+                        <p class="member-kind" data-text="qg.fin.carte.type"></p>
+                        <div class="member-identity">
+                            <p class="member-name" id="endCardName"></p>
+                            <p class="member-grade" data-text="qg.fin.carte.grade"></p>
+                        </div>
+                        <p class="member-sign" data-text="qg.fin.carte.signature"></p>
+                        <div class="member-shine" aria-hidden="true"></div>
+                    </div>
+                </div>
+                <p class="end-word" data-text="qg.fin.mot"></p>
+                <p class="end-credits" data-text="qg.fin.credits"></p>
+                <div class="end-actions">
+                    <button class="popup-btn" id="endChoice" type="button" data-text="qg.fin.choix"></button>
+                    <button class="popup-btn" id="endRestart" type="button" data-text="qg.fin.recommencer"></button>
+                </div>
+            </div>
         </section>
 
     </div>

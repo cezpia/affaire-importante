@@ -96,6 +96,14 @@
     70% { opacity: 0.6; }
 }
 
+.metro-board-led {
+    animation: metroBoardLed 2.4s steps(1) infinite;
+}
+
+@keyframes metroBoardLed {
+    50% { opacity: 0; }
+}
+
 .metro-flicker {
     animation: metroFlicker 4s infinite;
 }
@@ -429,6 +437,7 @@
 @media (prefers-reduced-motion: reduce) {
     .metro-led,
     .metro-flicker,
+    .metro-board-led,
     .net-ping,
     .metro-screen.is-forcing .metro-art {
         animation: none;

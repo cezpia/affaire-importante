@@ -8,6 +8,9 @@
    Pour changer un nom, un mot de passe ou un libellé, modifie
    la valeur dans la première partie : elle se met à jour partout.
 
+   Les textes de TEXTES sont rangés dans l'ordre d'apparition
+   dans l'histoire.
+
    Lecture des textes : voir src/js/core/i18n.js (fonction t()).
 ========================================================= */
 
@@ -44,7 +47,6 @@ const ADRESSE_PARC = "9 allée des Platanes";
 /* ---------- Tous les textes ---------- */
 
 export const TEXTES = {
-
     /* ---------- Page ---------- */
 
     titrePage: "Une Affaire Importante",
@@ -52,6 +54,7 @@ export const TEXTES = {
     // Libellés pour les lecteurs d'écran (non affichés)
     aria: {
         jeu: "Affaire Lilith, jeu d'enquête",
+        accueil: "Accueil",
         avisDisparition: "Avis de disparition de Lilith",
         zoneDialogue: "Zone de dialogue. Clique pour continuer.",
         transition: "Transition",
@@ -63,15 +66,26 @@ export const TEXTES = {
         frigo: "Frigo",
         canape: "Canapé moelleux",
         sapin: "Sapin de Noël",
+        lampeAllumee: "Lampe : allumée, cliquer pour éteindre",
+        lampeEteinte: "Lampe : éteinte, cliquer pour allumer",
         connexion: "Connexion à la session",
         ordinateurLilith: "Ordinateur de Lilith",
-        parc: "Parc des Pigeons",
         reduire: "Réduire",
         fermer: "Fermer",
         precedent: "Précédent",
-        accueil: "Accueil",
-        lampeAllumee: "Lampe : allumée, cliquer pour éteindre",
-        lampeEteinte: "Lampe : éteinte, cliquer pour allumer"
+        parc: "Parc des Pigeons"
+    },
+
+    bouton: {
+        suivant: "SUIVANT ▶",
+        terminer: "TERMINER ▼",
+        commencer: "COMMENCER L'ENQUÊTE ▶"
+    },
+
+    indice: {
+        continuer: "Clique pour continuer...",
+        terminerTexte: "Clique pour terminer le texte...",
+        missionCommence: "La mission commence !"
     },
 
     /* ---------- Accueil (haut de l'écran) ---------- */
@@ -120,7 +134,7 @@ export const TEXTES = {
             },
             {
                 speaker: NOM_SERGENT,
-                text: "Elle a disparu ce matin vers 8h."
+                text: "Elle a disparu ce matin vers 8h. C'est probablement un enlèvement\u00a0!"
             }
         ],
         apres: [
@@ -139,25 +153,13 @@ export const TEXTES = {
         ]
     },
 
-    bouton: {
-        suivant: "SUIVANT ▶",
-        terminer: "TERMINER ▼",
-        commencer: "COMMENCER L'ENQUÊTE ▶"
-    },
-
-    indice: {
-        continuer: "Clique pour continuer...",
-        terminerTexte: "Clique pour terminer le texte...",
-        missionCommence: "La mission commence !"
-    },
-
     /* ---------- Avis de disparition ---------- */
 
     avis: {
         titre: "AVIS DE DISPARITION",
         // Affiché en majuscules par le CSS
         nom: NOM_LILITH,
-        texte: "Disparue mystérieusement.<br>Si vous l'apercevez, contactez le " + NOM_SERGENT + "."
+        texte: "Disparue ce matin.<br><strong>Enlèvement probable.</strong><br>Si vous l'apercevez, contactez le " + NOM_SERGENT + "."
     },
 
     /* ---------- Transition : écran entre l'intro et l'appartement ---------- */
@@ -231,6 +233,20 @@ export const TEXTES = {
         frigo: "Il y a l'air d'avoir un post-it, mais tu ne vois pas ce qui est écrit dessus."
     },
 
+    /* ---------- Écran de connexion (entre l'appartement et le PC) ---------- */
+
+    connexion: {
+        titre: "Connexion à la session",
+        // Lignes affichées une à une pendant le chargement
+        lignes: [
+            "Connexion à la session de " + NOM_LILITH + "…",
+            "Vérification du mot de passe… OK",
+            "Chargement du bureau…",
+            "Synchronisation des emails… 3 nouveaux",
+            "Bienvenue, " + NOM_LILITH + ". Ne touche pas au clavier."
+        ]
+    },
+
     /* ---------- Partie 2 : le PC (faux OS) ---------- */
 
     os: {
@@ -254,22 +270,8 @@ export const TEXTES = {
         email: {
             de: "De :",
             a: "À :",
-            objet: "Objet :",
-            sansObjet: "(sans objet)"
+            objet: "Objet :"
         },
-
-        corbeille: {
-            consigne: "Sélectionne un élément puis clique sur RESTAURER.",
-            fichier: "📄 secret_FINAL_V8.txt",
-            restaurer: "RESTAURER",
-            vide: "La corbeille est vide.",
-            selectionne: "Sélectionne d'abord le fichier.",
-            restaure: "Fichier restauré : il est revenu sur le bureau.",
-            iconeSecret: "secret_FINAL_V8.txt"
-        },
-
-        // Contenu du fichier secret (bloc-notes)
-        note: "Mot de passe du " + NOM_SITE + " :\n\n" + MOT_DE_PASSE_SITE + "\n\nSUPPRIMER APRES LECTURE !\n(version 8, cette fois c'est la bonne)",
 
         navigateur: {
             historique: "🕘 Historique",
@@ -289,6 +291,19 @@ export const TEXTES = {
             recherche: "ronronle.chat/recherche",
             site: DOMAINE_SITE + "/espace-membre"
         },
+
+        corbeille: {
+            consigne: "Sélectionne un élément puis clique sur RESTAURER.",
+            fichier: "📄 secret_FINAL_V8.txt",
+            restaurer: "RESTAURER",
+            vide: "La corbeille est vide.",
+            selectionne: "Sélectionne d'abord le fichier.",
+            restaure: "Fichier restauré : il est revenu sur le bureau.",
+            iconeSecret: "secret_FINAL_V8.txt"
+        },
+
+        // Contenu du fichier secret (bloc-notes)
+        note: "Mot de passe du " + NOM_SITE + " :\n\n" + MOT_DE_PASSE_SITE + "\n\nSUPPRIMER APRES LECTURE !\n(version 8, cette fois c'est la bonne)",
 
         // Site protégé (Parc des Pigeons)
         site: {
@@ -429,390 +444,6 @@ export const TEXTES = {
         }
     ],
 
-    /* ---------- Écran de connexion (entre l'appartement et le PC) ---------- */
-
-    connexion: {
-        titre: "Connexion à la session",
-        // Lignes affichées une à une pendant le chargement
-        lignes: [
-            "Connexion à la session de " + NOM_LILITH + "…",
-            "Vérification du mot de passe… OK",
-            "Chargement du bureau…",
-            "Synchronisation des emails… 3 nouveaux",
-            "Bienvenue, " + NOM_LILITH + ". Ne touche pas au clavier."
-        ]
-    },
-
-    /* ---------- Fouille de la poubelle : retrouver les morceaux du papier ---------- */
-
-    fouille: {
-        aria: "Fouille de la poubelle",
-        titre: "Dans la poubelle...",
-        consigne: "Fais glisser les déchets pour fouiller le tas. Clique sur un morceau de papier pour le prendre.",
-        morceau: "morceau de papier",
-        dechets: {
-            banane: "peau de banane",
-            conserve: "boîte de conserve",
-            arete: "arête de poisson",
-            boulePapier: "boule de papier",
-            trognon: "trognon de pomme",
-            capsule: "capsule",
-            chaussette: "chaussette",
-            brique: "brique de lait",
-            yaourt: "pot de yaourt"
-        },
-        // {trouves} et {total} sont remplacés par le jeu
-        compteur: "Morceaux trouvés : {trouves} / {total}",
-        termine: "C'est bon, je les ai tous ! Plus qu'à les réassembler.",
-        bouton: "RÉASSEMBLER ▶"
-    },
-
-    /* ---------- Puzzle : reconstituer le papier déchiré ---------- */
-
-    puzzle: {
-        aria: "Reconstitution du papier déchiré",
-        morceau: "Morceau {numero}",
-        titre: "Reconstitue le papier",
-        consigne: "Fais glisser les morceaux. Clique sur un morceau pour le faire pivoter.",
-        reussi: "Voilà, le papier est reconstitué... Une pub pour du papier toilette ?! Et j\'en fais quoi, moi ?",
-        bouton: "CONTINUER ▶"
-    },
-
-    // Textes dessinés sur la brochure (voir src/js/scenes/paper/brochure.js)
-    brochure: {
-        marque: "DOUCEFESSE",
-        slogan: "Le papier toilette qui câline vos fesses",
-        nouveau: "NOUVEAU !",
-        epaisseurs: "3 épaisseurs",
-        prix: "2,99 €",
-        lot: "les 12 rouleaux",
-        accroche: "Même les chats en redemandent !",
-        mentions: "Offre valable jusqu'à épuisement des stocks. Ne pas jeter sur la voie publique."
-    },
-
-    /* ---------- PLACEHOLDER de développement (écran provisoire après le parc) ---------- */
-
-    /* ---------- Judy retourne le papier (le message codé est au dos) ---------- */
-
-    judy: {
-        aria: "Judy retourne le papier",
-        boutonFin: "ALLER À LA BIBLIOTHÈQUE ▶",
-
-        // Écrit à la main au dos du papier : « RDV MIDI CINEMA » en code Atbash
-        messageCode: "IWE NRWR XRMVNZ",
-
-        // Nom affiché pour les pensées du joueur
-        narrateur: "Toi (dans ta tête)",
-
-        // `pensee: true` : réflexion du joueur, Judy n'est pas encore là
-        // `flip: true`   : le papier se retourne au début de cette réplique
-        repliques: [
-            { texte: "Bon... Une pub pour du PQ. Peut-être que l'écureuil bosse au rayon hygiène et qu'il fait juste sa promo ?", pensee: true },
-            { texte: "Ou alors 2,99 €, c'est le montant de la rançon. C'est pas cher pour un chat, mais c'est un début...", pensee: true },
-            { texte: "Et si « 3 épaisseurs » voulait dire 3 complices ?! Lilith est aux mains d'un gang de rouleaux. Tout s'explique.", pensee: true },
-            { texte: "Ouh là... Je vois très bien que t'es bloqué, là. Ça fait dix minutes que tu fixes une pub pour du PQ." },
-            { texte: "Franchement, tu réfléchis pas des masses, hein. Donne-moi ça." },
-            { texte: "Un papier, ça a DEUX côtés, super collègue. Regarde !", flip: true },
-            { texte: "Tiens tiens... Un message écrit à la main, et en code en plus. Là, ça devient sérieux." },
-            { texte: "File à la bibliothèque, tu trouveras bien de quoi décoder ce charabia. Allez, hop hop hop !" }
-        ]
-    },
-
-    /* ---------- Le message décodé ---------- */
-
-    messageDecode: {
-        aria: "Le message décodé",
-        boutonFin: "ALLER AU CINÉMA ▶",
-
-        // Écrit sous le message codé, au dos du papier
-        traduction: "RDV MIDI CINEMA",
-
-        repliques: [
-            "«\u00a0Rendez-vous à midi au cinéma\u00a0» intéressant\u00a0!",
-            "Tu devrais y aller tout de suite\u00a0! Allez\u00a0! GO GO GO\u00a0!"
-        ]
-    },
-
-    /* ---------- Caisse du cinéma : les jumeaux Albert ---------- */
-
-    cinema: {
-        aria: "Caisse du cinéma",
-        enseigne: "CINÉMA",
-        albert: "Albert",
-
-        // Affiche du film de cowboy
-        affiche: {
-            prenom: "BLANCHE",
-            nom: "BELLEGARDE",
-            realisation: "UN FILM DE",
-            realisateur: "MAIABEY"
-        },
-
-        // Stand de pop-corn
-        popcorn: {
-            enseigne: "POP-CORN",
-            prix: "3 €"
-        },
-        boutonFin: "CONTINUER ▶",
-
-        // qui : "albert1" (à gauche) | "albert2" (à droite) | "judy" | "moi" (pensées du joueur)
-        // donne : Judy pose les moustaches et le grille-pain sur le comptoir, un par un
-        // moustaches : à cette réplique, les jumeaux se mettent les moustaches
-        repliques: [
-            { qui: "albert1", texte: "Salut ! Moi, c'est Albert." },
-            { qui: "albert2", texte: "Et moi, c'est Albert. Pareil." },
-            { qui: "albert1", texte: "On est jumeaux." },
-            { qui: "albert2", texte: "Jumeaux, oui." },
-            { qui: "albert1", texte: "Lilith ? Bien sûr qu'on l'a vue !" },
-            { qui: "albert2", texte: "Bien sûr ! Ce midi elle était ici." },
-            { qui: "albert1", texte: "Et on sait où elle est partie." },
-            { qui: "albert2", texte: "Oui, on sait. Exactement où." },
-            { qui: "albert1", texte: "Oh là, doucement. On veut bien te le dire, mais à une condition." },
-            { qui: "albert2", texte: "Oui une condition." },
-            { qui: "albert1", texte: "On veut deux fausses moustaches. Une pour moi, une pour lui." },
-            { qui: "albert2", texte: "Et on veut aussi un grille-pain !" },
-            { qui: "albert1", texte: "Le nôtre s'est cassé ce matin." },
-            { qui: "albert2", texte: "Cassé, ce matin. Plus de tartines. Fâcheux !" },
-            { qui: "moi", texte: "Deux fausses moustaches ET un grille-pain ?! C'est introuvable, ça... Et je perds du temps à parler avec eux." },
-            { qui: "judy", texte: "Ça tombe bien, j'avais justement ça dans ma poche !" },
-            { qui: "judy", texte: "Tenez, les jumeaux : deux moustaches et un grille-pain. Servez-vous.", donne: true },
-            { qui: "albert1", texte: "Mais merciiii ! Regarde comme je suis beau !", moustaches: true },
-            { qui: "albert2", texte: "Très beau ! Et moi, regarde, pareil !" },
-            { qui: "albert1", texte: "Marché conclu. Alors, voilà ce qu'on sait sur Lilith..." },
-            { qui: "albert2", texte: "On l'a vue passer par la sortie de secours de la salle 3 !" }
-        ]
-    },
-
-    /* ---------- La grande bibliothèque ---------- */
-
-    bibliotheque: {
-        aria: "La grande bibliothèque",
-        titre: "La grande bibliothèque",
-        yAller: "Y ALLER ▶",
-        retour: "RETOUR",
-
-        // Un meuble par rayon (`meuble` : dessin et place dans la pièce, voir library.js / library.css). `bonne: true` : le rayon à trouver.
-        rayons: [
-            { nom: "Romances", meuble: "arche", icone: "💘", texte: "Des passions torrides, des baisers sous la pluie, des ducs torse nu... Magnifique. Mais aucun duc ne sait décoder un message. Ils sont trop occupés à courtiser." },
-            { nom: "Dinosaures", meuble: "large", icone: "🦖", texte: "Le T-Rex, le vélociraptor, le diplodocus : des légendes absolues. Mais ils sont morts avant d'avoir inventé le moindre code secret. Et avec des petits bras, écrire, c'est chaud." },
-            { nom: "Cuisine", meuble: "buffet", icone: "🍳", texte: "365 recettes de gratin, ça a l'air délicieux ! Très utile ! Mais pas pour décoder ton message..." },
-            { nom: "Astrologie", meuble: "pignon", icone: "🔮", texte: "Toutes les connaissances de l'humanité sur l'espace, mais rien sur les codes... Mince !" },
-            { nom: "Jardinage", meuble: "escalier", icone: "🌱", texte: "Tailler les rosiers, parler à ses tomates : un art noble. Mais aucune courgette n'a jamais déchiffré quoi que ce soit." },
-            { nom: "Décodage de messages codés pour résoudre les enquêtes difficiles", meuble: "ancienne", icone: "🔐", texte: "Des grilles, des alphabets secrets, des méthodes d'espion... C'est ça qu'il me faut !", bonne: true },
-            { nom: "Pêche à la carpe", meuble: "caisses", icone: "🎣", texte: "Une école de patience incroyable. Tu pourrais attendre six heures que le message morde à l'hameçon. Il ne mordra pas." },
-            { nom: "Tricot", meuble: "ronde", icone: "🧶", texte: "Un point à l'endroit, un point à l'envers : c'est presque un code ! Presque. Tu repartirais avec une jolie écharpe et zéro réponse." }
-        ]
-    },
-
-    /* ---------- L'étagère du décodage : les livres qui expliquent les codes ---------- */
-
-    etagere: {
-        aria: "Le rayon décodage",
-        fermer: "✕ REPOSER LE LIVRE",
-        question: "Que dit le message ?",
-        valider: "VALIDER",
-        faux: "Hmm... nan ! Essaie encore.",
-        juste: "OMG oui, c'est ça !",
-
-        // La bonne réponse (majuscules, accents, espaces et ponctuation ignorés).
-        // À changer en même temps que judy.messageCode.
-        reponse: "RDV MIDI CINEMA",
-
-        // Mot encodé dans l'exemple de chaque livre ({mot} et {code} remplacés par le jeu)
-        motExemple: "CHAT",
-        exemple: "Exemple : {mot} s'écrit {code}",
-
-        // Un livre par code, chacun avec sa propre logique (scenes/bookPages.js).
-        // `code` : la méthode de calcul (scenes/codes.js) ; `mot` : le mot montré en exemple.
-        livres: [
-            {
-                code: "morse", titre: "Le code Morse", table: "Alphabet Morse international",
-                rubriques: [
-                    { titre: "Origine", texte: "Mis au point dans les années 1830-1840 par Samuel Morse et Alfred Vail pour le télégraphe électrique. En 1844, un premier message relie Washington à Baltimore." },
-                    { titre: "Principe", texte: "Chaque lettre est une combinaison de signaux courts (•) et longs (—). Un trait dure trois fois plus qu'un point. Les lettres les plus fréquentes en anglais, comme E et T, ont les codes les plus courts." },
-                    { titre: "Décoder", texte: "À l'écrit, une barre sépare les lettres. Traite un groupe à la fois." },
-                    { titre: "Le saviez-vous ?", texte: "Le signal de détresse SOS s'écrit ••• / ——— / •••. Il a été choisi parce qu'il est facile à reconnaître, pas pour les initiales d'une phrase." }
-                ]
-            },
-            {
-                code: "braille", titre: "Le braille", table: "Alphabet",
-                rubriques: [
-                    { titre: "Origine", texte: "Louis Braille, devenu aveugle enfant, met au point son système dans les années 1820. Il se lit du bout des doigts." },
-                    { titre: "La cellule", texte: "Chaque lettre occupe une cellule de six points, numérotés de 1 à 6. Seuls certains sont en relief (ici, en noir)." },
-                    { titre: "La logique", texte: "De K à T, on reprend A à J en ajoutant le point 3. U, V, X, Y, Z ajoutent les points 3 et 6. Le W, ajouté plus tard, fait exception." }
-                ]
-            },
-            {
-                code: "hiero", titre: "Les hiéroglyphes", table: "Alphabet",
-                rubriques: [
-                    { titre: "Une écriture ancienne", texte: "Utilisés en Égypte à partir d'environ 3200 av. J.-C. En 1822, Champollion les déchiffre grâce à la pierre de Rosette." },
-                    { titre: "Sons et idées", texte: "Certains signes notent un son, d'autres une idée. Le tableau ci-contre adapte des signes égyptiens à notre alphabet." }
-                ]
-            },
-            {
-                code: "binaire", titre: "Le binaire", table: "Majuscules sur 8 bits",
-                rubriques: [
-                    { titre: "Définition", texte: "Système de numération à deux chiffres, 0 et 1. Le mathématicien Leibniz en publie une étude en 1703. Les ordinateurs l'utilisent pour tout." },
-                    { titre: "Bit et octet", texte: "Un chiffre binaire s'appelle un bit. Huit bits forment un octet, qui suffit à coder une lettre (numéro ASCII)." },
-                    { titre: "Lire un octet", texte: "Chaque position a une valeur. On additionne celles où figure un 1 :" }
-                ],
-                calcul: "64 + 1 = 65, soit la lettre A."
-            },
-            {
-                code: "atbash", titre: "Le code Atbash", table: "Correspondances",
-                nature: "ATBASH, n. m. — code qui utilise l'alphabet à l'envers.",
-                sens: [
-                    "Chaque lettre est remplacée par une autre, toujours la même.",
-                    "La première lettre de l'alphabet (A) devient la dernière (Z). La deuxième (B) devient l'avant-dernière (Y), et ainsi de suite.",
-                    "Pour coder ou pour décoder un message, on fait exactement la même chose : on échange chaque lettre avec celle d'en face dans le tableau."
-                ]
-            },
-            {
-                code: "hexa", titre: "ASCII", table: "Extrait de la table (hexadécimal)", espace: "[espace]",
-                rubriques: [
-                    { titre: "1. L'ASCII", texte: "American Standard Code for Information Interchange, publié en 1963. Il attribue un numéro de 0 à 127 à chaque caractère : lettres, chiffres, ponctuation." },
-                    { titre: "2. La base 16", texte: "L'hexadécimal compte avec seize symboles : 0 à 9, puis A à F. Ainsi 41 vaut 4 × 16 + 1 = 65, le numéro de la lettre A." },
-                    { titre: "3. Décoder", texte: "Lis le message par paires de caractères. Chaque paire correspond à une lettre de la table." },
-                    { titre: "Remarque", texte: "Les minuscules ont leurs propres numéros : elles commencent à 61 (a)." }
-                ]
-            }
-        ]
-    },
-
-    /* ---------- Hall des salles ---------- */
-
-    hall: {
-        aria: "Hall des salles du cinéma",
-        film: "Blanche Bellegarde",
-        diffusion: "Diffusion en cours",
-        salles: { 1: "SALLE 1", 2: "SALLE 2", 3: "SALLE 3", 4: "SALLE 4" },
-        toilettes: "TOILETTES",
-        consigne: "Les Albert ont parlé de la salle 3...",
-        mauvaiseSalle: "Non, les Albert ont dit la salle 3.",
-        pasLesToilettes: "Pas maintenant, j'ai une enquête à mener."
-    },
-
-    /* ---------- Salle 3 ---------- */
-
-    salle: {
-        aria: "Salle 3, vue depuis le fond",
-        film: "Film en cours de projection",
-        sortie: "SORTIE DE SECOURS"
-    },
-
-    /* ---------- Escalier derrière la sortie de secours ---------- */
-
-    escalier: {
-        aria: "Un escalier qui descend",
-        descendre: "Descendre l'escalier",
-        consigne: "Un escalier qui descend... Lilith est passée par là ?"
-    },
-
-    /* ---------- Station de métro abandonnée ---------- */
-
-    station: {
-        aria: "Station de métro abandonnée",
-        // Panneau du prochain métro : avant puis après le puzzle
-        ecran: ["PROCHAIN MÉTRO", "STATION HORS SERVICE"],
-        ecranApproche: ["PROCHAIN MÉTRO", "EN APPROCHE"],
-        ecranArrivee: ["PROCHAIN MÉTRO", "À QUAI"],
-        destination: "SPÉCIAL",
-        porte: {
-            plaque: ["RÉSERVÉ AU", "PERSONNEL"],
-            texte: "Une porte de service, réservée au personnel. Elle a l'air verrouillée...",
-            forcer: "FORCER LA PORTE",
-            retour: "RETOUR"
-        },
-        arrivee: "Une station abandonnée... Plus personne ne passe ici.",
-        forcage: "Allez... on pousse un bon coup !",
-        approche: "Ça gronde dans le tunnel...",
-        messages: {
-            tunnel: "Le tunnel s'enfonce dans le noir. Je ne vais pas y aller à pattes.",
-            board: "« Station hors service ». Aucun métro ne s'arrête ici... pour l'instant.",
-            rails: "Des rails vides et rouillés. Pas un métro à l'horizon.",
-            bench: "Un banc délabré. Même pour une sieste, c'est non.",
-            posters: "Des affiches d'art moderne, toutes déchirées. Pas sûr que ça change grand-chose à l'œuvre."
-        },
-        apres: {
-            arrivee: "Un métro ! Il attend à quai.",
-            tunnel: "C'est de là qu'est arrivée la rame.",
-            board: "« À quai ». Mon aiguillage a marché !",
-            rails: "La rame est bien sur ses rails.",
-            bench: "Pas le temps de s'asseoir, le métro est là.",
-            posters: "Des affiches d'art moderne déchirées. L'expo attendra, le métro est là.",
-            door: "Plus rien à faire là-dedans, le métro est arrivé."
-        },
-        zones: {
-            tunnel: "Le tunnel sombre",
-            board: "Le panneau d'affichage",
-            rails: "Les rails",
-            bench: "Le banc délabré",
-            posters: "Les affiches d'art moderne déchirées",
-            door: "La porte de service",
-            train: "Monter dans le métro"
-        }
-    },
-
-    /* ---------- Salle de contrôle du métro ---------- */
-
-    controle: {
-        aria: "Salle de contrôle du métro",
-        arrivee: "La salle de contrôle ! Ce pupitre doit commander les voies.",
-        pupitre: "Pupitre des aiguillages",
-        consigne: "Fais venir le métro à notre station. Il faudra appuyer au bon moment, pendant qu'il roule !",
-        bouton: "Bouton",
-        aiguillages: "aiguillages",
-        reussi: "Métro en approche ! Il est arrivé à notre station.",
-        reinitialiser: "RÉINITIALISER",
-        retour: "RETOUR",
-        sortie: "SORTIE",
-        ici: "VOUS ÊTES ICI",
-        // Noms des impasses (clés = voies de network.js)
-        impasses: { garage: "GARAGE", works: "TRAVAUX", depot: "DÉPÔT", rubble: "ÉBOULEMENT", deadTrack: "VOIE MORTE" },
-        // Les deux bouts de la ligne
-        arrivee: "ARRIVÉE",
-        issue: "SORTIE",
-        messages: {
-            board: "Le tableau électrique ronronne. Au moins, il y a encore du courant.",
-            tv: "La télé est éteinte. Dommage, c'était peut-être l'heure de mon feuilleton.",
-            exit: "Pas encore : il faut d'abord faire venir un métro.",
-            sortir: "Le métro arrive ! Il faut retourner sur le quai."
-        },
-        zones: {
-            board: "Le tableau électrique",
-            tv: "La télé éteinte",
-            exit: "La porte de sortie",
-            panel: "Le pupitre de contrôle"
-        }
-    },
-
-    /* ---------- Le trajet en métro ---------- */
-
-    rame: {
-        aria: "Dans la rame de métro",
-        annonce: "«\u00a0Prochain arrêt\u00a0: QG de la Mafiabey\u00a0»",
-        arrivee: "«\u00a0QG de la Mafiabey, terminus\u00a0»",
-        portes: "Les portes s'ouvrent.",
-        afficheur: "QG MAFIABEY",
-        enseigne: ["QG DE LA", "MAFIABEY"],
-        sortir: "Descendre du métro",
-        payer: "PAYER 70 €",
-        noms: { hamster: "LE CONTRÔLEUR", moi: "TOI" },
-        // `payer: true` : la suite n'arrive qu'après avoir payé
-        repliques: [
-            { qui: "hamster", texte: "Contrôle des titres de transport\u00a0! Vos tickets, s'il vous plaît." },
-            { qui: "hamster", texte: "Vous n'avez pas de ticket\u00a0? C'est une amende de 70\u00a0€.", payer: true },
-            { qui: "hamster", texte: "Merci bien\u00a0!" },
-            { qui: "hamster", texte: "De toute façon, on ne peut pas acheter de tickets pour cette ligne. Je vous ai bien eu\u00a0! MOUAHAHAHAHAAA\u00a0!" }
-        ]
-    },
-
-    placeholderDev: {
-        titre: "ÉTAPE 5<br>MESSAGE DÉCODÉ",
-        texte: "Lilith n'a qu'à bien se tenir, l'enquête avance.",
-        suite: "Suite de l'enquête bientôt disponible..."
-    },
-
     /* ---------- Trajet vers le parc (carte) ---------- */
 
     carte: {
@@ -874,7 +505,6 @@ export const TEXTES = {
 
     parc: {
         locuteur: "Frédéric",
-        boutonFin: "CONTINUER ▶",
         indiceChoix: "Choisis ta réponse...",
 
         // 1re réplique (Frédéric est petit)
@@ -916,11 +546,10 @@ export const TEXTES = {
 
             // Ce que le boss raconte ensuite ; il s'en va à la dernière réplique
             suite: [
-                "Lilith ? La petite chatte ? Gros, je l'ai vue passer par ici, super tôt ce matin ! Même mes potes dormaient encore, c'est dire.",
-                "Elle avait rencard avec un écureuil. Un écureuil, hein. Pas du tout louche, bien sûr.",
-                "Il lui a filé un papier, puis il a décampé en mode ninja. Même pas un « bonne journée », quel malpoli.",
-                "Elle a lu le papier, elle l'a déchiré en mille morceaux et BAM, direct dans cette poubelle ! Même pas visé, la star.",
-                "Bon, moi faut que j'y aille, j'ai plein de trucs à faire : des miettes à inspecter, des pigeonnes à draguer... Fouille la poubelle, ciao !"
+                "Lilith ? Si si, je l'ai vue ce matin, et elle avait l'air d'avoir des problèmes.",
+                "Un gros écureuil à lunettes noires l'a poussée contre le banc. Il lui a filé un papier en disant « Tu viens, ou ton humain va le regretter. »",
+                "Elle a lu le papier, l'a déchiré et l'a jeté dans cette poubelle, puis elle est partie en courant.",
+                "Bon, allez moi faut que j'y aille, j'ai plein de trucs à faire ! Genre des pigeonnes à draguer... Ciao !"
             ]
         },
 
@@ -928,6 +557,458 @@ export const TEXTES = {
         poubelle: {
             nom: "Poubelle",
             message: "Tu devrais sûrement récupérer ce papier dans la poubelle..."
+        },
+        boutonFin: "CONTINUER ▶"
+    },
+
+    /* ---------- Fouille de la poubelle : retrouver les morceaux du papier ---------- */
+
+    fouille: {
+        aria: "Fouille de la poubelle",
+        titre: "Dans la poubelle...",
+        consigne: "Fais glisser les déchets pour fouiller le tas. Clique sur un morceau de papier pour le récupérer.",
+        morceau: "morceau de papier",
+        dechets: {
+            banane: "peau de banane",
+            conserve: "boîte de conserve",
+            arete: "arête de poisson",
+            boulePapier: "boule de papier",
+            trognon: "trognon de pomme",
+            capsule: "capsule",
+            chaussette: "chaussette",
+            brique: "brique de lait",
+            yaourt: "pot de yaourt"
+        },
+        // {trouves} et {total} sont remplacés par le jeu
+        compteur: "Morceaux trouvés : {trouves} / {total}",
+        termine: "C'est bon, je les ai tous ! Plus qu'à les assembler.",
+        bouton: "RÉASSEMBLER ▶"
+    },
+
+    /* ---------- Puzzle : reconstituer le papier déchiré ---------- */
+
+    puzzle: {
+        aria: "Reconstitution du papier déchiré",
+        morceau: "Morceau {numero}",
+        titre: "Reconstitue le papier",
+        consigne: "Clique sur un morceau pour le remettre droit. Puis fais-les glisser pour les recoller",
+        reussi: "Voilà, le papier est reconstitué, et c'est... Une pub pour du papier toilette ?!!",
+        bouton: "CONTINUER ▶"
+    },
+
+    // Textes dessinés sur la brochure (voir src/js/scenes/paper/brochure.js)
+    brochure: {
+        marque: "DOUCEFESSE",
+        slogan: "Le papier toilette qui câline vos fesses",
+        nouveau: "NOUVEAU !",
+        epaisseurs: "7 épaisseurs",
+        prix: "2,99 €",
+        lot: "les 3 rouleaux",
+        accroche: "Tellement doux, on adore !",
+        mentions: "Offre valable jusqu'à épuisement des stocks. Ne pas jeter sur la voie publique."
+    },
+
+    /* ---------- Judy retourne le papier (le message codé est au dos) ---------- */
+
+    judy: {
+        aria: "Judy retourne le papier",
+
+        // Écrit à la main au dos du papier : « RDV MIDI CINEMA » en code Atbash
+        messageCode: "IWE NRWR XRMVNZ",
+
+        // Nom affiché pour les pensées du joueur
+        narrateur: "Toi (dans ta tête)",
+
+        // `pensee: true` : réflexion du joueur, Judy n'est pas encore là
+        // `flip: true`   : le papier se retourne au début de cette réplique
+        repliques: [
+            { texte: "Bon... Une pub pour du PQ. Est-ce que je dois chercher dans un magasin ? Mais lequel ?", pensee: true },
+            { texte: "Ou alors 2,99 €, c'est le montant de la rançon. C'est pas très cher pour un chat...", pensee: true },
+            { texte: "Et si « 7 épaisseurs » voulait dire 7 complices ?! Lilith est aux mains d'un gang de rouleaux. Tout s'explique enfin !", pensee: true },
+            { texte: "Ouh là... Je vois très bien que t'es bloqué, là. Ça fait dix minutes que tu fixes une pub pour du PQ." },
+            { texte: "Franchement, tu réfléchis pas bcp, hein. Donne-moi ça." },
+            { texte: "Un papier, ça a DEUX côtés, cher collègue. Regarde !", flip: true },
+            { texte: "Tiens tiens... Un message codé ! Et écrit à la main. Là, ça devient sérieux." },
+            { texte: "File vite à la bibliothèque, tu trouveras sûrement de quoi décoder ce charabia. Allez, hop hop hop !" }
+        ],
+        boutonFin: "ALLER À LA BIBLIOTHÈQUE ▶"
+    },
+
+    /* ---------- La grande bibliothèque ---------- */
+
+    bibliotheque: {
+        aria: "La grande bibliothèque",
+        titre: "La grande bibliothèque",
+        yAller: "Y ALLER ▶",
+        retour: "RETOUR",
+
+        // Un meuble par rayon (`meuble` : dessin et place dans la pièce, voir library.js / library.css). `bonne: true` : le rayon à trouver.
+        rayons: [
+            { nom: "Romances", meuble: "arche", icone: "💘", texte: "Des passions torrides, des baisers sous la pluie, des ducs torse nu... Magnifique. Mais aucun duc ne sait décoder un message. Ils sont trop occupés à courtiser." },
+            { nom: "Dinosaures", meuble: "large", icone: "🦖", texte: "Le T-Rex, le vélociraptor, le diplodocus : des légendes absolues. Mais ils sont morts avant d'avoir inventé le moindre code secret. Et avec des petits bras, écrire, c'est chaud." },
+            { nom: "Cuisine", meuble: "buffet", icone: "🍳", texte: "365 recettes de gratin, ça a l'air délicieux ! Très utile ! Mais pas pour décoder ton message..." },
+            { nom: "Astrologie", meuble: "pignon", icone: "🔮", texte: "Toutes les connaissances de l'humanité sur l'espace, mais rien sur les codes... Mince !" },
+            { nom: "Jardinage", meuble: "escalier", icone: "🌱", texte: "Tailler les rosiers, parler à ses tomates : un art noble. Mais aucune courgette n'a jamais déchiffré quoi que ce soit." },
+            { nom: "Décodage de messages codés pour résoudre les enquêtes difficiles", meuble: "ancienne", icone: "🔐", texte: "Des grilles, des alphabets secrets, des méthodes d'espion... C'est ça qu'il me faut !", bonne: true },
+            { nom: "Pêche à la carpe", meuble: "caisses", icone: "🎣", texte: "Une école de patience incroyable. Tu pourrais attendre six heures que le message morde à l'hameçon. Il ne mordra pas." },
+            { nom: "Tricot", meuble: "ronde", icone: "🧶", texte: "Un point à l'endroit, un point à l'envers : c'est presque un code ! Presque. Tu repartirais avec une jolie écharpe et zéro réponse." }
+        ]
+    },
+
+    /* ---------- L'étagère du décodage : les livres qui expliquent les codes ---------- */
+
+    etagere: {
+        aria: "Le rayon décodage",
+
+        // Un livre par code, chacun avec sa propre logique (scenes/bookPages.js).
+        // `code` : la méthode de calcul (scenes/codes.js).
+        livres: [
+            {
+                code: "morse", titre: "Le code Morse", table: "Alphabet Morse international",
+                rubriques: [
+                    { titre: "Origine", texte: "Mis au point dans les années 1830-1840 par Samuel Morse et Alfred Vail pour le télégraphe électrique. En 1844, un premier message relie Washington à Baltimore." },
+                    { titre: "Principe", texte: "Chaque lettre est une combinaison de signaux courts (•) et longs (—). Un trait dure trois fois plus qu'un point. Les lettres les plus fréquentes en anglais, comme E et T, ont les codes les plus courts." },
+                    { titre: "Décoder", texte: "À l'écrit, une barre sépare les lettres. Traite un groupe à la fois." },
+                    { titre: "Le saviez-vous ?", texte: "Le signal de détresse SOS s'écrit ••• / ——— / •••. Il a été choisi parce qu'il est facile à reconnaître, pas pour les initiales d'une phrase." }
+                ]
+            },
+            {
+                code: "braille", titre: "Le braille", table: "Alphabet",
+                rubriques: [
+                    { titre: "Origine", texte: "Louis Braille, devenu aveugle enfant, met au point son système dans les années 1820. Il se lit du bout des doigts." },
+                    { titre: "La cellule", texte: "Chaque lettre occupe une cellule de six points, numérotés de 1 à 6. Seuls certains sont en relief (ici, en noir)." },
+                    { titre: "La logique", texte: "De K à T, on reprend A à J en ajoutant le point 3. U, V, X, Y, Z ajoutent les points 3 et 6. Le W, ajouté plus tard, fait exception." }
+                ]
+            },
+            {
+                code: "hiero", titre: "Les hiéroglyphes", table: "Alphabet",
+                rubriques: [
+                    { titre: "Une écriture ancienne", texte: "Utilisés en Égypte à partir d'environ 3200 av. J.-C. En 1822, Champollion les déchiffre grâce à la pierre de Rosette." },
+                    { titre: "Sons et idées", texte: "Certains signes notent un son, d'autres une idée. Le tableau ci-contre adapte des signes égyptiens à notre alphabet." }
+                ]
+            },
+            {
+                code: "binaire", titre: "Le binaire", table: "Majuscules sur 8 bits",
+                rubriques: [
+                    { titre: "Définition", texte: "Système de numération à deux chiffres, 0 et 1. Le mathématicien Leibniz en publie une étude en 1703. Les ordinateurs l'utilisent pour tout." },
+                    { titre: "Bit et octet", texte: "Un chiffre binaire s'appelle un bit. Huit bits forment un octet, qui suffit à coder une lettre (numéro ASCII)." },
+                    { titre: "Lire un octet", texte: "Chaque position a une valeur. On additionne celles où figure un 1 :" }
+                ],
+                calcul: "64 + 1 = 65, soit la lettre A."
+            },
+            {
+                code: "atbash", titre: "Le code Atbash", table: "Correspondances",
+                nature: "ATBASH, n. m. — code qui utilise l'alphabet à l'envers.",
+                sens: [
+                    "Chaque lettre est remplacée par une autre, toujours la même.",
+                    "La première lettre de l'alphabet (A) devient la dernière (Z). La deuxième (B) devient l'avant-dernière (Y), et ainsi de suite.",
+                    "Pour coder ou pour décoder un message, on fait exactement la même chose : on échange chaque lettre avec celle d'en face dans le tableau."
+                ]
+            },
+            {
+                code: "hexa", titre: "ASCII", table: "Extrait de la table (hexadécimal)", espace: "[espace]",
+                rubriques: [
+                    { titre: "1. L'ASCII", texte: "American Standard Code for Information Interchange, publié en 1963. Il attribue un numéro de 0 à 127 à chaque caractère : lettres, chiffres, ponctuation." },
+                    { titre: "2. La base 16", texte: "L'hexadécimal compte avec seize symboles : 0 à 9, puis A à F. Ainsi 41 vaut 4 × 16 + 1 = 65, le numéro de la lettre A." },
+                    { titre: "3. Décoder", texte: "Lis le message par paires de caractères. Chaque paire correspond à une lettre de la table." },
+                    { titre: "Remarque", texte: "Les minuscules ont leurs propres numéros : elles commencent à 61 (a)." }
+                ]
+            }
+        ],
+        fermer: "✕ REPOSER LE LIVRE",
+        question: "Que dit le message ?",
+        valider: "VALIDER",
+        faux: "Hmm... nan ! Essaie encore.",
+        juste: "OMG oui, c'est ça !",
+
+        // La bonne réponse (majuscules, accents, espaces et ponctuation ignorés).
+        // À changer en même temps que judy.messageCode.
+        reponse: "RDV MIDI CINEMA"
+    },
+
+    /* ---------- Le message décodé ---------- */
+
+    messageDecode: {
+        aria: "Le message décodé",
+
+        // Écrit sous le message codé, au dos du papier
+        traduction: "RDV MIDI CINEMA",
+
+        repliques: [
+            "«\u00a0Rendez-vous à midi au cinéma\u00a0» intéressant et très étrange\u00a0!",
+            "Tu devrais y aller tout de suite\u00a0! Allez\u00a0! GO GO GO\u00a0!"
+        ],
+        boutonFin: "ALLER AU CINÉMA ▶"
+    },
+
+    /* ---------- Caisse du cinéma : les jumeaux Albert ---------- */
+
+    cinema: {
+        aria: "Caisse du cinéma",
+        enseigne: "CINÉMA",
+        albert: "Albert",
+
+        // Affiche du film de cowboy
+        affiche: {
+            prenom: "BLANCHE",
+            nom: "BELLEGARDE",
+            realisation: "UN FILM DE",
+            realisateur: "MAIABEY"
+        },
+
+        // Stand de pop-corn
+        popcorn: {
+            enseigne: "POP-CORN",
+            prix: "3 €"
+        },
+
+        // qui : "albert1" (à gauche) | "albert2" (à droite) | "judy" | "moi" (pensées du joueur)
+        // donne : Judy pose les moustaches et le grille-pain sur le comptoir, un par un
+        // moustaches : à cette réplique, les jumeaux se mettent les moustaches
+        repliques: [
+            { qui: "albert1", texte: "Enchanté ! Moi, c'est Albert." },
+            { qui: "albert2", texte: "Et moi, c'est Albert. Bonjour\u00a0!" },
+            { qui: "albert1", texte: "On est jumeaux." },
+            { qui: "albert2", texte: "Jumeaux, oui." },
+            { qui: "albert1", texte: "Lilith ? Bien sûr qu'on l'a vue !" },
+            { qui: "albert2", texte: "Bien sûr ! Ce midi elle était ici." },
+            { qui: "albert1", texte: "Et on sait où elle est partie." },
+            { qui: "albert2", texte: "Oui, on sait. Exactement où." },
+            { qui: "albert1", texte: "Oh là, doucement. On veut bien te le dire, mais à une condition." },
+            { qui: "albert2", texte: "Oui une condition." },
+            { qui: "albert1", texte: "On veut deux fausses moustaches\u00a0! On serait tellement beaux avec..." },
+            { qui: "albert2", texte: "Et on veut aussi un grille-pain !" },
+            { qui: "albert1", texte: "Oui un grille-pain aussi\u00a0! Le nôtre s'est cassé ce matin." },
+            { qui: "albert2", texte: "Plus de tartines. Très fâcheux\u00a0! Si tu nous ramènes tout ça on te dira tout\u00a0!" },
+            { qui: "moi", texte: "Deux fausses moustaches ET un grille-pain ?! C'est introuvable, ça... Et en plus je perds du temps à parler avec eux." },
+            { qui: "judy", texte: "Ça tombe bien\u00a0! J'avais justement ça dans ma poche\u00a0!" },
+            { qui: "judy", texte: "Tenez, les jumeaux : deux moustaches et un grille-pain. Servez-vous.", donne: true },
+            { qui: "albert1", texte: "Mais merciiii ! Regarde comme je suis beau !", moustaches: true },
+            { qui: "albert2", texte: "Très beau ! Et moi, regarde, pareil !" },
+            { qui: "albert1", texte: "OK, marché conclu : Ce midi, elle attendait devant la salle 3." },
+            { qui: "albert2", texte: "Oui et deux grands costauds sont arrivés. Ils l'ont mise dans un grand sac." },
+            { qui: "albert1", texte: "Un sac qui criait «\u00a0Lâchez-moi\u00a0!\u00a0»." },
+            { qui: "albert2", texte: "Et puis ils sont partis par la sortie de secours de la salle 3\u00a0!" },
+            { qui: "judy", texte: "Plus aucun doute, cher collègue. C'est bien un enlèvement\u00a0! Il faut se dépêcher\u00a0!" }
+        ],
+        boutonFin: "CONTINUER ▶"
+    },
+
+    /* ---------- Hall des salles ---------- */
+
+    hall: {
+        aria: "Hall des salles du cinéma",
+        film: "Blanche Bellegarde",
+        diffusion: "Diffusion en cours",
+        salles: { 1: "SALLE 1", 2: "SALLE 2", 3: "SALLE 3", 4: "SALLE 4" },
+        toilettes: "TOILETTES",
+        consigne: "Les Albert ont parlé de la salle 3...",
+        mauvaiseSalle: "Non, les Albert ont dit la salle 3.",
+        pasLesToilettes: "Pas maintenant, j'ai une enquête à mener."
+    },
+
+    /* ---------- Salle 3 ---------- */
+
+    salle: {
+        aria: "Salle 3, vue depuis le fond",
+        film: "Film en cours de projection",
+        sortie: "SORTIE DE SECOURS"
+    },
+
+    /* ---------- Escalier derrière la sortie de secours ---------- */
+
+    escalier: {
+        aria: "Un escalier qui descend",
+        descendre: "Descendre l'escalier",
+        consigne: "Un escalier qui descend... Lilith a été emmenée par là ?"
+    },
+
+    /* ---------- Station de métro abandonnée ---------- */
+
+    station: {
+        aria: "Station de métro abandonnée",
+        // Panneau du prochain métro : avant puis après le puzzle
+        ecran: ["PROCHAIN MÉTRO", "STATION HORS SERVICE"],
+        destination: "SPÉCIAL",
+        arrivee: "Une station abandonnée... Plus personne ne passe ici.",
+        zones: {
+            tunnel: "Le tunnel sombre",
+            board: "Le panneau d'affichage",
+            rails: "Les rails",
+            bench: "Le banc délabré",
+            posters: "Les affiches d'art moderne déchirées",
+            door: "La porte de service",
+            train: "Monter dans le métro"
+        },
+        messages: {
+            tunnel: "Le tunnel s'enfonce dans le noir. Je ne vais pas y aller à pied.",
+            board: "« Station hors service ». Aucun métro ne s'arrêtera ici...",
+            rails: "Des rails vides et rouillés. Pas un métro à l'horizon.",
+            bench: "Un banc délabré. Depuis quand cette station est-elle abandonnée\u00a0?",
+            posters: "Des affiches d'art moderne, toutes déchirées."
+        },
+        porte: {
+            plaque: ["RÉSERVÉ AU", "PERSONNEL"],
+            texte: "Une porte de service, réservée au personnel. Elle a l'air verrouillée...",
+            forcer: "FORCER LA PORTE",
+            retour: "RETOUR"
+        },
+        forcage: "Allez... on pousse un bon coup !",
+        ecranApproche: ["PROCHAIN MÉTRO", "EN APPROCHE"],
+        ecranArrivee: ["PROCHAIN MÉTRO", "À QUAI"],
+        approche: "Ça gronde dans le tunnel...",
+        apres: {
+            arrivee: "Un métro ! Il attend à quai.",
+            tunnel: "C'est de là qu'est arrivée la rame.",
+            board: "« À quai ». Mon aiguillage a marché !",
+            rails: "La rame est bien sur ses rails.",
+            bench: "Pas le temps de s'asseoir, le métro est là.",
+            posters: "Des affiches d'art moderne déchirées. L'expo attendra, le métro est là.",
+            door: "Plus rien à faire là-dedans, le métro est arrivé."
+        }
+    },
+
+    /* ---------- Salle de contrôle du métro ---------- */
+
+    controle: {
+        aria: "Salle de contrôle du métro",
+        arrivee: "La salle de contrôle ! Ce pupitre doit commander les voies.",
+        // Les deux bouts de la ligne
+        finArrivee: "ARRIVÉE",
+        zones: {
+            board: "Le tableau électrique",
+            tv: "La télé éteinte",
+            exit: "La porte de sortie",
+            panel: "Le pupitre de contrôle"
+        },
+        messages: {
+            board: "Le tableau électrique clignote. Au moins, il y a encore du courant.",
+            tv: "La télé est cassée. Dommage, j'aurais pu regarder les caméras.",
+            exit: "Pas encore : je devrais d'abord faire venir un métro.",
+            sortir: "Le métro arrive ! Il faut retourner sur le quai."
+        },
+        pupitre: "Pupitre des aiguillages",
+        consigne: "Fais venir le métro à notre station. Il faudra appuyer au bon moment, pendant qu'il roule !",
+        bouton: "Bouton",
+        aiguillages: "aiguillages",
+        // Noms des impasses (clés = voies de network.js)
+        impasses: { garage: "GARAGE", works: "TRAVAUX", depot: "DÉPÔT", rubble: "ÉBOULEMENT", deadTrack: "VOIE MORTE" },
+        issue: "SORTIE",
+        sortie: "SORTIE",
+        ici: "VOUS ÊTES ICI",
+        reinitialiser: "RÉINITIALISER",
+        retour: "RETOUR",
+        reussi: "Métro en approche ! Il est arrivé à notre station."
+    },
+
+    /* ---------- Le trajet en métro ---------- */
+
+    rame: {
+        aria: "Dans la rame de métro",
+        afficheur: "HORS SERVICE",
+        enseigne: ["QG DE LA", "MAFIABEY"],
+        annonce: "«\u00a0Prochain arrêt\u00a0: QG de la Mafiabey\u00a0»",
+        noms: { hamster: "LE CONTRÔLEUR" },
+        // `payer: true` : la suite n'arrive qu'après avoir payé
+        repliques: [
+            { qui: "hamster", texte: "Contrôle des titres de transport\u00a0! Vos tickets, s'il vous plaît." },
+            { qui: "hamster", texte: "Vous n'avez pas de ticket\u00a0? C'est une amende de 70\u00a0€.", payer: true },
+            { qui: "hamster", texte: "Merci bien\u00a0!" },
+            { qui: "hamster", texte: "De toute façon, on ne peut pas acheter de tickets pour cette ligne. Je vous ai bien eu\u00a0! MOUAHAHAHAHAAA\u00a0!" }
+        ],
+        payer: "PAYER 70 €",
+        arrivee: "«\u00a0QG de la Mafiabey, terminus\u00a0»",
+        portes: "Les portes s'ouvrent.",
+        sortir: "Descendre du métro"
+    },
+
+    /* ---------- Le QG de la Mafiabey ---------- */
+
+    qg: {
+        noms: { garde: "CEZPIA", moi: "TOI", chef: "???", lilith: "LILITH" },
+        infiltration: {
+            aria: "Infiltration dans le QG",
+            titre: "Infiltration",
+            consigne: "Fonce jusqu'au bureau sans rien percuter. Glisse le doigt (ou utilise les flèches) pour éviter les obstacles.",
+            commencer: "COMMENCER",
+            progression: "Bureau du chef",
+            chocs: ["AÏE !", "OUPS !", "OUCH !"],
+            repere: "ATTRAPÉ !"
+        },
+        capture: {
+            aria: "Cezpia, le garde",
+            badge: "CEZPIA",
+            // `sac: true` : on a le sac sur la tête
+            repliques: [
+            { qui: "garde", texte: "Halte\u00a0! Qu'est-ce que tu fais là\u00a0?" },
+            { qui: "moi", texte: "Raté... Un garde. Un très, très gros garde." },
+            { qui: "garde", texte: "Tu vas venir avec moi\u00a0! Je prends toutes tes armes et tes moyens de communication." },
+            { qui: "garde", texte: "Bouge pas, je te mets un sac sur la tête." },
+            { qui: "moi", texte: "Je ne vois plus rien. Je suis vraiment fichu...", sac: true },
+            { qui: "moi", texte: "Des pas... Un ascenseur... Une porte qui grince...", sac: true },
+            { qui: "garde", texte: "Chef\u00a0? Je vous ai ramené un truc qui rampait dans le couloir.", sac: true }
+            ]
+        },
+        bureau: {
+            aria: "Le bureau de la direction",
+            plaque: "DIRECTION",
+            portraits: ["GRAND-PÈRE", "GRAND-MÈRE"],
+            avant: [
+            { qui: "chef", texte: "Alors, c'est donc toi celui qui fouilles dans les affaires des autres." },
+            { qui: "chef", texte: "L'appartement, le parc, la bibliothèque, le cinéma... Nous t'observions." },
+            { qui: "chef", texte: "Tu as même payé une amende de 70\u00a0€ BAHAHAHA trop la loose\u00a0!" },
+            { qui: "moi", texte: "Cette voix... Qui est dans ce fauteuil\u00a0?" }
+            ],
+            revelation: [
+            { qui: "moi", texte: "Lilith\u00a0?! Non... Comment c'est possible\u00a0?" },
+            { qui: "moi", texte: "C'est toi, la boss de la Mafiabey\u00a0?!" },
+            { qui: "lilith", texte: "Pas exactement. Je préfère le terme de «\u00a0directrice générale des affaires opérationnelles\u00a0». «\u00a0Boss\u00a0», ça manque de professionnalisme." },
+            { qui: "lilith", texte: "Il faut que je t'avoue tout : l'enlèvement, les indices... Tout ceci était un test. Organisé par la Mafiabey." },
+            { qui: "lilith", texte: "Je voulais évaluer tes compétences. Et tu as plutôt réussi." },
+            { qui: "lilith", texte: "Ton profil intéresse désormais la Mafiabey. Nous souhaiterions te recruter." },
+            { qui: "lilith", texte: "Tu participeras aux espionnages, enlèvements, braquages..." },
+            { qui: "lilith", texte: "Et, à terme, tu aideras pour la prise de contrôle du monde\u00a0! MOUAHAHAHAHAHA\u00a0!" },
+            { qui: "lilith", texte: "Alors\u00a0? Réfléchis bien. C'est la décision la plus importante de ta vie." }
+            ],
+            choix: {
+                titre: "Le choix décisif",
+                oui: "Comptez sur moi. Vive la Mafiabey !",
+                non: "Désolé, mais je préfère rester du bon côté de la loi."
+            },
+            accepte: [
+            { qui: "lilith", texte: "Excellent choix. Il me faut juste ton nom, pour établir ta carte de membre." }
+            ],
+            formulaire: {
+                titre: "Nouvelle recrue",
+                label: "Ton nom",
+                valider: "SIGNER"
+            },
+            refuse: [
+            { qui: "lilith", texte: "Ah. Quel dommage. Un profil si prometteur..." },
+            { qui: "lilith", texte: "Tu comprendras que je ne peux pas te laisser repartir avec tout ce que tu sais." },
+            { qui: "lilith", texte: "Merci pour ta candidature. Nous ne la conserverons pas." }
+            ]
+        },
+        fin: {
+            aria: "Fin du jeu",
+            recrue: {
+                titre: "Bienvenue dans la famille",
+                texte: "Tu fais désormais partie de la Mafiabey. Le monde n'a qu'à bien se tenir."
+            },
+            carte: {
+                titre: "LA MAFIABEY",
+                type: "CARTE DE MEMBRE",
+                grade: "Membre",
+                signature: "Lilith"
+            },
+            elimine: {
+                titre: "ÉLIMINÉ",
+                texte: "Tu as voulu rester du bon côté de la loi. Malheureusement la Mafiabey ne pardonne pas."
+            },
+            mot: "FIN",
+            credits: "Un jeu réalisé par Cezpia",
+            choix: "REVENIR AU CHOIX",
+            recommencer: "RECOMMENCER LE JEU"
         }
     }
 };
