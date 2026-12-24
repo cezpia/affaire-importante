@@ -80,14 +80,19 @@ export function createEndScene({ onBackToChoice, onChapters }) {
         paint();
     }
 
-    card.addEventListener("pointermove", function(event) {
+    function follow(event) {
         const box = card.getBoundingClientRect();
+        // De -0,5 (bord gauche ou haut) à 0,5 (bord droit ou bas). Un doigt
+        // qui sort de la carte reste suivi : on le ramène au bord.
+        const ratio = (value) => Math.max(-0.5, Math.min(0.5, value - 0.5));
 
-        // De -0,5 (bord gauche ou haut) à 0,5 (bord droit ou bas)
-        tilt((event.clientX - box.left) / box.width - 0.5, (event.clientY - box.top) / box.height - 0.5);
-    });
+        tilt(ratio((event.clientX - box.left) / box.width), ratio((event.clientY - box.top) / box.height));
+    }
 
+    card.addEventListener("pointerdown", follow);
+    card.addEventListener("pointermove", follow);
     card.addEventListener("pointerleave", () => tilt(0, 0));
+    card.addEventListener("pointercancel", () => tilt(0, 0));
 
     // Le pseudo n'est jamais coupé : on réduit sa taille jusqu'à ce qu'il tienne
     function fitName() {
